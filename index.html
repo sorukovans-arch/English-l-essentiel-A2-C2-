@@ -37,12 +37,13 @@ button{cursor:pointer}
 .ib{background:transparent;border:0;color:inherit;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
 .ib[hidden]{display:none}
 .ib svg{width:24px;height:24px}
+.logo .lb{fill:#fff}.logo .lp{fill:#0a4fbf}[data-look=flat] .logo .lb{fill:var(--sky)}[data-look=flat] .logo .lp{fill:#fff}
 .who{background:var(--hsoft);border:0;color:var(--hink);border-radius:22px;min-height:36px;padding:4px 12px;font-size:14px;font-weight:650;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who[hidden]{display:none}
 </style>
 <header class="top"><div class="wrap">
   <button class="ib" id="back" aria-label="Retour" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <b>English Flight</b>
+  <b style="display:flex;align-items:center;gap:10px"><svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="flex:none"><rect class="lb" width="32" height="32" rx="9"/><path class="lp" d="M6 17.5 26 9 19.5 25l-3.4-5.6z"/><path d="M16.1 19.4 26 9l-7.6 12.8z" fill="#7fa7ef"/><path d="M16.1 19.4l.6 4.6 1.7-2.2z" fill="#ff4f2b"/></svg>English Flight</b>
   <button class="who" id="who" hidden></button>
   <button class="ib" id="gear" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
@@ -76,9 +77,12 @@ main{padding:22px 0 10px}
 .row b{display:block}
 .tag{font-size:13px;color:var(--mute);display:block}
 .num{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-weight:800;color:var(--sky);flex:none;font-size:15px}
-.num.done{background:var(--sky);color:#fff}
+.num{background:color-mix(in srgb,var(--lv,var(--sky)) 14%,var(--bg));color:var(--lv,var(--sky))}
+.num.done{background:var(--lv,var(--sky));color:#fff}
+.num.ico{font-size:21px;font-weight:400}
+.num.ico.done{box-shadow:inset 0 0 0 3px color-mix(in srgb,#fff 35%,transparent)}
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px;display:block}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:8px}
+.bar i{display:block;height:100%;background:var(--lv,var(--acc));border-radius:8px}
 .chev{color:var(--mute);flex:none;font-size:22px}
 a.row{color:inherit;text-decoration:none}
 .star{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:22px}
@@ -88,6 +92,8 @@ a.row{color:inherit;text-decoration:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scroll-snap-type:x mandatory}
 .chip{flex:none;scroll-snap-align:start;min-height:44px;min-width:64px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:800;padding:6px 14px}
 .chip.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.chip.lv{border-color:color-mix(in srgb,var(--lv) 45%,var(--line));color:var(--lv)}
+.chip.lv.on{background:var(--lv);border-color:var(--lv);color:#fff}
 .chip small{display:block;font-weight:600;font-size:11px;opacity:.8;line-height:1}
 .note{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}
 .note b{display:block;margin-bottom:4px}
@@ -1371,6 +1377,9 @@ LESSONS.forEach(l=>{
 PH.forEach(c=>{ITEMS[c.id]={id:c.id,t:"card",fr:c.fr,en:c.en,g:c.g};});
 const TB={};LV.forEach(k=>TB[k]=TESTBANK[k].map((s,i)=>{const f=s.split("|");return f[0]==="ls"?{id:k+"t"+i,t:"ls",audio:f[1],q:f[2],a:f[3],o:f[4].split(";")}:{id:k+"t"+i,t:"mc",q:f[1],a:f[2],o:f[3].split(";")};}));
 const LESSON=id=>LESSONS.find(l=>l.id===id);
+const LVCOL={A2:"#12a37f",B1:"#2f7cf6",B2:"#7b5cff",C1:"#f08a00",C2:"#e5484d"};
+const ICON={"A2-1":"🔁","A2-2":"🧩","A2-3":"⏪","A2-4":"⚖️","A2-5":"❓","A2-6":"✈️","A2-7":"📚","A2-8":"⏰","B1-1":"🎬","B1-2":"🔗","B1-3":"🔮","B1-4":"💬","B1-5":"⚠️","B1-6":"🔧","B1-7":"🧵","B1-8":"🤔","B2-1":"⏳","B2-2":"📖","B2-3":"🤞","B2-4":"🏗️","B2-5":"🗨️","B2-6":"🧷","B2-7":"🏃","B2-8":"🕵️","B2-9":"🔀","B2-10":"🏷️","B2-11":"🇬🇧","C1-1":"🔄","C1-2":"🔦","C1-3":"🎩","C1-4":"✂️","C1-5":"🚀","C1-6":"🎓","C1-7":"🤝","C1-8":"🎚️","C1-9":"📌","C2-1":"🎭","C2-2":"🛠️","C2-3":"🧭","C2-4":"✨","C2-5":"🧱","C2-6":"🎯","C2-7":"🤫"};
+const lvs=lv=>`--lv:${LVCOL[lv]||"var(--sky)"}`;
 const LVINFO=id=>LEVELS.find(l=>l.id===id);
 
 /* ================= PROFILES & STATE ================= */
@@ -1507,10 +1516,10 @@ function vHome(m){
   <h1>${lt||S.level?`Niveau ${lv}${next?` · cap sur ${next}`:""}`:"Prêt pour le décollage"}</h1>
   <p>${!lt&&!S.level?"Commence par le test de niveau (10 à 15 minutes) : l'appli saura où te faire démarrer.":due?`${due} question${due>1?"s":""} à revoir aujourd'hui, au bon moment pour les retenir.`:`${Math.round(frac*100)} % du niveau ${lv} maîtrisé.`}</p>
   <div class="kpis">
-    <div><b>${lt?lt.level:"—"}</b><small>niveau estimé</small></div>
-    <div><b>${ms}</b><small>question${ms>1?"s":""} maîtrisée${ms>1?"s":""}</small></div>
-    <div><b>${streak()}</b><small>jour${streak()>1?"s":""} de suite</small></div>
-    <div><b>${acc===null?"—":acc+" %"}</b><small>réussite</small></div>
+    <div><b>${lt?lt.level:"—"}</b><small>🎯 niveau estimé</small></div>
+    <div><b>${ms}</b><small>✅ maîtrisée${ms>1?"s":""}</small></div>
+    <div><b>${streak()}</b><small>🔥 jour${streak()>1?"s":""} de suite</small></div>
+    <div><b>${acc===null?"—":acc+" %"}</b><small>📈 réussite</small></div>
   </div>
   <div class="cta">${!lt&&!S.level?`<button class="btn acc" data-tab="test">Passer le test</button><button class="btn ghost" data-act="daily">Commencer en A2</button>`:`<button class="btn acc" data-act="daily">Session du jour${due?` (${Math.min(due,10)} à revoir)`:""}</button><button class="btn ghost" data-act="wrong">Mes erreurs</button>`}</div>
   </div>`;
@@ -1520,13 +1529,13 @@ function vHome(m){
   const weak={};Object.entries(S.items).forEach(([id,v])=>{const it=ITEMS[id];if(it&&it.L&&v.ko&&v.last===0)weak[it.L]=(weak[it.L]||0)+v.ko;});
   const wl=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
   m.innerHTML=`${installCard()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
-  <section class="sec"><h2>Niveau ${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
+  <section class="sec"><h2><span style="color:${LVCOL[lv]}">Niveau ${lv}</span> · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${L.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn sm" data-practice="${lv}">Entraînement ${lv} (15 questions)</button><button class="btn ghost sm" data-course="${lv}">Tous les niveaux</button></div></section>
   ${wl.length?`<section class="sec"><h2>Zones de turbulence</h2><p class="mute small">Les leçons où tes dernières réponses étaient fausses.</p><div class="list">${wl.map(([l])=>lessonRow(LESSON(l))).join("")}</div></section>`:""}
   <section class="sec"><h2>Comment travailler</h2><p>Lis la règle, écoute les exemples et répète-les à voix haute. Fais une session de 15 questions par jour. Une question ratée revient le jour même ; une question réussie revient de plus en plus tard (1, 2, 4, 8, 16 jours).</p><div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div></section>`;
 }
-function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}"><span class="num ${ms===ids.length?"done":""}">${l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
+function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${ms===ids.length?"done":""}">${ICON[l.id]||l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
 /* ================= ABOUT ================= */
 function vAbout(m){
@@ -1546,13 +1555,13 @@ function vAbout(m){
 /* ================= INTRO ================= */
 const STEPS=[["Passe le test de niveau","10 minutes. L'appli choisit ton point de départ."],["Suis le plan du jour","30 minutes sur l'écran Vol : la session du jour, des phrases, un peu d'écoute, un peu d'oral."],["Reviens 5 jours par semaine","Tes erreurs reviennent au bon moment. La régularité fait le reste."],["Active le rappel","Roue dentée en haut à droite, puis « Rappel quotidien »."]];
 function vIntro(m){
-  m.innerHTML=`<section class="sec"><span class="kind">Bienvenue</span><h1 style="font-size:clamp(30px,8vw,40px);margin-bottom:8px">English Flight en 4 étapes</h1><p class="mute">L'anglais de A2 à C2, expliqué en français. Un projet indépendant, gratuit et ouvert à toutes et à tous, utilisable hors ligne.</p>
-  <div class="list">${STEPS.map(([t,d],i)=>`<div class="row"><span class="num done">${i+1}</span><span class="grow"><b>${t}</b><span class="tag">${d}</span></span></div>`).join("")}</div>
+  m.innerHTML=`<section class="sec"><span class="kind">Bienvenue ✈️</span><h1 style="font-size:clamp(30px,8vw,40px);margin-bottom:8px">English Flight en 4 étapes</h1><p class="mute">L'anglais de A2 à C2, expliqué en français. Un projet indépendant, gratuit et ouvert à toutes et à tous, utilisable hors ligne.</p>
+  <div class="list">${STEPS.map(([t,d],i)=>`<div class="row"><span class="num ico" style="${lvs(LV[i])}">${["🧭","📅","🔁","⏰"][i]}</span><span class="grow"><b>${t}</b><span class="tag">${d}</span></span></div>`).join("")}</div>
   <p class="mute small" style="margin-top:14px"><b>Cours</b> : les leçons · <b>Test</b> : ton niveau · <b>Outils</b> : dictionnaire, phrases, ressources · <b>Écrire</b> : textes et oral.</p>
   <div class="acts"><button class="btn acc" data-act="introdone" data-next="test">Passer le test</button><button class="btn ghost" data-act="introdone" data-next="home">Plus tard</button></div></section>`;
 }
 /* ================= DAILY PLAN & METHOD ================= */
-const TASKS=[["s","Session du jour","15 questions corrigées, révisions au bon moment",10],["c","Phrases ou carnet","12 cartes à dire à voix haute",5],["l","Écouter ou lire 10 min","Un podcast ou un texte de ton niveau (Outils → Ressources)",10],["p","Parler 5 min à voix haute","Répéter des exemples, te présenter, raconter ta journée",5]];
+const TASKS=[["s","🎯 Session du jour","15 questions corrigées, révisions au bon moment",10],["c","💬 Phrases ou carnet","12 cartes à dire à voix haute",5],["l","🎧 Écouter ou lire 10 min","Un podcast ou un texte de ton niveau (Outils → Ressources)",10],["p","🗣️ Parler 5 min à voix haute","Répéter des exemples, te présenter, raconter ta journée",5]];
 function planToday(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),t:{}};return S.plan;}
 function tick(k,on){const p=planToday();on=on===undefined?!p.t[k]:on;if(!!p.t[k]===on)return;p.t[k]=on;const mn=(TASKS.find(x=>x[0]===k)||[0,0,0,0])[3];S.mins=Math.max(0,(S.mins||0)+(on?mn:-mn));if(!S.full)S.full={};const n=Object.values(p.t).filter(Boolean).length;if(n>=3)S.full[p.d]=1;else delete S.full[p.d];markDay();save();}
 function weekFull(){const t=today();let n=0;for(let i=0;i<7;i++)if(S.full&&S.full[t-i])n++;return n;}
@@ -1585,8 +1594,8 @@ function vMethod(m){
 function vCourse(m,arg){
   const lv=arg||curLv();
   m.innerHTML=`<section class="sec"><h2>Cours</h2>
-  <div class="chips" role="tablist">${LV.map(k=>{const ids=BYLV[k];return `<button class="chip ${k===lv?"on":""}" data-course="${k}" role="tab" aria-selected="${k===lv}">${k}<small>${Math.round(100*mastered(ids)/ids.length)} %</small></button>`;}).join("")}</div>
-  <h2 style="font-size:26px">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
+  <div class="chips" role="tablist">${LV.map(k=>{const ids=BYLV[k];return `<button class="chip lv ${k===lv?"on":""}" style="${lvs(k)}" data-course="${k}" role="tab" aria-selected="${k===lv}">${k}<small>${Math.round(100*mastered(ids)/ids.length)} %</small></button>`;}).join("")}</div>
+  <h2 style="font-size:26px;color:${LVCOL[lv]}">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${LESSONS.filter(l=>l.lv===lv).map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn acc" data-practice="${lv}">Entraînement ${lv} (15 questions)</button>${lv!==curLv()?`<button class="btn ghost" data-setlv="${lv}">Travailler ce niveau</button>`:""}</div>
   <h3 style="font-size:18px;margin:24px 0 4px">À lire et à écouter (${lv})</h3>${linkRows(RES[lv])}
@@ -1613,7 +1622,7 @@ function renderBlocks(b){
 }
 function vLesson(m,id){
   const l=LESSON(id),same=LESSONS.filter(x=>x.lv===l.lv),idx=LESSONS.indexOf(l),nx=LESSONS[idx+1];
-  m.innerHTML=`<article class="lesson"><span class="kind">${l.lv} · leçon ${l.id.slice(3)} · ${l.m} min</span><h2>${esc(l.t)}</h2><p class="mute">${esc(l.s)}</p>${renderBlocks(l.b)}
+  m.innerHTML=`<article class="lesson" style="${lvs(l.lv)}"><span class="kind" style="color:var(--lv)">${ICON[l.id]||""} ${l.lv} · leçon ${l.id.slice(3)} · ${l.m} min</span><h2>${esc(l.t)}</h2><p class="mute">${esc(l.s)}</p>${renderBlocks(l.b)}
   <div class="acts" style="margin-top:26px"><button class="btn acc" data-rel="${id}">S'entraîner (${l.items.length} questions)</button><button class="btn ghost" data-read="${id}">${S.read[id]?"Lue ✓":"Marquer comme lue"}</button></div>
   ${nx?`<div class="list" style="margin-top:18px">${lessonRow(nx)}</div>`:""}</article>`;
 }
@@ -1655,7 +1664,7 @@ function check(ans){
   const inp=$("#ai");if(inp)inp.disabled=true;const sb=$("#af button");if(sb)sb.remove();
   const model=shown(it),st2=sayText(it);
   const alt=(it.t==="tr"||it.t==="fix")?it.a.slice(1).filter(a=>a!==model).slice(0,4):[];
-  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}" role="status"><h3>${ok?"Correct":"Pas tout à fait"}</h3>
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}" role="status"><h3>${ok?["Bien joué 👏","Exact ✨","Parfait 🎯","Bravo 🙌"][Math.floor(Math.random()*4)]:"Pas tout à fait 💡"}</h3>
   ${!ok&&ans&&it.t!=="mc"?`<div class="you">Ta réponse : <s>${esc(ans)}</s></div>`:""}
   <div class="model"><span style="flex:1">${esc(model)}</span>${st2?spk(st2):""}</div>
   ${alt.length?`<div class="small mute">Aussi accepté : ${alt.map(esc).join(" • ")}</div>`:""}
@@ -1666,7 +1675,7 @@ function check(ans){
 function quizEnd(m,Q){
   const n=Q.res.filter(r=>r&&r.ok).length,tot=Q.ids.length,wrong=Q.res.filter(r=>r&&!r.ok);
   if(Q.title==="Session du jour"||tot>=10)tick("s",true);
-  m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div class="score">${n}/${tot}</div><p>${n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
+  m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div style="font-size:52px;line-height:1.1">${n===tot?"🏆":n/tot>=.7?"🎉":"💪"}</div><div class="score">${n}/${tot}</div><p>${n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
   ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div></div>${s?spk(s):""}</div>`;}).join("")}`:""}
   <div class="acts" style="margin-top:20px">${wrong.length?`<button class="btn acc" data-act="redo">Refaire les ${wrong.length} erreurs</button>`:""}<button class="btn ghost" data-tab="home">Accueil</button></div></section>`;
 }
@@ -1678,7 +1687,7 @@ function newTest(){T={li:0,picks:shuffle(TB.A2).slice(0,PER),i:0,ans:[],scores:{
 function vTest(m){
   if(!T){
     const hist2=S.tests.slice().reverse();
-    m.innerHTML=`<section class="sec"><h2>Test de niveau</h2><p>Un test adaptatif de A2 à C2 : grammaire, vocabulaire et compréhension orale. Tu commences en A2 ; tant que tu réussis au moins ${PASS} questions sur ${PER}, le test monte d'un niveau.</p>
+    m.innerHTML=`<section class="sec"><div style="font-size:44px">🧭</div><h2>Test de niveau</h2><p>Un test adaptatif de A2 à C2 : grammaire, vocabulaire et compréhension orale. Tu commences en A2 ; tant que tu réussis au moins ${PASS} questions sur ${PER}, le test monte d'un niveau.</p>
     <div class="note"><b>Avant de commencer</b>Entre 6 et 30 questions, 5 à 15 minutes. Mets le son pour les questions d'écoute. Si tu ne sais pas, touche « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste.</div>
     <div class="acts"><button class="btn acc" data-act="tstart">Commencer le test</button></div>
     <p class="mute small">C'est une estimation pour choisir ton point de départ, pas une certification CECR officielle. L'expression orale et écrite n'est pas évaluée ici.</p></section>
@@ -1710,9 +1719,9 @@ function finishTest(){
 }
 function testResult(m){
   const info=LVINFO(T.level);
-  m.innerHTML=`<section class="sec"><span class="kind">Résultat</span><div class="score">${T.level}</div><h2 style="margin:8px 0">${T.level==="A1"?"Débutant":info.name}</h2>
+  m.innerHTML=`<section class="sec"><span class="kind">Résultat</span><div style="font-size:52px;line-height:1.1">🎓</div><div class="score" style="color:${LVCOL[T.level]||"var(--sky)"}">${T.level}</div><h2 style="margin:8px 0">${T.level==="A1"?"Débutant":info.name}</h2>
   <p>${T.level==="A1"?"Les bases ne sont pas encore solides : commence par le niveau A2, leçon par leçon.":info.can}</p>
-  <div class="lvbars">${LV.map(k=>{const s=T.scores[k];return `<div><span>${k}</span><span class="b"><i class="${s!==undefined&&s>=PASS?"pass":""}" style="width:${s===undefined?0:100*s/PER}%"></i></span><span class="mute">${s===undefined?"—":s+"/"+PER}</span></div>`;}).join("")}</div>
+  <div class="lvbars">${LV.map(k=>{const s=T.scores[k];return `<div><span>${k}</span><span class="b"><i style="background:${LVCOL[k]};width:${s===undefined?0:100*s/PER}%"></i></span><span class="mute">${s===undefined?"—":s+"/"+PER}${s!==undefined&&s>=PASS?" ✓":""}</span></div>`;}).join("")}</div>
   <div class="note"><b>Recommandation</b>${T.rec===T.level?`Tu as validé ${T.level} de justesse : consolide ce niveau avant de monter.`:`Travaille le niveau ${T.rec}. Les leçons des niveaux précédents restent accessibles pour réviser.`}</div>
   <div class="acts"><button class="btn acc" data-setlv="${T.rec}" data-start="1">Travailler le niveau ${T.rec}</button><button class="btn ghost" data-act="tagain">Refaire le test</button></div>
   <details style="margin-top:14px"><summary>Voir mes réponses</summary>${T.log.map(l=>`<div class="ex"><div class="t"><div class="fr">${l.lv} · ${esc(l.q)}</div><div class="en" style="color:${l.ok?"var(--ok)":"var(--ko)"}">${l.ok?"✓ ":"✗ "}${esc(l.a)}${!l.ok&&l.you?` <span class="mute" style="font-weight:400">(toi : ${esc(l.you)})</span>`:""}</div></div></div>`).join("")}</details>
@@ -1734,14 +1743,14 @@ function vCards(m){
   if(C.i>=C.ids.length){C.end=true;if(C.ids.length>=5)tick("c",true);m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
   const p=cardItem(C.ids[C.i]);if(!p){C.i++;return vCards(m);}
   m.innerHTML=`<div class="qhead"><span>${C.title||"Phrases utiles"}</span><span>${C.i+1} / ${C.ids.length}</span></div><div class="qbar"><i style="width:${100*C.i/C.ids.length}%"></i></div>
-  <div class="card"><span class="lab">Dis-le en anglais</span><div class="fr">${esc(p.fr)}</div>${C.show?`<div class="en"><span style="flex:1">${esc(p.en)}</span>${spk(p.en)}</div>`:""}</div>
+  <div class="card"><span class="lab">🗣️ Dis-le en anglais</span><div class="fr">${esc(p.fr)}</div>${C.show?`<div class="en"><span style="flex:1">${esc(p.en)}</span>${spk(p.en)}</div>`:""}</div>
   <div class="acts" style="margin-top:16px">${C.show?`<button class="btn ghost" data-act="cko">À revoir</button><button class="btn" data-act="cok">Je savais</button>`:`<button class="btn acc" data-act="cshow">Voir la réponse</button>`}</div>`;
   if(C.show)say(p.en);
 }
 
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
-function toolChips(){return `<div class="chips">${[["dict","Dictionnaire"],["phr","Phrases"],["mine","Mon carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","Ressources"]].map(([k,n])=>`<button class="chip ${k===TOOL?"on":""}" data-tool="${k}">${n}</button>`).join("")}</div>`;}
+function toolChips(){return `<div class="chips">${[["dict","📖 Dictionnaire"],["phr","💬 Phrases"],["mine","⭐ Mon carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","🎧 Ressources"]].map(([k,n])=>`<button class="chip ${k===TOOL?"on":""}" data-tool="${k}">${n}</button>`).join("")}</div>`;}
 function vTools(m){if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
 const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
