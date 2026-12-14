@@ -95,6 +95,9 @@ a.row{color:inherit;text-decoration:none}
 .chip.lv{border-color:color-mix(in srgb,var(--lv) 45%,var(--line));color:var(--lv)}
 .chip.lv.on{background:var(--lv);border-color:var(--lv);color:#fff}
 .chip small{display:block;font-weight:600;font-size:11px;opacity:.8;line-height:1}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.how div{background:var(--card);border-radius:12px;padding:8px 9px;font-size:13px;line-height:1.3}
+.how b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:12px;margin-bottom:4px}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .tile{border:0;border-radius:16px;padding:12px 4px;background:color-mix(in srgb,var(--lv) 13%,var(--bg));color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;text-align:center}
 .tile .e{font-size:28px;line-height:1.2}.tile b{font-size:13px;line-height:1.2}.tile small{font-size:11px;color:var(--lv);font-weight:700}
@@ -1623,7 +1626,7 @@ function vHome(m){
   <section class="sec"><h2>Comment travailler</h2><p>Lis la règle, écoute les exemples et répète-les à voix haute. Fais une session de 15 questions par jour. Une question ratée revient le jour même ; une question réussie revient de plus en plus tard (1, 2, 4, 8, 16 jours).</p><div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div></section>`;
 }
 function toolsBox(){
-  const T4=[["dict","📖","Dictionnaire","hors ligne","#2f7cf6"],["phr","💬","Phrases",PH.length+" phrases","#12a37f"],["mine","⭐","Mon carnet",S.words.length+" mot"+(S.words.length>1?"s":""),"#f08a00"],["res","🎧","Ressources","par niveau","#7b5cff"]];
+  const T4=[["dict","📖","Dictionnaire","Traduire un mot","#2f7cf6"],["phr","💬","Phrases","Parler en situation","#12a37f"],["mine","⭐","Mon carnet",S.words.length?S.words.length+" mot"+(S.words.length>1?"s":"")+" à revoir":"Tes mots à revoir","#f08a00"],["res","🎧","Ressources","Lire et écouter","#7b5cff"]];
   return `<section class="sec"><h2>Boîte à outils</h2>
   <form id="hs" role="search"><input class="f" id="hsq" type="search" placeholder="🔎 Chercher un mot (FR ou EN)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher dans le dictionnaire"></form>
   <div class="tgrid">${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
@@ -1829,7 +1832,7 @@ function vCards(m){
   if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases classées par thème : voyage, quotidien, urgences, conversation, travail, business, démarches. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
+    m.innerHTML=`${toolChips()}<section class="sec"><h2>💬 Phrases utiles</h2><p class="mute" style="margin-top:4px">${PH.length} phrases prêtes à l'emploi pour le voyage, le travail, les démarches et la conversation.</p>${howto(["Lis la phrase en français","Dis-la en anglais, à voix haute","Retourne la carte et écoute la bonne version"])}<p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
     <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
     <section class="sec"><h2>Par thème</h2><div class="chips">${GROUPS.map(([g,n])=>`<button class="chip ${g===PHG?"on":""}" data-phg="${g}">${n}</button>`).join("")}</div>
     ${PH.filter(p=>p.g===PHG).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")}
@@ -1847,6 +1850,7 @@ function vCards(m){
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
 function toolChips(){return `<div class="chips">${[["dict","📖 Dictionnaire"],["phr","💬 Phrases"],["mine","⭐ Mon carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","🎧 Ressources"]].map(([k,n])=>`<button class="chip ${k===TOOL?"on":""}" data-tool="${k}">${n}</button>`).join("")}</div>`;}
+function howto(steps){return `<div class="how">${steps.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join("")}</div>`;}
 function vTools(m){if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
 const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
@@ -1879,20 +1883,21 @@ function dictResults(){
   box.innerHTML=h;
 }
 function vDict(m){
-  m.innerHTML=`${toolChips()}<section class="sec"><h2>Dictionnaire</h2><input class="f" id="dq" type="search" placeholder="Un mot en français ou en anglais" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher un mot" value="${esc(dq)}"><div id="dres" style="margin-top:12px"></div>
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>📖 Dictionnaire</h2><p class="mute" style="margin-top:4px">Trouve la traduction d'un mot, même sans réseau.</p>${howto(["Tape un mot en français ou en anglais","Touche 🔊 pour l'entendre","Touche ☆ pour le garder dans ton carnet"])}<input class="f" id="dq" type="search" placeholder="Un mot en français ou en anglais" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher un mot" value="${esc(dq)}"><div id="dres" style="margin-top:12px"></div>
   <p class="mute small" style="margin-top:18px">Dictionnaire de base hors ligne : environ 8 500 mots dans chaque sens (FreeDict, licence libre GPL), plus une sélection d'essentiels. Pour les nuances et les expressions, préfère WordReference ou Linguee (onglet Ressources).</p></section>`;
   const i=$("#dq");i.addEventListener("input",()=>{dq=i.value;clearTimeout(dqT);dqT=setTimeout(dictResults,120);});
   dictResults();loadDict();
 }
 function vMine(m){
   const ws=S.words.slice().reverse();
-  m.innerHTML=`${toolChips()}<section class="sec"><h2>Mon carnet</h2><p>Les mots ajoutés depuis le dictionnaire (☆). Ils entrent dans tes révisions de phrases, au même rythme : le jour même si tu te trompes, puis de plus en plus espacés.</p>
-  ${ws.length?`<div class="acts" style="margin-bottom:10px"><button class="btn acc" data-act="minerev">Réviser mon carnet (${Math.min(ws.length,20)})</button></div>`+ws.map(w=>`<div class="ex"><div class="t"><div class="hw">${esc(w.fr)}</div><div class="fr">${esc(w.en)}</div></div>${spk(firstEn(w.en))}<button class="star on" data-save="${esc(w.fr)}" data-en="${esc(w.en)}" aria-label="Retirer du carnet">★</button></div>`).join(""):`<div class="note"><b>Ton carnet est vide</b>Cherche un mot dans le dictionnaire et touche ☆ pour l'ajouter.</div>`}</section>`;
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>⭐ Mon carnet</h2><p class="mute" style="margin-top:4px">Ton vocabulaire personnel : les mots que tu veux vraiment retenir.</p>${howto(["Ajoute un mot avec ☆ dans le dictionnaire","Révise-le ici, comme une carte","Il revient au bon moment jusqu'à ce que tu le saches"])}
+  ${ws.length?`<div class="acts" style="margin-bottom:10px"><button class="btn acc" data-act="minerev">Réviser mon carnet (${Math.min(ws.length,20)})</button></div>`+ws.map(w=>`<div class="ex"><div class="t"><div class="hw">${esc(w.fr)}</div><div class="fr">${esc(w.en)}</div></div>${spk(firstEn(w.en))}<button class="star on" data-save="${esc(w.fr)}" data-en="${esc(w.en)}" aria-label="Retirer du carnet">★</button></div>`).join(""):`<div class="note"><b>Ton carnet est vide</b>Cherche un mot dans le dictionnaire et touche ☆ pour l'ajouter.<div class="acts"><button class="btn sm" data-tool="dict">Ouvrir le dictionnaire</button></div></div>`}</section>`;
 }
 function linkRows(list){return `<div class="list">${list.map(([t,d,u])=>`<a class="row" href="${esc(u)}" target="_blank" rel="noopener"><span class="grow"><b>${esc(t)}</b><span class="tag">${esc(d)}</span></span><span class="chev">↗</span></a>`).join("")}</div>`;}
 function vRes(m){
-  m.innerHTML=`${toolChips()}<section class="sec"><h2>Ressources gratuites</h2><p>Des sites et podcasts sérieux pour lire et écouter de l'anglais à ton niveau. Ils demandent une connexion ; les podcasts peuvent être téléchargés en Wi-Fi pour être écoutés hors ligne, en avion par exemple.</p>
-  ${LV.map(k=>`<h3 style="font-size:18px;margin:22px 0 4px;color:var(--sky)">${k} · ${LVINFO(k).name}</h3>${linkRows(RES[k])}`).join("")}
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>🎧 Ressources gratuites</h2><p class="mute" style="margin-top:4px">Des sites et podcasts sérieux pour lire et écouter de l'anglais à ton niveau (connexion nécessaire ; les podcasts se téléchargent pour l'avion).</p>${howto(["Choisis ton niveau ci-dessous","Écoute ou lis 10 minutes","Ajoute les mots nouveaux à ton carnet"])}
+  <div class="chips">${LV.map(k=>`<a class="chip lv" style="${lvs(k)};text-decoration:none;display:inline-flex;align-items:center" href="#res-${k}">${k}</a>`).join("")}</div>
+  ${LV.map(k=>`<h3 id="res-${k}" style="font-size:18px;margin:22px 0 4px;color:${LVCOL[k]}">${k} · ${LVINFO(k).name}</h3>${linkRows(RES[k])}`).join("")}
   <h3 style="font-size:18px;margin:22px 0 4px;color:var(--sky)">Dictionnaires en ligne</h3>${linkRows(DICTLINKS)}
   <div class="note"><b>Méthode conseillée</b>Écoute un épisode une première fois sans texte, une deuxième avec la transcription, puis répète 3 phrases à voix haute. Ajoute les mots nouveaux à ton carnet.</div></section>`;
 }
