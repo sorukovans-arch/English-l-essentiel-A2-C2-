@@ -108,6 +108,32 @@ a.row{color:inherit;text-decoration:none}
 .theme{border:0;border-radius:18px;padding:14px;background:color-mix(in srgb,var(--lv) 11%,var(--bg));color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:3px;min-height:150px}
 .theme .e{font-size:30px;line-height:1.1;margin-bottom:4px}.theme b{font-size:16px;line-height:1.2;color:var(--lv)}.theme small{font-size:13px;color:var(--mute);line-height:1.3;flex:1}.theme .cnt{font-size:12px;font-weight:700;color:var(--ink)}
 .theme .bar{margin-top:4px;background:color-mix(in srgb,var(--lv) 20%,var(--bg))}
+.lvgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0 6px}
+.lvgrid .chip{min-width:0;padding:6px 2px;width:100%}
+.resume{background:color-mix(in srgb,var(--lv) 10%,var(--bg));border-radius:16px;padding:12px;border:0;margin-bottom:12px}
+.memo{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border:2px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:16px;padding:12px 14px;margin:14px 0}
+.memo b{display:block;margin-bottom:2px}.memo ul{margin:4px 0 0;padding-left:20px}.memo li{margin:3px 0}
+.memo.sm{font-size:14px;margin:10px 0 4px;padding:10px 12px}
+.lstat{font-size:14px;font-weight:700;color:var(--lv,var(--sky));margin:8px 0 4px}
+.tl{margin:12px 0;color:var(--ink)}.tl svg{width:100%;height:auto;display:block}
+.conv{background:var(--card);border-radius:16px;padding:4px 14px 12px;margin:12px 0}
+.conv-out{margin-top:8px;font-size:15px}.conv-out .model{display:flex;gap:10px;align-items:center;margin:6px 0}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.pyr div{background:color-mix(in srgb,var(--sky) 14%,var(--bg));border-radius:12px;padding:8px 10px;font-size:14px;text-align:center}
+.pyr div:nth-child(2){background:color-mix(in srgb,var(--sky) 24%,var(--bg))}.pyr div:nth-child(3){background:color-mix(in srgb,var(--sky) 36%,var(--bg))}
+.cnt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.cnt2 div{background:var(--card);border-radius:14px;padding:10px;font-size:14px}.cnt2 span{display:block;font-size:22px}.cnt2 b{display:block;margin:4px 0}
+.frl{font-size:15px;color:var(--mute);margin:-2px 0 6px}
+.fb.ty{background:color-mix(in srgb,#f59e0b 16%,var(--bg))}.fb.ty h3{color:#b45309}
+.modesw{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:2px;margin:-8px 0 14px}
+.modesw button{border:0;background:transparent;border-radius:10px;min-height:36px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--mute)}
+.modesw button.on{background:var(--bg);color:var(--sky);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.opts.one{grid-template-columns:minmax(0,1fr)}.opts.one .opt{text-align:left;font-size:16px}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.starters .chip{font-weight:600;font-size:14px;min-height:40px}
+.wcard{border-left:5px solid var(--lv);background:color-mix(in srgb,var(--lv) 8%,var(--bg));border-radius:0 16px 16px 0;padding:12px 14px;margin-top:14px}
+.tgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media(max-width:430px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.tseg{grid-template-columns:repeat(5,minmax(0,1fr))}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}
 .how div{background:var(--card);border-radius:12px;padding:8px 9px;font-size:13px;line-height:1.3}
 .how b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:12px;margin-bottom:4px}
@@ -234,12 +260,12 @@ const LESSONS=[
 "!Place : <b>avant</b> le verbe principal, mais <b>après</b> le verbe be.",
 "#Present continuous : maintenant",
 "<b>am / is / are + verbe-ing</b>",
-"=He works in Lausanne. He's working right now.|Il travaille à Lausanne (habituellement). Il travaille en ce moment.",
+"=He works in London. He's working right now.|Il travaille à Londres (habituellement). Il travaille en ce moment.",
 "!<b>know, want, need, understand, like</b> ne se mettent en général pas au continu : <i>I know</i>, pas <i>I'm knowing</i>.",
 "#Prononciation du -s",
 "/s/ après un son sourd : works, stops. /z/ après un son sonore : plays, goes. /ɪz/ après s, sh, ch, x : watches, uses — une syllabe en plus."],
 q:[
-"fill|She ___ (work) in Lausanne.|works|He / she / it prend -s.|She works in Lausanne.",
+"fill|She ___ (work) in London.|works|He / she / it prend -s.|She works in London.",
 "fill|They ___ (be) ready.|are|Sujet pluriel → are.|They are ready.",
 "fill|He ___ (not / have) a ticket.|doesn't have|Après doesn't, base verbale : have, pas has.|He doesn't have a ticket.",
 "mc|___ she speak English?|Does|She = 3e personne du singulier → does.|Do;Does",
@@ -266,21 +292,21 @@ q:[
 "=The hotel has its own pool.|L'hôtel a sa propre piscine. (its = son ; it's = it is)",
 "#There is / There are",
 "=There is a problem. There are two problems.|Il y a un problème. Il y a deux problèmes.",
-"!<b>information, advice, luggage, equipment, news</b> sont indénombrables : some information, a piece of advice, two bags (pas <i>two luggages</i>)."],
+"!Piège : <b>information, advice, luggage, equipment, news</b> ne se mettent <b>jamais au pluriel</b> en anglais. <i>Luggage</i> veut dire « les bagages » en général, comme un tout (comme « le matériel »). Pour compter, on passe par un autre mot : <i>two bags</i>, <i>two pieces of luggage</i>, <i>a piece of advice</i>."],
 q:[
 "fix|Two comfortables seats.|Two comfortable seats.|L'adjectif est invariable.",
 "fill|This bag belongs to me. It's ___ .|mine|Pronom possessif : mine.|This bag belongs to me. It's mine.",
 "fill|There ___ (be) two people outside.|are|Two people est pluriel.|There are two people outside.",
 "fix|I like very much this hotel.|I really like this hotel.;I like this hotel very much.;I like this hotel a lot.|On ne sépare pas le verbe de son complément.",
 "mc|The hotel has ___ own pool.|its|Its = son / sa ; it's = it is.|its;it's",
-"mc|Can I have some ___ about the tour?|information|Information est indénombrable.|information;informations;an information",
+"mc|Can I have some ___ about the tour?|information|Information ne prend jamais de s en anglais (pas de « an information »).|information;informations;an information",
 "mc|Marc called ___ sister yesterday.|his|Le possessif s'accorde avec Marc (le possesseur).|his;her;its"]},
 
 {id:"A2-3",lv:"A2",t:"Past simple",s:"Un événement terminé à un moment passé.",m:25,b:[
 "#Formes essentielles",
-"=I visited Bangkok. She went to Vietnam.|J'ai visité Bangkok. Elle est allée au Vietnam.",
-"=I didn't visit Bangkok. She didn't go.|Je n'ai pas visité Bangkok. Elle n'y est pas allée.",
-"=Did you visit Bangkok? Did she go?|As-tu visité Bangkok ? Est-elle allée ?",
+"=I visited Rome. She went to Spain.|J'ai visité Rome. Elle est allée en Espagne.",
+"=I didn't visit Rome. She didn't go.|Je n'ai pas visité Rome. Elle n'y est pas allée.",
+"=Did you visit Rome? Did she go?|As-tu visité Rome ? Est-elle allée ?",
 "!Après <b>did / didn't</b>, le verbe est à la base : <i>Did you go?</i> — jamais <i>Did you went?</i>",
 "#Les verbes réguliers",
 "*work → worked • arrive → arrived • study → studied",
@@ -292,14 +318,14 @@ q:[
 "#Marqueurs de temps",
 "yesterday, last night, last week, two days ago, in 2025, when I was younger.",
 "#Raconte ton voyage",
-"=I arrived in Bangkok yesterday. I took a taxi to my hotel, checked in and went out for dinner. I didn't sleep well, so I decided to rest before my flight.|Je suis arrivé à Bangkok hier. J'ai pris un taxi, fait mon check-in et suis sorti dîner. J'ai mal dormi, alors j'ai décidé de me reposer avant mon vol."],
+"=I arrived in Rome yesterday. I took a taxi to my hotel, checked in and went out for dinner. I didn't sleep well, so I decided to rest before my flight.|Je suis arrivé à Rome hier. J'ai pris un taxi, fait mon check-in et suis sorti dîner. J'ai mal dormi, alors j'ai décidé de me reposer avant mon vol."],
 q:[
 "fill|Yesterday, I ___ (take) a taxi.|took|Passé irrégulier : take → took.|Yesterday, I took a taxi.",
 "fill|We ___ (not / go) out last night.|didn't go|Base verbale après didn't.|We didn't go out last night.",
 "fill|___ you ___ (see) the city yesterday?|did see;did you see|Question au past simple : Did + sujet + base.|Did you see the city yesterday?",
 "fill|I ___ (be) tired after the flight.|was|Passé de be avec I → was.|I was tired after the flight.",
 "fill|They ___ (buy) a new bag last week.|bought|Passé irrégulier : buy → bought.|They bought a new bag last week.",
-"fix|Did you went to Bangkok?|Did you go to Bangkok?|Après did, base verbale : go.",
+"fix|Did you went to the cinema?|Did you go to the cinema?|Après did, base verbale : go.",
 "fix|She didn't ate breakfast.|She didn't eat breakfast.;She didn't have breakfast.|Après didn't, base verbale.",
 "mc|___ you at the hotel last night?|Were|Pas de did avec be.|Did;Were;Was",
 "tr|J'ai pris un taxi hier.|I took a taxi yesterday.;Yesterday I took a taxi.;I took a cab yesterday.|Yesterday → past simple.",
@@ -313,8 +339,8 @@ q:[
 "=I like music. I travel by plane. I speak French.|J'aime la musique. Je voyage en avion. Je parle français.",
 "#Some / any / much / many",
 "=I have some questions. Do you have any questions?|J'ai quelques questions. As-tu des questions ?",
-"*<b>many</b> + pluriel dénombrable : many people",
-"*<b>much</b> + indénombrable : much time",
+"*<b>many</b> + un mot au pluriel, qu'on peut compter : many people, many bags",
+"*<b>much</b> + un mot qui ne se met pas au pluriel : much time, much money, much luggage",
 "*<b>a lot of</b> + les deux : a lot of luggage, a lot of people",
 "*<b>a few</b> days = quelques jours ; <b>a little</b> time = un peu de temps",
 "#Comparatifs & superlatifs",
@@ -327,8 +353,8 @@ q:[
 q:[
 "mc|I need ___ umbrella.|an|Umbrella commence par un son voyelle → an.|a;an;the",
 "mc|I booked a room. ___ room was clean.|The|La chambre est déjà mentionnée → the.|A;The;An",
-"mc|How ___ luggage do you have?|much|Luggage est indénombrable → much.|much;many",
-"mc|I have ___ friends in Bangkok.|a few|Friends est dénombrable → a few.|a few;a little",
+"mc|How ___ luggage do you have?|much|Luggage = « les bagages » en général, sans pluriel possible (pas de « luggages ») → much. Pour compter : How many bags?|much;many",
+"mc|I have ___ friends in Paris.|a few|On peut compter les amis (1, 2, 3…) → a few.|a few;a little",
 "fill|This hotel is ___ (cheap) than that one.|cheaper|Comparatif d'un adjectif court : -er.|This hotel is cheaper than that one.",
 "fill|This is the ___ (good) option.|best|Superlatif irrégulier : good → better → the best.|This is the best option.",
 "mc|I don't have ___ cash.|any|Phrase négative → any.|some;any;many",
@@ -337,7 +363,7 @@ q:[
 {id:"A2-5",lv:"A2",t:"Prépositions & questions",s:"Temps, lieux, déplacements et questions naturelles.",m:20,b:[
 "#In / on / at",
 "T:;in;on;at","T:Temps;in December, in 2027, in the morning;on Monday, on 14 December;at 7 pm, at night","T:Lieu;in Switzerland, in a room;on the bus, on the plane;at the airport, at the hotel",
-"Déplacements : <b>go to</b> the airport ; <b>arrive at</b> the airport ; <b>arrive in</b> Bangkok ; <b>get on</b> a plane ; <b>get in</b> a taxi.",
+"Déplacements : <b>go to</b> the airport ; <b>arrive at</b> the airport ; <b>arrive in</b> Paris ; <b>get on</b> a plane ; <b>get in</b> a taxi.",
 "#Questions ouvertes",
 "=What do you do?|Quel est ton métier ?",
 "=Where are you staying?|Où loges-tu ?",
@@ -349,12 +375,12 @@ q:[
 "=Who called you? Who did you call?|Qui t'a appelé ? (who sujet) / Qui as-tu appelé ? (who complément)"],
 q:[
 "mc|My flight leaves ___ 7 pm.|at|Heure précise → at.|in;on;at",
-"fill|I arrived ___ Bangkok ___ Monday.|in on|Arrive in + ville ; on + jour.|I arrived in Bangkok on Monday.",
+"fill|I arrived ___ Paris ___ Monday.|in on|Arrive in + ville ; on + jour.|I arrived in Paris on Monday.",
 "fix|Could you tell me where is the gate?|Could you tell me where the gate is?|Question indirecte : sujet avant le verbe.",
 "mc|I'll see you ___ Monday.|on|On + jour.|in;on;at",
 "mc|We arrived ___ the airport at six.|at|Arrive at + lieu précis.|to;at;in",
 "mc|What time ___ the bus leave?|does|Question au présent simple avec un sujet singulier.|does;is;do",
-"tr|Combien de bagages as-tu ? (utilise bags)|How many bags do you have?;How many bags have you got?|Bags est dénombrable → how many."]},
+"tr|Combien de bagages as-tu ? (utilise bags)|How many bags do you have?;How many bags have you got?|On compte les sacs (1, 2, 3…) → how many."]},
 
 {id:"A2-6",lv:"A2",t:"Travel English",s:"À répéter d'abord en anglais, puis sans regarder.",m:20,b:["@phr:travel"],
 q:[
@@ -379,7 +405,7 @@ q:[
 "=While I was waiting for my flight, I was reading a book.|Pendant que j'attendais mon vol, je lisais un livre.",
 "<b>Past simple</b> : l'événement. <b>Past continuous</b> : l'arrière-plan, l'action en cours.",
 "#Used to : une ancienne habitude",
-"=I used to work in a ski shop.|Avant, je travaillais dans un magasin de ski.",
+"=I used to work in a bookshop.|Avant, je travaillais dans une librairie.",
 "=I didn't use to travel alone. Did you use to live here?|Avant, je ne voyageais pas seul. Tu habitais ici avant ?",
 "#Ne pas confondre",
 "=I used to work nights.|Avant, je travaillais de nuit.",
@@ -393,7 +419,7 @@ q:[
 "fill|While we were eating, it ___ (start) to rain.|started|Événement ponctuel → past simple.|While we were eating, it started to rain.",
 "fill|At 8 pm yesterday, she ___ (still / work).|was still working|Action en cours à un moment précis du passé.|At 8 pm yesterday, she was still working.",
 "fill|When I arrived, the train ___ (already / leave).|had already left|Action antérieure à une autre action passée → past perfect.|When I arrived, the train had already left.",
-"fill|I ___ (use to / work) in a ski shop, but not now.|used to work|Ancienne habitude → used to + base.|I used to work in a ski shop, but not now.",
+"fill|I ___ (use to / work) in a bookshop, but not now.|used to work|Ancienne habitude → used to + base.|I used to work in a bookshop, but not now.",
 "fill|I'm used to ___ (work) at night.|working|Be used to + verbe-ing.|I'm used to working at night.",
 "tr|Je regardais un film quand il a appelé.|I was watching a film when he called.;I was watching a movie when he called.;When he called, I was watching a film.;When he called, I was watching a movie.;I was watching a film when he phoned.|Arrière-plan (past continuous) + événement (past simple).",
 "tr|J'ai l'habitude de travailler sous pression.|I'm used to working under pressure.|Be used to + -ing.",
@@ -404,10 +430,10 @@ q:[
 "=I have travelled to Asia. She has been to Japan.|J'ai voyagé en Asie. Elle est déjà allée au Japon.",
 "=I haven't finished yet. Have you ever been there?|Je n'ai pas encore fini. Y es-tu déjà allé ?",
 "#Quand l'utiliser ?",
-"=I've visited Thailand three times.|Expérience sans date : j'ai visité la Thaïlande trois fois.",
+"=I've visited Italy three times.|Expérience sans date : j'ai visité l'Italie trois fois.",
 "=I've lost my passport.|Résultat actuel : je l'ai perdu et je ne l'ai toujours pas.",
 "=I've lived in Switzerland for ten years.|Situation qui continue : j'y vis depuis dix ans.",
-"!Dès qu'il y a une <b>date terminée</b> (yesterday, last week, in 2023), c'est le past simple : <i>I went to Vietnam last week.</i>",
+"!Dès qu'il y a une <b>date terminée</b> (yesterday, last week, in 2023), c'est le past simple : <i>I went to Spain last week.</i>",
 "#Since, for, already, yet, just, ever, never",
 "*<b>since</b> 2020 : depuis un point de départ • <b>for</b> three years : depuis une durée",
 "*<b>already</b> : déjà • <b>yet</b> : encore / déjà (questions et négations)",
@@ -424,32 +450,35 @@ q:[
 "mc|I've lived here ___ 2020.|since|2020 est un point de départ → since.|for;since",
 "mc|I've worked here ___ five years.|for|Five years est une durée → for.|for;since",
 "mc|She hasn't finished her work ___ .|yet|Pas encore → yet en fin de phrase négative.|yet;since;already",
-"fill|I ___ (never / see) snow in Thailand.|have never seen|Expérience jusqu'à présent.|I've never seen snow in Thailand.",
-"fix|I have been to Vietnam last week.|I went to Vietnam last week.|Last week = période terminée → past simple.",
+"fill|I ___ (never / see) a whale.|have never seen|Expérience jusqu'à présent.|I've never seen a whale.",
+"fix|I have been to Spain last week.|I went to Spain last week.|Last week = période terminée → past simple.",
 "tr|Je n'ai jamais visité le Japon.|I've never been to Japan.;I've never visited Japan.|Expérience → present perfect.",
 "tr|Je vis ici depuis trois ans.|I've lived here for three years.;I've been living here for three years.|Depuis + durée → present perfect + for.",
 "tr|Je viens d'arriver à l'aéroport.|I've just arrived at the airport.;I just arrived at the airport.|Venir de → have just + participe.",
 "dict||I've lived in Switzerland for ten years.|Present perfect + for."]},
 
 {id:"B1-3",lv:"B1",t:"Futur & modaux",s:"Parler de ses projets, demander, conseiller.",m:25,b:[
-"#Trois manières de parler du futur",
-"<b>will + base</b> : décision spontanée, promesse, prédiction.",
-"=I'll help you. I think it will rain.|Je vais t'aider. Je pense qu'il va pleuvoir.",
-"<b>be going to + base</b> : intention déjà décidée, prédiction avec indice.",
-"=I'm going to improve my English.|Je vais améliorer mon anglais.",
-"<b>Present continuous</b> : arrangement prévu.",
-"=I'm flying to Geneva tomorrow.|Je prends l'avion pour Genève demain.",
-"#Les modaux les plus utiles",
-"*<b>can</b> : capacité, permission • <b>could</b> : demande polie",
-"*<b>should</b> : conseil • <b>must</b> : obligation forte • <b>have to</b> : obligation",
-"*<b>might</b> : possibilité • <b>would</b> : conditionnel, politesse (I'd like…)",
-"!Après un modal : ni <b>-s</b>, ni <b>to</b>. <i>She can speak English.</i>",
-"#Interdiction ou absence d'obligation ?",
-"=You mustn't smoke here.|Il est interdit de fumer ici.",
-"=You don't have to pay.|Tu n'es pas obligé de payer.",
-"#Conditions",
-"=If I have time, I'll visit the city.|Condition possible.",
-"=If I had more time, I would travel more.|Hypothèse.",
+"#Le futur : 3 façons simples",
+"@tl:future",
+"<b>1. will + verbe</b> : ce que tu décides <b>sur le moment</b>, une promesse, une prévision.",
+"=The phone is ringing. I'll answer it.|Le téléphone sonne. Je vais répondre. (décidé à l'instant)",
+"=I'll call you tomorrow. I promise.|Je t'appellerai demain. Promis.",
+"=I think it will rain.|Je pense qu'il va pleuvoir.",
+"<b>2. be going to + verbe</b> : un <b>projet déjà décidé</b>.",
+"=I'm going to learn English this year.|Je vais apprendre l'anglais cette année. (c'est décidé)",
+"=Look at the sky! It's going to rain.|Regarde le ciel ! Il va pleuvoir. (on le voit déjà)",
+"<b>3. be + verbe-ing</b> : un <b>rendez-vous ou un plan fixé</b> (billet, réservation).",
+"=I'm meeting Sarah at 7.|Je retrouve Sarah à 19 h. (c'est prévu)",
+"!Astuce : si c'est noté dans ton agenda → <b>be + -ing</b>. Si c'est décidé dans ta tête → <b>going to</b>. Si tu décides maintenant → <b>will</b>.",
+"#Les modaux : des petits mots qui changent le sens",
+"T:Mot;Sens;Exemple","T:can;pouvoir, savoir faire;I can swim. (je sais nager)","T:could;pourrais-tu (poli);Could you help me?","T:should;devrais (conseil);You should rest. (tu devrais te reposer)","T:must;dois (obligation forte);You must wear a helmet.","T:have to;dois (règle, obligation);I have to work tomorrow.","T:might;peut-être;I might come. (je viendrai peut-être)","T:would;-rais (conditionnel, politesse);I would like a coffee.",
+"!Après ces mots : <b>pas de to</b> et <b>pas de -s</b>. <i>She can swim</i> (pas <i>she cans</i>, pas <i>can to swim</i>). Exception : <i>have to</i> se conjugue : <i>she has to</i>.",
+"#Interdit ou pas obligé ?",
+"=You mustn't smoke here.|Tu ne dois pas fumer ici. (c'est interdit)",
+"=You don't have to pay.|Tu n'es pas obligé de payer. (c'est gratuit, mais tu peux)",
+"#Si… : le conditionnel simple",
+"=If I have time, I'll call you.|Si j'ai le temps, je t'appellerai. (c'est possible)",
+"=If I had more money, I would travel.|Si j'avais plus d'argent, je voyagerais. (j'imagine)",
 "!Jamais <b>will</b> ni <b>would</b> juste après <b>if</b>."],
 q:[
 "fill|I've decided: I ___ (going to / learn) English.|am going to learn|Intention décidée → be going to.|I've decided: I'm going to learn English.",
@@ -480,8 +509,8 @@ q:[
 "=I'm bored. This film is boring.|Je m'ennuie. Ce film est ennuyeux.",
 "=Can I take a photo?|Puis-je prendre une photo ? (pas : make a photo)",
 "#Depuis, temps et faux amis",
-"=How long have you been in Thailand?|Depuis combien de temps es-tu en Thaïlande ?",
-"=Currently, I work in Lausanne.|Actuellement, je travaille à Lausanne.",
+"=How long have you been in Canada?|Depuis combien de temps es-tu au Canada ?",
+"=Currently, I work in a bank.|Actuellement, je travaille dans une banque.",
 "=I'm looking forward to seeing you.|J'ai hâte de te voir.",
 "#Accords",
 "=The people are very friendly.|Les gens sont très sympathiques (people = pluriel).",
@@ -494,13 +523,13 @@ q:[
 "fix|I have 30 years.|I'm 30.;I'm 30 years old.;I'm thirty.;I'm thirty years old.|L'âge se dit avec be.",
 "fix|She is more tall than me.|She is taller than me.;She is taller than I am.|Adjectif court → -er, sans more.",
 "fix|The people is very friendly.|The people are very friendly.|People est pluriel.",
-"fix|I need some informations.|I need some information.|Information est indénombrable.",
+"fix|I need some informations.|I need some information.|Information ne prend jamais de s en anglais.",
 "fix|We discussed about the plan.|We discussed the plan.;We talked about the plan.|Discuss something, sans about.",
 "fix|He said me that the flight was late.|He told me that the flight was late.;He told me the flight was late.;He said that the flight was late.;He said the flight was late.|Tell someone / say something.",
 "fix|I'm boring at the airport. (sens : je m'ennuie)|I'm bored at the airport.|Bored = ce que je ressens ; boring = ce qui ennuie.",
-"fix|Since how long are you in Thailand?|How long have you been in Thailand?|Depuis combien de temps → How long have you been…",
+"fix|Since how long are you in Canada?|How long have you been in Canada?|Depuis combien de temps → How long have you been…",
 "fix|I look forward to see you.|I look forward to seeing you.;I'm looking forward to seeing you.|To est ici une préposition → -ing.",
-"fix|Actually, I work in Lausanne. (sens : actuellement)|Currently, I work in Lausanne.;At the moment, I work in Lausanne.;I currently work in Lausanne.;Currently, I'm working in Lausanne.|Actually = en fait ; currently = actuellement.",
+"fix|Actually, I work in a bank. (sens : actuellement)|Currently, I work in a bank.;At the moment, I work in a bank.;I currently work in a bank.;Currently, I'm working in a bank.|Actually = en fait ; currently = actuellement.",
 "fix|Can I make a photo?|Can I take a photo?;Can I take a picture?;Could I take a photo?|On prend (take) une photo.",
 "fix|I don't know what does it mean.|I don't know what it means.|Question indirecte : pas de does."]},
 
@@ -631,7 +660,7 @@ q:[
 "=The results will be announced tomorrow.|Les résultats seront annoncés demain.",
 "!Le « on » français se traduit souvent par un passif : <i>On m'a volé mon sac</i> → <i>My bag was stolen.</i>",
 "#Passif avec say, believe, expect",
-"=The festival is said to be the best in Europe.|On dit que le festival est le meilleur d'Europe.",
+"=The museum is said to be the best in Europe.|On dit que ce musée est le meilleur d'Europe.",
 "=It is expected that prices will rise.|On s'attend à ce que les prix augmentent.",
 "#Causatif : faire faire",
 "=I had my car repaired.|J'ai fait réparer ma voiture.",
@@ -642,7 +671,7 @@ q:[
 "mc|Your room ___ right now.|is being cleaned|Passif au présent continu.|is cleaned;is being cleaned;is cleaning",
 "mc|The flight ___ because of the storm.|has been cancelled|Passif au present perfect (résultat actuel).|has cancelled;has been cancelled;is cancelling",
 "mc|I need to ___ before the interview.|get my hair cut|Causatif : get + objet + participe.|cut my hair by someone;get my hair cut;get cut my hair",
-"mc|The festival is said ___ the biggest in Switzerland.|to be|Be said to + infinitif.|being;to be;that it is",
+"mc|The museum is said ___ the oldest in the country.|to be|Be said to + infinitif.|being;to be;that it is",
 "fill|English ___ (speak) all over the world.|is spoken|Passif présent.|English is spoken all over the world.",
 "fix|My car was stole last night.|My car was stolen last night.|Passif : be + participe passé (stolen).",
 "tr|On m'a volé mon téléphone.|My phone was stolen.;My phone has been stolen.;I had my phone stolen.;Someone stole my phone.|Le « on » français devient souvent un passif.",
@@ -684,16 +713,16 @@ q:[
 "#Omission et préposition",
 "=This is the hotel I stayed in.|Pronom complément omis, préposition en fin de phrase.",
 "=He arrived late, which annoyed everyone.|Which reprend toute la proposition.",
-"!« Dont » n'a pas d'équivalent direct : <i>the festival I told you about</i>, <i>the man whose car…</i>"],
+"!« Dont » n'a pas d'équivalent direct : <i>the book I told you about</i>, <i>the man whose car…</i>"],
 q:[
 "mc|The man ___ helped me was very kind.|who|Personne sujet → who (ou that).|who;which;whose",
 "mc|That's the woman ___ bag was stolen.|whose|Possession → whose.|who;whose;which",
-"mc|Lausanne, ___ I work, is on Lake Geneva.|where|Lieu → where ; virgules = explicative.|which;where;that",
+"mc|Manchester, ___ I work, is in the north of England.|where|Lieu → where ; virgules = explicative.|which;where;that",
 "mc|My brother, ___ lives in Bern, is a nurse.|who|Explicative (virgules) : jamais that.|that;who;which",
 "mc|This is the hotel ___.|I stayed in|Préposition rejetée en fin, pronom omis.|I stayed;I stayed in;where I stayed in|This is the hotel I stayed in.",
 "mc|He arrived late, ___ annoyed everyone.|which|Which reprend toute la proposition.|that;what;which",
 "fix|The people which I met were friendly.|The people who I met were friendly.;The people that I met were friendly.;The people I met were friendly.;The people whom I met were friendly.|Personnes → who / that, ou pronom omis.",
-"tr|C'est le festival dont je t'ai parlé.|This is the festival I told you about.;This is the festival that I told you about.;That's the festival I told you about.;It's the festival I told you about.;This is the festival which I told you about.;That's the festival that I told you about.|« Dont » : la préposition passe à la fin."]},
+"tr|C'est le livre dont je t'ai parlé.|This is the book I told you about.;This is the book that I told you about.;That's the book I told you about.;It's the book I told you about.;This is the book which I told you about.;That's the book that I told you about.|« Dont » : la préposition passe à la fin."]},
 
 {id:"B2-7",lv:"B2",t:"Gérondif ou infinitif",s:"-ing ou to ? Parfois, le sens change.",m:25,b:[
 "#Verbe + -ing",
@@ -751,7 +780,7 @@ q:[
 "=Although it was expensive, we booked it.|Bien que ce soit cher, nous l'avons réservé.",
 "=Despite the price, we booked it.|Malgré le prix, nous l'avons réservé.",
 "#Contraste",
-"=I like the city, whereas my girlfriend prefers the beach.|J'aime la ville, tandis que ma copine préfère la plage.",
+"=I like the city, whereas my sister prefers the beach.|J'aime la ville, tandis que ma sœur préfère la plage.",
 "*<b>however, nevertheless, on the other hand</b> : en début de phrase, suivis d'une virgule",
 "#Conséquence et but",
 "*<b>therefore, as a result, consequently</b> : conséquence",
@@ -761,8 +790,8 @@ q:[
 q:[
 "mc|___ the rain, we went hiking.|Despite|Despite + nom.|Although;Despite;However",
 "mc|___ it was raining, we went hiking.|Even though|Even though + proposition.|Despite;Even though;In spite of",
-"mc|I like the city, ___ my girlfriend prefers the beach.|whereas|Whereas = tandis que.|whereas;therefore;despite",
-"mc|The flight was cancelled. ___, we spent the night in Doha.|As a result|Conséquence.|As a result;Although;Whereas",
+"mc|I like the city, ___ my sister prefers the beach.|whereas|Whereas = tandis que.|whereas;therefore;despite",
+"mc|The flight was cancelled. ___, we spent the night at the airport.|As a result|Conséquence.|As a result;Although;Whereas",
 "mc|I'm saving money ___ travel next year.|in order to|In order to + base.|so that;in order to;for",
 "mc|I'm saving money ___ I can travel next year.|so that|So that + proposition.|so that;in order to;for",
 "mc|You can borrow my car ___ you drive carefully.|as long as|Condition : à condition que.|as long as;as soon as;as well as",
@@ -881,7 +910,7 @@ q:[
 "#Le subjonctif anglais",
 "Après <b>suggest, recommend, insist, demand</b> ou <b>it's essential / vital that</b> : base verbale pour tous les sujets.",
 "=The doctor recommended that he get more rest.|… qu'il se repose davantage (pas gets).",
-"=It's essential that every volunteer be on time.|Il est essentiel que chaque bénévole soit à l'heure.",
+"=It's essential that every employee be on time.|Il est essentiel que chaque employé soit à l'heure.",
 "#Would rather, had better, it's time",
 "=I'd rather stay here tonight.|Je préférerais rester ici (même sujet + base).",
 "=I'd rather you didn't smoke in the car.|Je préférerais que tu ne fumes pas (autre sujet + prétérit).",
@@ -892,7 +921,7 @@ q:[
 "!<b>suggest</b> ne se construit jamais avec <i>someone to</i> : <i>I suggest you take</i> ou <i>I suggest taking</i>."],
 q:[
 "mc|The doctor recommended that he ___ more rest.|get|Subjonctif : base verbale.|gets;get;to get",
-"mc|It's essential that every volunteer ___ on time.|be|Subjonctif de be.|is;be;will be",
+"mc|It's essential that every employee ___ on time.|be|Subjonctif de be.|is;be;will be",
 "mc|I'd rather you ___ smoke in the car.|didn't|Would rather + autre sujet + prétérit.|don't;didn't;won't",
 "mc|It's high time we ___ home.|went|It's time + prétérit.|go;went;will go",
 "mc|You'd better ___ now, or you'll miss the bus.|leave|Had better + base.|to leave;leave;leaving",
@@ -929,7 +958,7 @@ q:[
 "=Young people tend to travel more than before.|… ont tendance à…",
 "=The flight appears to be delayed.|Le vol semble retardé.",
 "=It could be argued that tourism does more harm than good.|On pourrait soutenir que…",
-"=This is, arguably, the best festival in Europe.|C'est sans doute…",
+"=This is, arguably, the best museum in Europe.|C'est sans doute…",
 "*to some extent • it is likely that • in most cases",
 "#Adoucir une demande",
 "=I was wondering if you could help me.|Je me demandais si vous pourriez m'aider.",
@@ -939,7 +968,7 @@ q:[
 "mc|Version formelle de «We need more staff.»|Additional staff are required.|Registre formel : be required, additional.|We want more people.;Additional staff are required.;More staff is needed now!",
 "mc|Quel verbe est le plus formel pour « buy » ?|purchase|Purchase = registre écrit.|get;pick up;purchase",
 "mc|Young people ___ to travel more than before.|tend|Tend to = avoir tendance à.|tend;use;are used",
-"mc|___, this is the best festival in Europe. (on peut soutenir que)|Arguably|Arguably = on peut affirmer que.|Arguably;Surely;Absolutely|Arguably, this is the best festival in Europe.",
+"mc|___, this is the best museum in Europe. (on peut soutenir que)|Arguably|Arguably = on peut affirmer que.|Arguably;Surely;Absolutely|Arguably, this is the best museum in Europe.",
 "mc|I was ___ if you could help me.|wondering|I was wondering if = demande très polie.|asking;wondering;thinking",
 "mc|___ I can't come to the meeting.|I'm afraid|I'm afraid = j'ai le regret.|I'm scared;I'm afraid;I fear that",
 "tr|Il semble que le vol soit retardé.|It seems that the flight is delayed.;The flight seems to be delayed.;It appears that the flight is delayed.;The flight appears to be delayed.;It seems the flight is delayed.;It seems that the flight has been delayed.;The flight seems to have been delayed.|Seem / appear = prudence.",
@@ -972,7 +1001,7 @@ q:[
 {id:"C2-2",lv:"C2",t:"Phrasal verbs avancés",s:"Le registre des natifs au travail et dans les médias.",m:20,b:[
 "=I can't put up with this noise.|Supporter.",
 "=She came up with a brilliant idea.|Trouver, imaginer.",
-"=The police are looking into the incident.|Enquêter sur.",
+"=The insurance company is looking into the claim.|Examiner, enquêter sur.",
 "=The deal fell through.|Échouer, tomber à l'eau.",
 "=We need to iron out a few problems.|Aplanir, régler.",
 "=The show didn't live up to our expectations.|Être à la hauteur de.",
@@ -982,8 +1011,8 @@ q:[
 "=The survey was carried out in 2025.|Réaliser, mener."],
 q:[
 "mc|I can't ___ this noise any longer.|put up with|Put up with = supporter.|put up with;put off;put through",
-"mc|She ___ a brilliant idea for the festival.|came up with|Come up with = trouver (une idée).|came up with;came across;came down with",
-"mc|The police are ___ the incident.|looking into|Look into = enquêter sur.|looking into;looking up to;looking over",
+"mc|She ___ a brilliant idea for the campaign.|came up with|Come up with = trouver (une idée).|came up with;came across;came down with",
+"mc|The insurance company is ___ the claim.|looking into|Look into = enquêter sur.|looking into;looking up to;looking over",
 "mc|The deal ___ at the last minute.|fell through|Fall through = tomber à l'eau.|fell through;fell out;fell for",
 "mc|We need to ___ a few problems before the launch.|iron out|Iron out = aplanir.|iron out;rule out;phase out",
 "mc|The new manager didn't ___ our expectations.|live up to|Live up to = être à la hauteur de.|live up to;live on;live through",
@@ -1004,7 +1033,7 @@ q:[
 "#Autres nuances",
 "=We might as well walk.|Autant y aller à pied.",
 "=I can't help laughing.|Je ne peux pas m'empêcher de rire.",
-"=All volunteers are to report at 8.|Be to : consigne officielle."],
+"=All staff are to report at 8.|Be to : consigne officielle."],
 q:[
 "mc|I ___ a taxi: my friend picked me up.|didn't need to take|Pas fait, car pas nécessaire.|needn't have taken;didn't need to take;mustn't take",
 "mc|I ___ so much food: nobody was hungry.|needn't have cooked|Fait, mais inutilement.|didn't need to cook;needn't have cooked;mustn't have cooked",
@@ -1012,7 +1041,7 @@ q:[
 "mc|After the fire, the firefighters ___ rescue everyone.|were able to|Réussite ponctuelle.|could;were able to;can",
 "mc|The bus is late. We ___ as well walk.|might|Might as well = autant.|should;might;would",
 "mc|I can't help ___ when I see that video.|laughing|Can't help + -ing.|laugh;to laugh;laughing",
-"mc|All volunteers ___ report to the main gate at 8.|are to|Be to = consigne officielle.|are to;would;are going",
+"mc|All staff ___ report to the main gate at 8.|are to|Be to = consigne officielle.|are to;would;are going",
 "fix|I needn't have go to the bank.|I needn't have gone to the bank.;I didn't need to go to the bank.|Needn't have + participe passé."]},
 
 {id:"C2-4",lv:"C2",t:"Ellipse & substitution",s:"Ne pas répéter : so, neither, do, one.",m:20,b:[
@@ -1057,7 +1086,7 @@ q:[
 
 {id:"C2-6",lv:"C2",t:"Précision & mots confondus",s:"Les distinctions que même les natifs ratent.",m:20,b:[
 "*<b>affect</b> (verbe) / <b>effect</b> (nom)",
-"*<b>fewer</b> + dénombrable / <b>less</b> + indénombrable",
+"*<b>fewer</b> + ce qu'on compte (fewer people) / <b>less</b> + ce qu'on ne compte pas (less money)",
 "*<b>lie</b> (s'allonger : lie, lay, lain) / <b>lay</b> (poser : lay, laid, laid)",
 "*<b>who</b> (sujet) / <b>whom</b> (complément, soutenu)",
 "*<b>sensitive</b> (sensible, émotif) / <b>sensible</b> (raisonnable)",
@@ -1068,7 +1097,7 @@ q:[
 "=The heat affected my sleep. The effect was immediate.|La chaleur a affecté mon sommeil. L'effet a été immédiat."],
 q:[
 "mc|The heat ___ my sleep.|affected|Affect = verbe.|effected;affected;effet",
-"mc|There were ___ people than expected.|fewer|Fewer + dénombrable.|less;fewer;lesser",
+"mc|There were ___ people than expected.|fewer|On compte les gens → fewer.|less;fewer;lesser",
 "mc|I need to ___ down for a minute.|lie|Lie down = s'allonger.|lay;lie;lain",
 "mc|To ___ it may concern,|whom|Whom = complément, soutenu.|who;whom;whose",
 "mc|She's very ___: she cries at every film.|sensitive|Sensitive = émotif.|sensible;sensitive;sensational",
@@ -1111,7 +1140,7 @@ const PH=[
 ["social","J'ai l'habitude de travailler sous pression.","I'm used to working under pressure."],
 ["social","J'aimerais travailler à l'étranger.","I'd like to work abroad."],
 ["social","Pourriez-vous m'expliquer les étapes ?","Could you walk me through the process?"],
-["social","Je coordonne une équipe de bénévoles.","I coordinate a team of volunteers."],
+["social","Je gère une petite équipe.","I manage a small team."],
 ["social","Je reste calme dans les situations d'urgence.","I stay calm in emergency situations."],
 ["adv","C'est un bon argument, mais…","That's a fair point, but…"],
 ["adv","Je comprends ton point de vue.","I see where you're coming from."],
@@ -1177,7 +1206,7 @@ C1:[
 "mc|___ I need is a holiday.|What|That;What;Which",
 "mc|We need to ___ a decision quickly.|make|do;make;take",
 "mc|Not only ___ late, but she also lost the keys.|was she|she was;was she;she is",
-"ls|Had it not been for the volunteers, the event would have been a disaster.|Que dit la phrase ?|Les bénévoles ont sauvé l'événement|Les bénévoles ont causé un désastre;Les bénévoles ont sauvé l'événement;Il n'y avait pas de bénévoles",
+"ls|Had it not been for the rain, the match would have been a great success.|Que dit la phrase ?|La pluie a gâché le match|La pluie a gâché le match;Le match a été un grand succès;Il n'a pas plu pendant le match",
 "ls|Should you have any further questions, please do not hesitate to contact us.|Dans quel contexte entend-on cette phrase ?|La fin d'un e-mail formel|Une conversation entre amis;La fin d'un e-mail formel;Une annonce d'urgence"],
 C2:[
 "mc|I ___ have bought so much food; half of it went to waste.|needn't|didn't need to;needn't;mustn't",
@@ -1207,7 +1236,7 @@ const PROMPTS=[
 ["There is / there are",/\bthere\s+(is|are|'s)\b/i]],
 model:"I live in a small town in Switzerland. I work in a hospital, and my job is often busy. I usually work in the morning, but sometimes I work at night. In my free time, I like travelling and cooking. My sister lives near me, and we often have dinner together. There is a beautiful lake near my home. I'm learning English because I want to travel more."},
 {lv:"B1",t:"Raconte ton voyage",d:"8 à 10 phrases : où tu es allé, ce que tu as fait, un problème, ton prochain projet. Au moins 2 verbes irréguliers et 3 temps.",min:80,max:160,checks:"B1",
-model:"Last month I flew to Bangkok with my girlfriend. When we arrived, it was raining and the traffic was terrible, so we took the train to our hotel. We spent three days in the city. We visited temples, ate a lot of street food and met some friendly people. One night, while we were walking near the river, I lost my phone, but a taxi driver found it and brought it back. I've never seen anything like that before. Next year, I'm going to travel for several months, and I'd like to improve my English before I leave."},
+model:"Last month I flew to Lisbon with a friend. When we arrived, it was raining and the traffic was terrible, so we took the train to our hotel. We spent three days in the city. We visited old churches, ate a lot of street food and met some friendly people. One night, while we were walking near the river, I lost my phone, but a taxi driver found it and brought it back. I've never seen anything like that before. Next year, I'm going to travel for several months, and I'd like to improve my English before I leave."},
 {lv:"B2",t:"Pour ou contre",d:"150 à 220 mots : travailler à l'étranger, avantages et inconvénients. 3 connecteurs, un conditionnel, un passif.",min:150,max:240,checks:[
 ["3 connecteurs (however, although, whereas, therefore, despite, on the other hand…)",t=>(t.match(/\b(however|although|even though|whereas|therefore|despite|in spite of|on the other hand|as a result|nevertheless|moreover|furthermore)\b/gi)||[]).length>=3],
 ["Un conditionnel (if… would)",/\bif\b[^.]*\b(would|'d)\b|\b(would|'d)\b[^.]*\bif\b/i],
@@ -1220,7 +1249,7 @@ model:"Working abroad is often seen as a dream, but it has both advantages and d
 ["Vocabulaire formel (regarding, request, compensation, I would be grateful…)",t=>(t.match(/\b(regarding|request|compensation|reimbursement|inconvenience|I would be grateful|I am writing|further to|accordingly|hereby)\b/gi)||[]).length>=2],
 ["Une structure avancée (Should you…, Had I…, Not only…)",/\b(should you|had i|had we|were i|not only (did|was|had)|never have i|i would appreciate)\b/i],
 ["Formule de clôture (Yours sincerely / faithfully)",/\byours (sincerely|faithfully)\b|\bkind regards\b/i]],
-model:"Dear Sir or Madam,\n\nI am writing to complain about the cancellation of flight LX 180 from Bangkok to Zurich on 12 December. Not only was the flight cancelled less than three hours before departure, but no member of staff was available to explain the situation or to offer an alternative.\n\nAs a result, I was obliged to book a hotel room at my own expense and to purchase a new ticket for the following day. I have attached copies of all the relevant receipts.\n\nUnder the applicable passenger rights regulations, I believe I am entitled to compensation, in addition to the reimbursement of the costs mentioned above. I would therefore be grateful if you could process my claim within the next fourteen days.\n\nShould you require any further information, please do not hesitate to contact me.\n\nYours faithfully,"},
+model:"Dear Sir or Madam,\n\nI am writing to complain about the cancellation of flight LX 180 from Lisbon to Geneva on 12 December. Not only was the flight cancelled less than three hours before departure, but no member of staff was available to explain the situation or to offer an alternative.\n\nAs a result, I was obliged to book a hotel room at my own expense and to purchase a new ticket for the following day. I have attached copies of all the relevant receipts.\n\nUnder the applicable passenger rights regulations, I believe I am entitled to compensation, in addition to the reimbursement of the costs mentioned above. I would therefore be grateful if you could process my claim within the next fourteen days.\n\nShould you require any further information, please do not hesitate to contact me.\n\nYours faithfully,"},
 {lv:"C2",t:"Essai nuancé",d:"250 à 350 mots : le tourisme de masse fait-il plus de mal que de bien ? Nuance, concession, mise en relief.",min:240,max:380,checks:[
 ["Nuance (arguably, to some extent, tend to, it could be argued…)",t=>(t.match(/\b(arguably|to some extent|to a certain extent|tend to|tends to|it could be argued|it is likely|in many cases|by and large)\b/gi)||[]).length>=2],
 ["Concession (admittedly, granted, while it is true…)",/\b(admittedly|granted|while it is true|it is true that|that said|be that as it may)\b/i],
@@ -1254,24 +1283,24 @@ q:[
 "mc|Le 21 décembre : «the ___ of December»|twenty-first|Ordinal : first, second, third, …-first.|twenty-one;twenty-first;twentieth-first",
 "dict||The bus leaves at quarter past six.|Quarter past = et quart.",
 "dict||It costs thirteen pounds fifty.|Thirteen : accent sur -teen.",
-"tr|Je suis né en 1998.|I was born in 1998.|Born : I was born, au passé."]},
+"tr|Je suis né en 1998. (écris l'année en lettres)|I was born in nineteen ninety-eight.|Born se met au passé : I was born. L'année se lit par paires : 19 / 98 → nineteen ninety-eight."]},
 
 {id:"B1-8",lv:"B1",t:"Donner son avis & comparer",s:"Dire ce qu'on pense, nuancer, comparer.",m:20,b:[
 "#Donner son avis",
 "=I think it's a good idea. I don't think it's a good idea.|La négation va sur think, pas sur la suite.",
-"=In my opinion, the north is more beautiful.|À mon avis…",
-"=As far as I'm concerned, it's too expensive.|En ce qui me concerne…",
-"=I agree with you. I don't agree. I'm not sure about that.|D'accord / pas d'accord / pas sûr.",
+"=In my opinion, the north is more beautiful.|À mon avis, le nord est plus beau.",
+"=As far as I'm concerned, it's too expensive.|En ce qui me concerne, c'est trop cher.",
+"=I agree with you. I don't agree. I'm not sure about that.|Je suis d'accord avec toi. Je ne suis pas d'accord. Je n'en suis pas sûr.",
 "#Comparer",
-"=Bangkok is not as expensive as Zurich.|Bangkok est moins cher que Zurich.",
-"=This hotel is much better than the last one.|Bien meilleur (much / a bit + comparatif).",
-"=My phone is the same as yours.|Le même que le tien.",
-"=It's different from what I expected.|Différent de ce que j'attendais.",
+"=Rome is not as expensive as London.|Rome est moins chère que Londres.",
+"=This hotel is much better than the last one.|Cet hôtel est bien meilleur que le précédent.",
+"=My phone is the same as yours.|Mon téléphone est le même que le tien.",
+"=It's different from what I expected.|C'est différent de ce que j'attendais.",
 "!On ne dit pas <i>more better</i> ni <i>very better</i> : <b>much better</b>, <b>a bit better</b>."],
 q:[
 "mc|I ___ it's a good idea.|don't think|La négation va sur think.|think not;don't think;not think",
 "mc|___ my opinion, it's too expensive.|In|In my opinion.|In;On;For",
-"mc|Bangkok is not as expensive ___ Zurich.|as|Not as … as.|than;as;like",
+"mc|Rome is not as expensive ___ London.|as|Not as … as.|than;as;like",
 "mc|This hotel is ___ better than the last one.|much|Much + comparatif.|very;much;more",
 "mc|It's different ___ what I expected.|from|Different from.|of;from;that",
 "mc|My phone is the same ___ yours.|as|The same as.|than;like;as",
@@ -1280,20 +1309,20 @@ q:[
 
 {id:"B2-10",lv:"B2",t:"Question tags & réponses courtes",s:"…, isn't it? / Yes, I do.",m:20,b:[
 "Le question tag demande une confirmation. Il reprend l'<b>auxiliaire</b> de la phrase, à la forme inverse.",
-"=You're Swiss, aren't you?|Tu es suisse, non ?",
+"=You're Swiss, aren't you?|Tu es suisse, n'est-ce pas ?",
 "=She doesn't eat meat, does she?|Elle ne mange pas de viande, si ?",
-"=They went to Vietnam, didn't they?|Ils sont allés au Vietnam, n'est-ce pas ?",
+"=They went to Spain, didn't they?|Ils sont allés en Espagne, n'est-ce pas ?",
 "#Les exceptions",
-"=I'm late, aren't I?|I am → aren't I.",
-"=Let's go, shall we?|Let's → shall we.",
-"=Close the door, will you?|Impératif → will you.",
+"=I'm late, aren't I?|Je suis en retard, non ? (exception : I am → aren't I)",
+"=Let's go, shall we?|On y va ? (Let's → shall we)",
+"=Close the door, will you?|Ferme la porte, tu veux bien ? (impératif → will you)",
 "!Intonation descendante : tu attends juste une confirmation. Montante : c'est une vraie question.",
 "#Réponses courtes",
-"=«Do you like spicy food?» «Yes, I do.» «Have you finished?» «No, I haven't.»|On répond avec l'auxiliaire, pas juste yes / no."],
+"=«Do you like spicy food?» «Yes, I do.»|« Tu aimes la cuisine épicée ? » « Oui. » (on répond avec l'auxiliaire)","=«Have you finished?» «No, I haven't.»|« Tu as fini ? » « Non. »"],
 q:[
 "mc|You're Swiss, ___?|aren't you|Phrase positive → tag négatif.|aren't you;isn't it;don't you",
 "mc|She doesn't eat meat, ___?|does she|Phrase négative → tag positif.|doesn't she;does she;is she",
-"mc|They went to Vietnam, ___?|didn't they|Past simple → did.|weren't they;didn't they;haven't they",
+"mc|They went to Spain, ___?|didn't they|Past simple → did.|weren't they;didn't they;haven't they",
 "mc|You've been here before, ___?|haven't you|Present perfect → have.|haven't you;didn't you;aren't you",
 "mc|I'm late, ___?|aren't I|Exception : I am → aren't I.|am not I;aren't I;isn't it",
 "mc|Let's go, ___?|shall we|Let's → shall we.|will we;shall we;don't we",
@@ -1327,10 +1356,10 @@ q:[
 "*apologise <b>for</b> • apply <b>for</b> • complain <b>about</b> • consist <b>of</b>",
 "#Nom + préposition",
 "*a reason <b>for</b> • a solution <b>to</b> • an increase <b>in</b> • damage <b>to</b>",
-"=I'm responsible for a team of twelve volunteers.|Je suis responsable d'une équipe de douze bénévoles.",
+"=I'm responsible for a team of twelve people.|Je suis responsable d'une équipe de douze personnes.",
 "!Après une préposition, le verbe prend -ing : <i>He apologised for being late.</i>"],
 q:[
-"mc|I'm responsible ___ the volunteers.|for|Responsible for.|of;for;about",
+"mc|I'm responsible ___ the new staff.|for|Responsible for.|of;for;about",
 "mc|She's very good ___ languages.|at|Good at.|in;at;on",
 "mc|You can rely ___ me.|on|Rely on.|on;in;at",
 "mc|He apologised ___ being late.|for|Apologise for + -ing.|for;of;about",
@@ -1495,9 +1524,189 @@ C2:[["The Long Read (The Guardian)","Longs articles de fond, gratuits.","https:/
 };
 const DICTLINKS=[["WordReference","Dictionnaire français ↔ anglais très complet, avec forum.","https://www.wordreference.com/fren/"],["Linguee","Des milliers de phrases réelles traduites, pour voir un mot en contexte.","https://www.linguee.fr/francais-anglais/"],["Cambridge Dictionary","Définitions en anglais et prononciation UK / US (dès B2).","https://dictionary.cambridge.org/dictionary/english/"]];
 
+/* v7 : niveau A1, mémos, compléments (pièges, UK/US), bases de vocabulaire. Chargé en dernier. */
+LESSONS.unshift(
+{id:"A1-1",lv:"A1",t:"Bonjour ! Se présenter",s:"Saluer, dire son nom, d'où l'on vient.",m:15,
+memo:["Hello / Hi = bonjour, salut • Goodbye / Bye = au revoir","My name is… = je m'appelle… • I'm from… = je viens de…","How are you? → I'm fine, thanks. And you?","Nice to meet you! = enchanté(e) !"],
+b:["#Saluer","=Hello! Hi!|Bonjour ! Salut !","=Good morning. Good afternoon. Good evening.|Bonjour (le matin). Bonjour (l'après-midi). Bonsoir.","=Goodbye! Bye! See you!|Au revoir ! Salut ! À plus !","!<b>Good night</b> = bonne nuit : seulement quand on part dormir. Pour dire bonsoir en arrivant : <b>Good evening</b>.","#Se présenter","=My name is Sarah. I'm Sarah.|Je m'appelle Sarah.","=I'm from France. I live in Geneva.|Je viens de France. J'habite à Genève.","=Nice to meet you!|Enchanté(e) !","#Les mots magiques","=How are you? — I'm fine, thanks. And you?|Comment ça va ? — Bien, merci. Et toi ?","=What's your name? Where are you from?|Comment tu t'appelles ? D'où viens-tu ?","=Thank you! — You're welcome.|Merci ! — De rien.","=Please. Excuse me. Sorry!|S'il vous plaît. Excusez-moi. Pardon !"],
+q:["mc|«Bonjour», le matin :|Good morning|Good morning = bonjour (le matin).|Good morning;Good night;Good evening","mc|My ___ is Tom.|name|My name is… = je m'appelle…|name;am;call","mc|How ___ you? — I'm fine, thanks.|are|How are you? = comment ça va ?|is;are;do","mc|Nice to ___ you!|meet|Nice to meet you = enchanté.|meet;see;know","mc|I'm ___ Spain.|from|I'm from… = je viens de…|from;of;to","mc|«Merci !» — On répond :|You're welcome|You're welcome = de rien.|You're welcome;Thank you;Excuse me","mc|«Bonne nuit» (avant de dormir) :|Good night|Good night = seulement pour aller dormir.|Good evening;Good night;Goodbye night","fill|___ are you? (comment)|How|How = comment.|How are you?","tr|Je m'appelle Anna.|My name is Anna.;I'm Anna.;I am Anna.|My name is… ou I'm…"]},
+
+{id:"A1-2",lv:"A1",t:"Le verbe be (être)",s:"Le verbe le plus important de l'anglais.",m:20,
+memo:["I am • you are • he / she / it is • we / they are","Négation : I'm not, he isn't, they aren't","Question : on inverse → Are you ready? Is she French?","Âge, faim, froid se disent avec be : I'm 25, I'm hungry, I'm cold"],
+b:["T:Forme longue;Forme courte;Français","T:I am;I'm;je suis","T:you are;you're;tu es, vous êtes","T:he is;he's;il est","T:she is;she's;elle est","T:it is;it's;c'est, il est (chose)","T:we are;we're;nous sommes","T:they are;they're;ils, elles sont","=I'm tired. She's French. We're ready.|Je suis fatigué. Elle est française. Nous sommes prêts.","#La négation : not","=I'm not tired. He isn't here. They aren't at home.|Je ne suis pas fatigué. Il n'est pas là. Ils ne sont pas à la maison.","#La question : on inverse","=Are you OK? Is he your brother? Where are they?|Ça va ? C'est ton frère ? Où sont-ils ?","!Piège : en français on dit « j'ai 30 ans, j'ai faim, j'ai froid ». En anglais, c'est <b>be</b> : <i>I'm 30, I'm hungry, I'm cold</i>."],
+q:["mc|I ___ a student.|am|I → am.|am;is;are","mc|She ___ from Italy.|is|She → is.|am;is;are","mc|We ___ ready.|are|We → are.|is;are;am","mc|They ___ at home. (négatif)|aren't|They are not = they aren't.|isn't;aren't;don't","mc|___ you OK?|Are|Question : on inverse → Are you…?|Is;Are;Do","fill|It ___ (be) cold today.|is|It → is.|It is cold today.","fix|I have 25 years.|I'm 25.;I am 25.;I'm 25 years old.;I am 25 years old.|L'âge se dit avec be : I'm 25.","fix|I have hungry.|I'm hungry.;I am hungry.|Avoir faim = be hungry.","tr|Il n'est pas là.|He isn't here.;He's not here.;He is not here.|Be + not."]},
+
+{id:"A1-3",lv:"A1",t:"Les nombres",s:"Compter, dire son âge, un prix.",m:20,
+memo:["1 à 12 : à apprendre par cœur (one, two, three…)","13 à 19 finissent en -teen : thirteen, fourteen…","20, 30, 40… finissent en -ty : twenty, thirty, forty","21 = twenty-one (avec un trait d'union) • 100 = a hundred"],
+b:["@numconv","#De 0 à 12","*0 zero • 1 one • 2 two • 3 three • 4 four • 5 five • 6 six","*7 seven • 8 eight • 9 nine • 10 ten • 11 eleven • 12 twelve","#De 13 à 19 : -teen","*13 thirteen • 14 fourteen • 15 fifteen • 16 sixteen • 17 seventeen • 18 eighteen • 19 nineteen","#Les dizaines : -ty","*20 twenty • 30 thirty • 40 forty (sans u !) • 50 fifty • 60 sixty • 70 seventy • 80 eighty • 90 ninety","=21 twenty-one • 35 thirty-five • 99 ninety-nine|On relie dizaine et unité par un trait d'union.","=100 a hundred • 250 two hundred and fifty • 1,000 a thousand|En anglais britannique, on dit « and » après hundred.","!Écoute bien : <b>thirteen</b> (13, on appuie sur la fin) et <b>thirty</b> (30, on appuie sur le début).","=How old are you? — I'm twenty-eight.|Quel âge as-tu ? — J'ai vingt-huit ans.","=How much is it? — It's twelve euros.|C'est combien ? — Douze euros."],
+q:["mc|15 =|fifteen|13 à 19 finissent par -teen.|fifty;fifteen;five teen","mc|40 =|forty|Forty s'écrit sans u.|fourty;forty;fourteen","mc|13 =|thirteen|Thirteen = 13 ; thirty = 30.|thirty;thirteen;threeteen","mc|72 =|seventy-two|Dizaine + unité avec un trait d'union.|seventy-two;seven-two;twenty-seven","mc|«a hundred» =|100|Hundred = cent.|10;100;1000","fill|I'm ___ (20) years old.|twenty|20 = twenty.|I'm twenty years old.","fill|It costs ___ (11) euros.|eleven|11 = eleven.|It costs eleven euros.","tr|J'ai trente ans. (écris le nombre en lettres)|I'm thirty.;I am thirty.;I'm thirty years old.;I am thirty years old.|L'âge : be + nombre."]},
+
+{id:"A1-4",lv:"A1",t:"L'heure, les jours, les mois",s:"Dire quand : heure, jour, date.",m:20,
+memo:["What time is it? → It's seven o'clock","Le plus simple : lire les chiffres → 7:30 = seven thirty","Jours et mois prennent une majuscule : Monday, June","on + jour (on Monday) • in + mois (in June) • at + heure (at 8)"],
+b:["@timeconv","#Lire l'heure","=It's seven o'clock.|Il est sept heures.","=It's seven thirty. It's half past seven.|Il est sept heures trente. Il est sept heures et demie.","=It's eight fifteen. It's quarter past eight.|Il est huit heures quinze. Il est huit heures et quart.","!Pour débuter, lis simplement les chiffres : 9:45 = <b>nine forty-five</b>. C'est correct partout.","#Les jours","*Monday • Tuesday • Wednesday • Thursday • Friday • Saturday • Sunday","#Les mois","*January • February • March • April • May • June","*July • August • September • October • November • December","=See you on Monday! My birthday is in June.|À lundi ! Mon anniversaire est en juin.","=The shop opens at nine.|Le magasin ouvre à neuf heures."],
+q:["mc|Mercredi =|Wednesday|Wed-nes-day : on ne prononce pas le d.|Wednesday;Thursday;Tuesday","mc|Juillet =|July|July = juillet ; June = juin.|June;July;Julie","mc|See you ___ Friday!|on|On + jour.|in;on;at","mc|My birthday is ___ March.|in|In + mois.|in;on;at","mc|The film starts ___ 8 pm.|at|At + heure.|in;on;at","mc|8:30 =|half past eight|Half past = et demie.|half past eight;half past seven;eight and half","fill|It's seven ___ (heure pile).|o'clock|O'clock = heure pile.|It's seven o'clock.","tr|Il est dix heures.|It's ten o'clock.;It is ten o'clock.;It's ten.|O'clock pour l'heure pile."]},
+
+{id:"A1-5",lv:"A1",t:"A, an, the & le pluriel",s:"Un, une, le, la, les… et plusieurs.",m:20,
+memo:["a + son de consonne : a car, a house • an + son de voyelle : an apple, an hour","the = le, la, les : quand on sait de quoi on parle","Pluriel : + s (a book → two books) • après s, sh, ch, x : + es (boxes)","Irréguliers : man → men, woman → women, child → children, person → people"],
+b:["#A ou an ?","=a car, a house, a university|a devant un son de consonne (university se prononce « you- »)","=an apple, an egg, an hour|an devant un son de voyelle (hour : le h ne se prononce pas)","#The","=I have a dog. The dog is black.|J'ai un chien. Le chien est noir.","!Pas de <b>the</b> pour parler en général : <i>I like music</i> = j'aime la musique.","#Le pluriel","=one book → two books • one bus → two buses|+ s, ou + es après s, sh, ch, x","=one city → two cities • one baby → two babies|consonne + y → ies","=a man → two men • a child → three children|pluriels irréguliers","!L'adjectif ne prend jamais de s : <i>two big cars</i>."],
+q:["mc|I eat ___ apple every day.|an|Apple commence par un son de voyelle → an.|a;an;the","mc|She has ___ car.|a|Car commence par un son de consonne → a.|a;an;the","mc|I have a cat. ___ cat is white.|The|On sait de quel chat on parle → the.|A;An;The","mc|one box → two ___|boxes|Après x : + es.|boxs;boxes;boxies","mc|one child → three ___|children|Pluriel irrégulier.|childs;children;childrens","mc|one person → ten ___|people|Person → people.|persons;people;peoples","fill|I need ___ (un) umbrella.|an|Umbrella commence par un son de voyelle.|I need an umbrella.","fix|I have two bigs dogs.|I have two big dogs.|L'adjectif ne prend jamais de s."]},
+
+{id:"A1-6",lv:"A1",t:"Avoir & la famille",s:"Have, have got, et parler des siens.",m:20,
+memo:["I have / I've got = j'ai • he has / he's got = il a","Question : Do you have…? ou Have you got…?","'s = de : Tom's car = la voiture de Tom","mother, father, brother, sister, son, daughter"],
+b:["=I have a brother. I've got a brother.|J'ai un frère. (les deux sont corrects)","=She has two children.|Elle a deux enfants. (he / she / it → has)","=Do you have a car? Have you got a car?|As-tu une voiture ?","=I don't have a car. I haven't got a car.|Je n'ai pas de voiture.","#La famille","*mother (mum) • father (dad) • parents • brother • sister","*son • daughter • husband • wife • grandmother • grandfather • cousin","#Le 's : « de »","=This is Tom's car. My sister's name is Julie.|C'est la voiture de Tom. Ma sœur s'appelle Julie."],
+q:["mc|She ___ two brothers.|has|He / she / it → has.|have;has;is","mc|___ you have a pen?|Do|Question avec have → Do you have…?|Are;Do;Have","mc|I ___ a car. (négatif)|don't have|Négation : don't have.|haven't;don't have;not have","mc|La sœur de ma mère est ma…|aunt|Aunt = tante ; uncle = oncle.|aunt;cousin;niece","mc|This is ___ bike. (le vélo de Paul)|Paul's|Le 's = de.|Paul's;of Paul;Pauls","fill|My ___ (fille) is ten.|daughter|Daughter = fille (enfant).|My daughter is ten.","tr|J'ai une sœur.|I have a sister.;I've got a sister.;I have got a sister.|Have ou have got."]},
+
+{id:"A1-7",lv:"A1",t:"Je parle de mon quotidien",s:"Le présent simple, tout simplement.",m:20,
+memo:["I / you / we / they + verbe : I live, they work","he / she / it + verbe + s : she lives, he works","Négation : I don't… / she doesn't…","Question : Do you…? / Does he…?"],
+b:["=I live in a flat. I work in a shop.|J'habite dans un appartement. Je travaille dans un magasin.","=She lives in Paris. He works at night.|Elle habite à Paris. Il travaille la nuit. (+ s avec he, she, it)","=I don't like coffee. He doesn't eat meat.|Je n'aime pas le café. Il ne mange pas de viande.","=Do you like tea? Does she speak English?|Tu aimes le thé ? Est-ce qu'elle parle anglais ?","#Verbes du quotidien","*wake up (se réveiller) • eat (manger) • drink (boire) • go (aller) • work (travailler)","*sleep (dormir) • read (lire) • watch TV (regarder la télé) • cook (cuisiner) • play (jouer)"],
+q:["mc|She ___ in London.|lives|She → verbe + s.|live;lives;living","mc|I ___ coffee every morning.|drink|I → verbe sans s.|drink;drinks;drinking","mc|He ___ like fish.|doesn't|He → doesn't.|don't;doesn't;isn't","mc|___ you speak French?|Do|Question → Do you…?|Are;Do;Does","mc|«cuisiner» =|cook|Cook = cuisiner (et cuisinier).|kitchen;cook;cooker","fill|My brother ___ (work) in a bank.|works|He → + s.|My brother works in a bank.","tr|Je n'aime pas le thé.|I don't like tea.;I do not like tea.|Négation : don't + verbe."]},
+
+{id:"A1-8",lv:"A1",t:"Poser des questions",s:"What, where, who, when, how…",m:15,
+memo:["What = quoi, quel • Where = où • When = quand","Who = qui • Why = pourquoi • How = comment","How much = combien (prix) • How many = combien (on compte)","How old = quel âge"],
+b:["=What's your name?|Comment tu t'appelles ? (quel est ton nom ?)","=Where do you live?|Où habites-tu ?","=When is your birthday?|Quand est ton anniversaire ?","=Who is that man?|Qui est cet homme ?","=Why are you sad?|Pourquoi es-tu triste ?","=How are you? How old are you?|Comment vas-tu ? Quel âge as-tu ?","=How much is this? How many brothers do you have?|C'est combien ? Combien de frères as-tu ?"],
+q:["mc|___ do you live? — In Paris.|Where|Where = où.|What;Where;When","mc|___ is your birthday? — In May.|When|When = quand.|Who;When;Why","mc|___ is she? — My sister.|Who|Who = qui.|Who;How;What","mc|___ old are you?|How|How old = quel âge.|What;How;Which","mc|How ___ is this T-shirt? — Ten pounds.|much|Prix → how much.|much;many;cost","mc|How ___ children do you have?|many|On compte → how many.|much;many;lot","tr|Pourquoi es-tu en retard ?|Why are you late?|Why = pourquoi."]},
+
+{id:"A1-9",lv:"A1",t:"Mots transparents",s:"L'anglais que tu connais déjà sans le savoir.",m:15,
+memo:["Beaucoup de mots anglais viennent du français : hotel, restaurant, information…","-té → -ty : qualité → quality • -eux → -ous : dangereux → dangerous","-ique → -ic : électrique → electric • -ment → -ly : rapidement → rapidly","-é → -ed : décidé → decided, désappointé → disappointed","Attention aux faux amis : actually = en fait, library = bibliothèque"],
+b:["Bonne nouvelle : une grande partie du vocabulaire anglais vient du français ou du latin. Avec quelques règles, tu peux deviner des centaines de mots.","T:Français;Anglais;Exemples","T:-tion;-tion;nation, situation, information","T:-té;-ty;qualité → quality, université → university","T:-eux;-ous;dangereux → dangerous, délicieux → delicious","T:-ique;-ic / -ical;électrique → electric, logique → logical","T:-ment (adverbe);-ly;rapidement → rapidly, exactement → exactly","T:-é;-ed;décidé → decided, désappointé → disappointed, coloré → coloured","T:-iste;-ist;touriste → tourist, artiste → artist","T:-isme;-ism;tourisme → tourism","T:-ie;-y;biologie → biology, géographie → geography","T:-eur;-or / -er;acteur → actor, docteur → doctor","=The food was delicious. The situation is dangerous.|La nourriture était délicieuse. La situation est dangereuse.","=I was disappointed. He answered rapidly.|J'étais déçu (désappointé). Il a répondu rapidement.","!Ces règles marchent souvent, pas toujours. Et attention aux <b>faux amis</b> : <i>actually</i> = en fait, <i>library</i> = bibliothèque, <i>sensible</i> = raisonnable, <i>to attend</i> = assister à."],
+q:["mc|dangereux =|dangerous|-eux → -ous.|dangerous;dangereous;dangerly","mc|qualité =|quality|-té → -ty.|qualite;quality;qualitey","mc|rapidement =|rapidly|-ment (adverbe) → -ly.|rapidment;rapidly;rapidy","mc|électrique =|electric|-ique → -ic.|electrique;electric;electricy","mc|désappointé =|disappointed|-é → -ed.|disappointed;desappointy;disappointing","mc|«library» veut dire…|bibliothèque|Faux ami ! Librairie = bookshop.|librairie;bibliothèque;liberté","mc|«actually» veut dire…|en fait|Faux ami ! Actuellement = currently.|actuellement;en fait;activement","fill|This museum is very ___ (célèbre).|famous|-eux → -ous : fameux / célèbre → famous.|This museum is very famous."]}
+);
+
+const MEMO={
+"A2-1":["I / you / we / they + verbe : I work","he / she / it + verbe + s : she works","Négation et question : don't / doesn't, do / does + verbe sans s","En ce moment = be + verbe-ing : I'm working"],
+"A2-2":["L'adjectif ne change jamais et se place avant le nom : two big cars","Ordre : sujet + verbe + complément (I like this hotel a lot)","Possessif selon le propriétaire : his (à lui), her (à elle)","its = son, sa (pour une chose) • it's = it is"],
+"A2-3":["Verbes réguliers : + ed (worked, played)","Verbes irréguliers : à apprendre (go → went, take → took)","Négation et question : didn't / did + verbe de base","Be au passé : was (I, he, she, it) / were (you, we, they)"],
+"A2-4":["a / an = un, une • the = le, la, les (déjà connu)","Certains mots ne se mettent jamais au pluriel : luggage, information, advice, money","Avec eux : much, a little • avec un pluriel : many, a few","Comparer : mot court + er (cheaper) • mot long : more + mot"],
+"A2-5":["at = un point précis (at 7, at the airport)","on = un jour, une surface (on Monday, on the bus)","in = un espace ou une période (in June, in Paris)","Question : mot-question + do / does / did + sujet + verbe"],
+"A2-6":["Demande polie : Could I have…? / Could you…?","Would it be possible to…? = serait-il possible de…","Pas compris : Sorry, I didn't catch that."],
+"A2-7":["3 formes : base, passé, participe (go, went, gone)","Passé simple → 2e forme : I went","Avec have / has → 3e forme : I have gone","Astuce : apprends-les par familles de sons (buy, bought / bring, brought)"],
+"A2-8":["past = après l'heure • to = avant l'heure","Le plus simple : lire les chiffres (7:45 = seven forty-five)","Dates : on + date (on the 3rd of May)","Années : par paires (1998 = nineteen ninety-eight)"],
+"B1-1":["was / were + verbe-ing = action en cours dans le passé (je faisais)","Action courte qui coupe = past simple (when the phone rang)","used to + verbe = « avant, je… » (habitude terminée)","be used to + verbe-ing = avoir l'habitude de"],
+"B1-2":["have / has + participe passé","Sans date précise → present perfect (I've been to Rome)","Avec une date finie (yesterday, in 2020) → past simple","« depuis » = since (point de départ) / for (durée)"],
+"B1-3":["will = décidé sur le moment, promesse (I'll help you)","going to = projet déjà décidé (I'm going to learn English)","Après can, must, should… : verbe sans to et sans s","mustn't = interdit • don't have to = pas obligé"],
+"B1-4":["Faux amis : actually = en fait, currently = actuellement","Les phrases toutes faites s'apprennent en bloc","Look forward to + verbe-ing"],
+"B1-5":["Pense en anglais, pas mot à mot depuis le français","Âge, faim, froid → be (I'm 30, I'm hungry)","Depuis → have + participe + since / for","information, advice, luggage : jamais de s"],
+"B1-6":["Verbe + petit mot (up, off, out…) = nouveau sens","Avec un pronom : le pronom au milieu (pick you up)","Apprends-les dans une phrase entière"],
+"B1-7":["because = parce que • so = donc","but = mais (dans la phrase) • however = pourtant (en début de phrase)","although = bien que + phrase","while + phrase • during + nom"],
+"B1-8":["I don't think + phrase positive (la négation va sur think)","as … as = aussi … que • not as … as = moins … que","much better = bien meilleur","the same as • different from"],
+"B2-1":["have been + verbe-ing = action qui dure jusqu'à maintenant","Combien de temps ? → continu • Combien ? → simple","Verbes d'état (know, like, want) : jamais au continu"],
+"B2-2":["had + participe = encore plus loin dans le passé","had been + -ing = durée avant un moment passé","Récit : événements = past simple • décor = past continuous"],
+"B2-3":["If + présent → will (possible)","If + passé → would (imaginaire)","If + had + participe → would have + participe (regret)","Jamais will / would juste après if"],
+"B2-4":["Passif = be + participe passé (The car was stolen)","Le « on » français devient souvent un passif","Faire faire = have / get + objet + participe (get my hair cut)"],
+"B2-5":["On recule d'un temps : am → was, will → would, can → could","say something / tell someone","Question rapportée : pas d'inversion, pas de do (She asked where I lived)"],
+"B2-6":["who = personne • which = chose • that = les deux","whose = dont (possession) • where = où","Entre virgules : jamais that"],
+"B2-7":["Après enjoy, avoid, mind, finish… → -ing","Après want, decide, hope, plan… → to + verbe","Après une préposition → toujours -ing","stop / remember / try : le sens change"],
+"B2-8":["must be = sûrement • can't be = impossible • might be = peut-être","Au passé : + have + participe (must have rained)","should have + participe = tu aurais dû (reproche, regret)"],
+"B2-9":["although + phrase • despite + nom","whereas = tandis que (contraste)","so that + phrase • in order to + verbe (but)"],
+"B2-10":["Phrase positive → petite question négative (You're Swiss, aren't you?)","Phrase négative → petite question positive","On réutilise l'auxiliaire de la phrase (do, have, be, can…)"],
+"B2-11":["UK : flat, lift, holiday • US : apartment, elevator, vacation","Les deux sont compris partout","Choisis une variante et reste cohérent"],
+"C1-1":["Mot négatif en tête (Never, Rarely, Not only…) → on inverse comme une question","Never have I seen… = je n'ai jamais vu…","Style soutenu : à l'écrit et dans les discours"],
+"C1-2":["What I need is… = ce dont j'ai besoin, c'est…","It was X who… = c'est X qui…","do / did + verbe pour insister (I do like it)"],
+"C1-3":["Should you… = si jamais vous…","Had I known… = si j'avais su…","But for / If it weren't for = sans"],
+"C1-4":["Having + participe = après avoir…","Participe passé seul = sens passif (Built in 1900…)","Le sujet doit être le même dans les deux parties"],
+"C1-5":["will be + -ing = en train de, à un moment futur","will have + participe = ce sera fait avant…","be about to = sur le point de • be bound to = c'est sûr que"],
+"C1-6":["suggest / recommend that + verbe de base (he get, pas he gets)","would rather + autre personne + passé (I'd rather you didn't)","It's time + passé (It's time we went)"],
+"C1-7":["make = créer, produire (a decision, a mistake, progress)","do = faire une tâche, une activité (homework, a favour)","Apprends les mots qui vont ensemble en bloc"],
+"C1-8":["Formel : request, require, purchase, assist","Nuancer : tend to, seem to, arguably","Demander poliment : I was wondering if…"],
+"C1-9":["Certains mots imposent leur préposition : responsible for, good at, depend on","Après la préposition : verbe en -ing","À apprendre par blocs"],
+"C2-1":["Un idiome a un sens figuré : ne le traduis pas mot à mot","Utilise-le après l'avoir entendu en contexte","Mieux vaut une phrase simple qu'un idiome mal placé"],
+"C2-2":["Les phrasal verbs avancés sont le registre naturel des natifs","Souvent plusieurs sens : regarde le contexte","Équivalent formel : put up with = tolerate"],
+"C2-3":["needn't have + participe = fait, mais pour rien","didn't need to = pas fait, pas nécessaire","used to (états et habitudes) • would (actions répétées)"],
+"C2-4":["So do I / Neither do I = moi aussi / moi non plus","I think so / I hope not","ones remplace un nom déjà dit"],
+"C2-5":["Préfixes : un-, in-, im- (devant p), il- (devant l), ir- (devant r)","Suffixes de nom : -ness, -ity, -ment, -tion","Adverbe : -ly (ou -ally après -ic)"],
+"C2-6":["affect = verbe • effect = nom","fewer + ce qu'on compte • less + ce qu'on ne compte pas","sensible = raisonnable • sensitive = sensible"],
+"C2-7":["Les Britanniques atténuent tout (understatement)","« Interesting idea » peut vouloir dire non","Écoute le ton autant que les mots"]
+};
+LESSONS.forEach(l=>{if(!l.memo&&MEMO[l.id])l.memo=MEMO[l.id];});
+
+/* Visuels simples dans les leçons de temps */
+const addTop=(id,blk)=>{const l=LESSONS.find(x=>x.id===id);if(l)l.b.unshift(blk);};
+addTop("A2-1","@tl:present");addTop("A2-3","@tl:past");addTop("B1-1","@tl:pastcont");addTop("B1-2","@tl:presperf");addTop("B2-2","@tl:pastperf");addTop("A2-5","@inonat");addTop("A2-4","@count");
+
+/* Pièges : plus de contenu */
+LESSONS.find(l=>l.id==="B1-5").q.push(
+"mc|Je suis d'accord. =|I agree.|Agree est un verbe : pas de am.|I am agree.;I agree.;I'm agree.",
+"mc|J'ai froid. =|I'm cold.|Avoir froid = be cold.|I have cold.;I'm cold.;I'm having cold.",
+"mc|Je rentre à la maison. =|I'm going home.|Pas de to devant home.|I'm going to home.;I'm going home.;I'm going at home.",
+"mc|Il est médecin. =|He's a doctor.|Pour un métier, on met a / an.|He's doctor.;He's a doctor.;He's the doctor.",
+"mc|Je pense que oui. =|I think so.|I think so / I don't think so.|I think yes.;I think so.;I think that yes.",
+"mc|J'ai faim. =|I'm hungry.|Avoir faim = be hungry.|I have hunger.;I'm hungry.;I have hungry.",
+"mc|Il fait beau. =|The weather is nice.|Pour la météo : it's sunny / the weather is nice.|It makes beautiful.;The weather is nice.;He makes nice.",
+"mc|Je me suis trompé. =|I made a mistake.|Se tromper = make a mistake.|I trumped myself.;I made a mistake.;I did a mistake.",
+"mc|Plusieurs informations :|some information|Information ne prend jamais de s en anglais.|some informations;some information;many informations",
+"mc|Je vais te le dire. =|I'll tell you.|Tell + personne. Say + chose.|I'll say you.;I'll tell you.;I'll say to you it."
+);
+/* UK / US : plus de contenu */
+const uk=LESSONS.find(l=>l.id==="B2-11");
+uk.b.splice(14,0,"T:biscuit;cookie;biscuit","T:sweets;candy;bonbons","T:pavement;sidewalk;trottoir","T:car park;parking lot;parking","T:post;mail;courrier","T:autumn;fall;automne","T:film;movie;film","T:city centre;downtown;centre-ville","T:football;soccer;football");
+uk.q.push("mc|En anglais britannique, « le trottoir » =|pavement|UK : pavement ; US : sidewalk.|pavement;sidewalk;walkway","mc|L'automne, aux États-Unis :|fall|US : fall ; UK : autumn.|autumn;fall;winter","mc|Le parking, au Royaume-Uni :|car park|UK : car park ; US : parking lot.|car park;parking lot;parking","mc|Les bonbons, aux États-Unis :|candy|US : candy ; UK : sweets.|sweets;candy;bonbons","mc|« Football », aux États-Unis, désigne…|le football américain|Le foot se dit soccer aux États-Unis.|le football américain;le football (soccer);le basket");
+
+/* Niveau A1 : test, infos, ressources, sujet d'écriture */
+TESTBANK.A1=["mc|Hello! My name ___ Anna.|is|is;am;are","mc|I ___ from France.|am|am;is;are","mc|She ___ a sister.|has|have;has;is","mc|It's ___ apple.|an|a;an;the","mc|One child, two ___.|children|childs;children;childrens","mc|___ old are you?|How|What;How;Who","mc|I ___ coffee.|like|like;likes;liking","mc|15 =|fifteen|fifty;fifteen;fiveteen","mc|See you ___ Monday!|on|in;on;at","ls|Nice to meet you!|Que dit la personne ?|Enchantée de te rencontrer|Au revoir;Enchantée de te rencontrer;Bonne nuit","ls|What time is it?|Que demande la personne ?|Quelle heure il est|Quel jour on est;Quelle heure il est;Combien ça coûte"];
+LEVELS.unshift({id:"A1",name:"Découverte",can:"Tu poses les bases : te présenter, compter, dire l'heure, parler de ta famille et de ton quotidien avec des phrases simples.",beyond:"Écoute des chansons et des vidéos pour débutants, et répète chaque jour 5 phrases à voix haute. La régularité compte plus que la durée."});
+RES.A1=[["LearnEnglish · Lecture A1","Textes très courts pour débuter (British Council).",BC+"reading/a1"],["LearnEnglish · Écoute A1","Petits dialogues lents avec transcription.",BC+"listening/a1"],["Vocabulaire A1–A2","Exercices de vocabulaire illustrés.",BC+"vocabulary/a1-a2"]];
+PROMPTS.unshift({lv:"A1",t:"4 phrases sur toi",d:"4 phrases très simples : ton nom, d'où tu viens, ton âge, ce que tu aimes.",min:12,max:60,checks:[["« My name is… » ou « I'm… »",/\b(my name is|i'm|i am)\b/i],["D'où tu viens : « I'm from… »",/\bfrom\b/i],["Ce que tu aimes : « I like… »",/\bi (like|love)\b/i]],model:"Hello! My name is Tom. I'm from Belgium. I'm thirty-two years old. I like music and football."});
+
+/* Bases de vocabulaire (cartes + dictionnaire) */
+[["basics","w","le jour|the day","la semaine|the week","le mois|the month","l'année|the year","aujourd'hui|today","demain|tomorrow","hier|yesterday","le matin|the morning","le soir|the evening","la nuit|the night","rouge|red","bleu|blue","vert|green","jaune|yellow","noir|black","blanc|white","grand (taille)|big, tall","petit|small","chaud|hot","froid|cold","bon|good","mauvais|bad","nouveau|new","vieux|old","l'eau|water","le pain|bread","la viande|meat","le poisson|fish","les fruits|fruit","les légumes|vegetables","le café|coffee","le thé|tea","la maison|the house","la chambre|the bedroom","la cuisine (pièce)|the kitchen","la salle de bain|the bathroom","la voiture|the car","le vélo|the bike","le travail|work","l'école|school","l'argent|money","le téléphone|the phone","l'ami|the friend","la femme|the woman","l'homme|the man","l'enfant|the child","manger|to eat","boire|to drink","dormir|to sleep","acheter|to buy","aimer|to like, to love","vouloir|to want","savoir|to know","comprendre|to understand","parler|to speak","venir|to come","aller|to go","oui|yes","non|no","beaucoup|a lot","un peu|a little","toujours|always","jamais|never","ici|here","là-bas|there"]].forEach(([g,k,...xs])=>xs.forEach(x=>{const i=x.indexOf("|");PH.push({id:"C"+(PH.length+1),g,fr:x.slice(0,i),en:x.slice(i+1),w:1});}));
+
+/* Traductions françaises des phrases d'exercices, affichées après chaque réponse. */
+const TRANS={
+"A2-1-1":"Elle travaille à Londres.","A2-1-2":"Ils sont prêts.","A2-1-3":"Il n'a pas de billet.","A2-1-4":"Est-ce qu'elle parle anglais ?","A2-1-5":"En ce moment, j'attends mon vol.","A2-1-6":"Je sais ce que tu veux dire.","A2-1-7":"Je suis souvent fatigué après le travail.",
+"A2-2-1":"Deux sièges confortables.","A2-2-2":"Ce sac m'appartient. C'est le mien.","A2-2-3":"Il y a deux personnes dehors.","A2-2-4":"J'aime beaucoup cet hôtel.","A2-2-5":"L'hôtel a sa propre piscine.","A2-2-6":"Puis-je avoir des informations sur la visite ?","A2-2-7":"Marc a appelé sa sœur hier.",
+"A2-3-1":"Hier, j'ai pris un taxi.","A2-3-2":"Nous ne sommes pas sortis hier soir.","A2-3-3":"As-tu visité la ville hier ?","A2-3-4":"J'étais fatigué après le vol.","A2-3-5":"Ils ont acheté un nouveau sac la semaine dernière.","A2-3-6":"Es-tu allé au cinéma ?","A2-3-7":"Elle n'a pas pris de petit-déjeuner.","A2-3-8":"Étais-tu à l'hôtel hier soir ?",
+"A2-4-1":"J'ai besoin d'un parapluie.","A2-4-2":"J'ai réservé une chambre. La chambre était propre.","A2-4-3":"Combien de bagages as-tu ?","A2-4-4":"J'ai quelques amis à Paris.","A2-4-5":"Cet hôtel est moins cher que celui-là.","A2-4-6":"C'est la meilleure option.","A2-4-7":"Je n'ai pas d'argent liquide.","A2-4-8":"Ce siège est trop petit pour moi.",
+"A2-5-1":"Mon vol part à 19 h.","A2-5-2":"Je suis arrivé à Paris lundi.","A2-5-3":"Pourriez-vous me dire où se trouve la porte ?","A2-5-4":"On se voit lundi.","A2-5-5":"Nous sommes arrivés à l'aéroport à six heures.","A2-5-6":"À quelle heure part le bus ?",
+"A2-6-1":"Est-ce la bonne porte pour mon vol ?","A2-6-2":"Puis-je avoir un siège côté couloir ?","A2-6-3":"Mon vol a été retardé.","A2-6-4":"J'ai une réservation à mon nom.","A2-6-5":"Serait-il possible de changer de chambre ?","A2-6-6":"Puis-je avoir l'addition, s'il vous plaît ?","A2-6-7":"Je n'ai pas bien compris.",
+"A2-8-1":"Il est neuf heures moins le quart.","A2-8-2":"Il est sept heures et demie.","A2-8-3":"Mon anniversaire est le 3 mai.","A2-8-4":"deux mille cinq cents","A2-8-5":"trois virgule cinq kilomètres","A2-8-7":"Le bus part à six heures et quart.","A2-8-8":"Ça coûte treize livres cinquante.",
+"B1-1-1":"Je dormais quand mon téléphone a sonné.","B1-1-2":"Pendant que nous mangions, il s'est mis à pleuvoir.","B1-1-3":"Hier à 20 h, elle travaillait encore.","B1-1-4":"Quand je suis arrivé, le train était déjà parti.","B1-1-5":"Avant, je travaillais dans une librairie, mais plus maintenant.","B1-1-6":"J'ai l'habitude de travailler la nuit.","B1-1-9":"Je marchais vers l'hôtel quand il s'est mis à pleuvoir.",
+"B1-2-1":"J'ai perdu mon passeport. Je ne le trouve pas.","B1-2-2":"J'ai perdu mon portefeuille l'année dernière.","B1-2-3":"Es-tu déjà allé au Japon ?","B1-2-4":"J'habite ici depuis 2020.","B1-2-5":"Je travaille ici depuis cinq ans.","B1-2-6":"Elle n'a pas encore fini son travail.","B1-2-7":"Je n'ai jamais vu de baleine.","B1-2-8":"Je suis allé en Espagne la semaine dernière.","B1-2-12":"J'habite en Suisse depuis dix ans.",
+"B1-3-1":"C'est décidé : je vais apprendre l'anglais.","B1-3-2":"Ne t'inquiète pas, je vais t'aider.","B1-3-3":"Elle sait parler anglais.","B1-3-4":"Tu ne dois pas fumer ici. C'est interdit.","B1-3-5":"Tu n'es pas obligé de payer. C'est gratuit.","B1-3-6":"Si j'ai le temps, je visiterai la ville.",
+"B1-4-3":"J'ai hâte.","B1-4-4":"En fait, je suis infirmière, pas médecin.",
+"B1-5-1":"Je suis d'accord avec toi.","B1-5-2":"Ça dépend de la météo.","B1-5-3":"J'habite ici depuis 2020.","B1-5-4":"Peux-tu m'expliquer les règles ?","B1-5-5":"J'ai 30 ans.","B1-5-6":"Elle est plus grande que moi.","B1-5-7":"Les gens sont très sympathiques.","B1-5-8":"J'ai besoin d'informations.","B1-5-9":"Nous avons discuté du plan.","B1-5-10":"Il m'a dit que le vol avait du retard.","B1-5-11":"Je m'ennuie à l'aéroport.","B1-5-12":"Depuis combien de temps es-tu au Canada ?","B1-5-13":"J'ai hâte de te voir.","B1-5-14":"Actuellement, je travaille dans une banque.","B1-5-15":"Puis-je prendre une photo ?","B1-5-16":"Je ne sais pas ce que ça veut dire.",
+"B1-6-1":"Je dois chercher mes clés. Je ne les trouve pas.","B1-6-2":"Pourrais-tu allumer la lumière ? Il fait sombre.","B1-6-3":"Nous devons quitter l'hôtel avant 11 h.","B1-6-4":"Nous n'avons plus de lait. Tu peux en acheter ?","B1-6-5":"Je viendrai te chercher à l'aéroport à 8 h.","B1-6-6":"N'abandonne pas ! Tu y es presque.","B1-6-7":"Je veux en savoir plus sur le poste.","B1-6-8":"L'avion a décollé à 6 h 40.",
+"B1-7-1":"J'étais fatigué, donc je me suis couché tôt.","B1-7-2":"Je me suis couché tôt parce que j'étais fatigué.","B1-7-3":"Bien qu'il pleuve, nous sommes allés à la plage.","B1-7-4":"L'hôtel était bon marché. Pourtant, il était très propre.","B1-7-5":"J'ai lu un livre pendant que j'attendais.","B1-7-6":"J'ai dormi pendant le vol.",
+"B1-8-1":"Je ne pense pas que ce soit une bonne idée.","B1-8-2":"À mon avis, c'est trop cher.","B1-8-3":"Rome est moins chère que Londres.","B1-8-4":"Cet hôtel est bien meilleur que le précédent.","B1-8-5":"C'est différent de ce que j'attendais.","B1-8-6":"Mon téléphone est le même que le tien.","B1-8-7":"Je suis d'accord avec cette idée.",
+"B2-1-1":"Je cours depuis deux heures et je suis épuisé.","B2-1-2":"Elle a lu trois livres ce mois-ci.","B2-1-3":"Depuis combien de temps attends-tu ici ?","B2-1-4":"Je le connais depuis que nous sommes enfants.","B2-1-5":"Il a plu toute la journée. Les rues sont inondées.","B2-1-6":"Tu as les mains sales. Qu'est-ce que tu as fait ?","B2-1-7":"J'apprends l'anglais depuis deux ans.",
+"B2-2-1":"Le temps qu'on arrive, le spectacle avait déjà commencé.","B2-2-2":"J'attendais depuis deux heures quand ils ont enfin appelé mon nom.","B2-2-3":"Elle était essoufflée parce qu'elle avait couru.","B2-2-4":"En rentrant, j'ai réalisé que j'avais oublié mes clés au travail.","B2-2-5":"C'était la première fois que je voyais l'océan.","B2-2-6":"Nous étions en train de dîner quand il y a eu une coupure de courant.","B2-2-7":"Quand je suis arrivé, il était déjà parti.",
+"B2-3-1":"Si j'étais toi, je prendrais le vol plus tôt.","B2-3-2":"Si nous étions partis plus tôt, nous n'aurions pas raté le train.","B2-3-3":"Si j'avais accepté ce poste, je serais à Londres maintenant.","B2-3-4":"Nous allons rater le bus si nous ne nous dépêchons pas.","B2-3-5":"J'aimerais parler thaï. Ce serait tellement utile.","B2-3-6":"J'aurais aimé ne pas autant manger hier soir.","B2-3-7":"S'il pleut demain, nous resterons à l'intérieur.","B2-3-8":"Si j'avais su, je serais venu.",
+"B2-4-1":"Le pont a été construit en 1932.","B2-4-2":"Votre chambre est en train d'être nettoyée.","B2-4-3":"Le vol a été annulé à cause de la tempête.","B2-4-4":"Je dois me faire couper les cheveux avant l'entretien.","B2-4-5":"On dit que ce musée est le plus ancien du pays.","B2-4-6":"L'anglais est parlé dans le monde entier.","B2-4-7":"On m'a volé ma voiture hier soir.",
+"B2-5-1":"Elle a dit qu'elle était fatiguée.","B2-5-2":"Il a dit qu'il m'appellerait.","B2-5-3":"Elle m'a demandé où j'habitais.","B2-5-4":"Il a demandé si j'étais prêt.","B2-5-5":"Elle nous a dit de ne pas être en retard.","B2-5-6":"Il a proposé de prendre un taxi.","B2-5-7":"Elle m'a dit qu'elle était occupée.",
+"B2-6-1":"L'homme qui m'a aidé était très gentil.","B2-6-2":"C'est la femme dont le sac a été volé.","B2-6-3":"Manchester, où je travaille, se trouve dans le nord de l'Angleterre.","B2-6-4":"Mon frère, qui vit à Berne, est infirmier.","B2-6-5":"C'est l'hôtel où j'ai logé.","B2-6-6":"Il est arrivé en retard, ce qui a agacé tout le monde.","B2-6-7":"Les gens que j'ai rencontrés étaient sympathiques.",
+"B2-7-1":"J'aime explorer de nouvelles villes.","B2-7-2":"Nous avons décidé de prendre le bus de nuit.","B2-7-3":"Je me suis arrêté en route pour prendre un café.","B2-7-4":"J'ai arrêté de fumer il y a deux ans.","B2-7-5":"N'oublie pas de prendre ton passeport !","B2-7-6":"Je me souviens d'avoir visité cet endroit quand j'étais enfant.","B2-7-7":"Ça vous dérangerait d'ouvrir la fenêtre ?","B2-7-8":"Je pense à travailler à l'étranger.",
+"B2-8-1":"Il ne répond pas. Il doit dormir.","B2-8-2":"Elle ne peut pas être au travail. Je viens de la voir à la plage.","B2-8-3":"Les rues sont mouillées. Il a dû pleuvoir pendant la nuit.","B2-8-4":"Tu aurais dû me le dire ! Je t'aurais aidé.","B2-8-5":"Je ne sais pas où est mon téléphone. Je l'ai peut-être oublié dans le taxi.","B2-8-6":"Il ne peut pas avoir lu l'e-mail : il n'a jamais répondu.","B2-8-7":"Tu aurais dû me le dire plus tôt !",
+"B2-9-1":"Malgré la pluie, nous sommes partis en randonnée.","B2-9-2":"Même s'il pleuvait, nous sommes partis en randonnée.","B2-9-3":"J'aime la ville, tandis que ma sœur préfère la plage.","B2-9-4":"Le vol a été annulé. Du coup, nous avons passé la nuit à l'aéroport.","B2-9-5":"J'économise pour voyager l'année prochaine.","B2-9-6":"J'économise pour pouvoir voyager l'année prochaine.","B2-9-7":"Tu peux emprunter ma voiture à condition de conduire prudemment.","B2-9-8":"Bien que ce soit cher, nous l'avons réservé.",
+"B2-10-1":"Tu es suisse, n'est-ce pas ?","B2-10-2":"Elle ne mange pas de viande, si ?","B2-10-3":"Ils sont allés en Espagne, non ?","B2-10-4":"Tu es déjà venu ici, non ?","B2-10-5":"Je suis en retard, non ?","B2-10-6":"On y va ?",
+"C1-1-1":"Jamais je n'ai vu un aussi beau coucher de soleil.","C1-1-2":"Non seulement il était en retard, mais en plus il a oublié les billets.","C1-1-3":"À peine étions-nous arrivés que l'alarme s'est déclenchée.","C1-1-4":"L'avion avait à peine atterri qu'il s'est mis à neiger.","C1-1-5":"N'ouvrez cette porte sous aucun prétexte.","C1-1-6":"Il était loin de se douter qu'elle le regardait.","C1-1-7":"Ce n'est qu'en rentrant que j'ai réalisé que j'avais perdu mon portefeuille.","C1-1-8":"J'ai rarement vu une telle foule.",
+"C1-2-1":"Ce dont j'ai besoin, c'est d'une bonne nuit de sommeil.","C1-2-2":"C'est ma sœur qui a réservé l'hôtel, pas moi.","C1-2-3":"J'aime vraiment la ville ; il y fait juste trop chaud pour moi.","C1-2-4":"Tout ce que je veux, c'est dormir.","C1-2-5":"C'est de loin le meilleur hôtel où nous ayons séjourné.","C1-2-6":"La raison pour laquelle je suis parti, c'est le salaire.","C1-2-7":"Ce dont j'ai besoin, c'est d'une pause.",
+"C1-3-1":"Si vous avez besoin de quoi que ce soit, appelez la réception.","C1-3-2":"Si j'avais été au courant de la grève, j'aurais pris un autre vol.","C1-3-3":"Sans ton aide, j'aurais échoué.","C1-3-4":"Sans les bouchons, nous serions déjà arrivés.","C1-3-5":"Prends un parapluie, sinon tu vas être mouillé.","C1-3-6":"Si je devais accepter l'offre, je devrais déménager à l'étranger.","C1-3-7":"Si j'avais su, je te l'aurais dit.",
+"C1-4-1":"Après avoir fini son travail, il est rentré chez lui.","C1-4-2":"Construit en 1900, l'hôtel a beaucoup de charme.","C1-4-3":"Ne sachant pas quoi dire, je suis resté silencieux.","C1-4-4":"Dérangée par le bruit, elle n'arrivait pas à dormir.","C1-4-5":"L'homme assis à côté de moi ronflait.","C1-4-6":"En marchant vers l'hôtel, je me suis fait surprendre par la pluie.",
+"C1-5-1":"Demain à la même heure, je serai en train de survoler les Alpes.","C1-5-2":"D'ici fin 2027, j'aurai économisé assez d'argent pour voyager.","C1-5-3":"Dépêche-toi ! Le train est sur le point de partir.","C1-5-4":"Le vol doit atterrir à 6 h 15.","C1-5-5":"Ne t'inquiète pas, tu vas forcément trouver du travail là-bas.","C1-5-6":"J'allais t'appeler, mais mon téléphone n'avait plus de batterie.","C1-5-7":"En juin, ça fera dix ans que je travaille ici.",
+"C1-6-1":"Le médecin a recommandé qu'il se repose davantage.","C1-6-2":"Il est essentiel que chaque employé soit à l'heure.","C1-6-3":"Je préférerais que tu ne fumes pas dans la voiture.","C1-6-4":"Il est grand temps qu'on rentre.","C1-6-5":"Tu ferais mieux de partir maintenant, sinon tu vas rater le bus.","C1-6-6":"Il parle comme s'il était le chef.","C1-6-7":"Je te conseille de prendre le train.",
+"C1-7-1":"Nous devons prendre une décision aujourd'hui.","C1-7-2":"Pourrais-tu me rendre un service ?","C1-7-3":"La réunion aura lieu vendredi.","C1-7-4":"Il y avait beaucoup de circulation sur l'autoroute.","C1-7-5":"Je recommande vivement ce restaurant.","C1-7-6":"Je suis pleinement conscient des risques.","C1-7-7":"Veuillez prêter attention aux consignes de sécurité.","C1-7-8":"Tu as fait beaucoup de progrès ce mois-ci.","C1-7-9":"J'ai fait une erreur dans le rapport.",
+"C1-8-1":"Du personnel supplémentaire est nécessaire.","C1-8-2":"acheter (registre formel)","C1-8-3":"Les jeunes ont tendance à voyager plus qu'avant.","C1-8-4":"C'est sans doute le meilleur musée d'Europe.","C1-8-5":"Je me demandais si vous pourriez m'aider.","C1-8-6":"J'ai le regret de ne pas pouvoir venir à la réunion.","C1-8-8":"Pourriez-vous m'envoyer le rapport d'ici vendredi ?",
+"C1-9-1":"Je suis responsable des nouveaux employés.","C1-9-2":"Elle est très douée pour les langues.","C1-9-3":"Tu peux compter sur moi.","C1-9-4":"Il s'est excusé d'être en retard.","C1-9-5":"Je postule pour un emploi à Londres.","C1-9-6":"Les prix ont fortement augmenté.","C1-9-7":"Nous avons besoin d'une solution à ce problème.","C1-9-8":"J'en ai marre d'attendre.","C1-9-9":"Ça dépend du budget.",
+"C2-1-1":"J'ai fait tout ce que je pouvais. C'est à toi de jouer maintenant.","C2-1-2":"Arrête de tourner autour du pot et dis-moi ce qui s'est passé.","C2-1-3":"Perdre ce travail a été un mal pour un bien : j'en ai trouvé un bien meilleur.","C2-1-4":"Tu as mis le doigt dessus.","C2-1-5":"Nous sommes tous fatigués. Arrêtons-nous là pour aujourd'hui.","C2-1-6":"J'hésite encore à partir vivre à l'étranger.","C2-1-7":"Il m'a fallu du temps pour prendre l'habitude de conduire à gauche.",
+"C2-2-1":"Je ne supporte plus ce bruit.","C2-2-2":"Elle a eu une idée géniale pour la campagne.","C2-2-3":"La compagnie d'assurance examine la demande.","C2-2-4":"L'affaire est tombée à l'eau à la dernière minute.","C2-2-5":"Nous devons régler quelques problèmes avant le lancement.","C2-2-6":"Le nouveau directeur n'a pas été à la hauteur de nos attentes.","C2-2-7":"Le gouvernement a essayé de minimiser la crise.","C2-2-8":"On ne peut pas exclure un retard.","C2-2-9":"Je suis tombé sur un vieil ami à l'aéroport.",
+"C2-3-1":"Je n'ai pas eu besoin de prendre un taxi : mon ami est venu me chercher.","C2-3-2":"Je n'aurais pas dû cuisiner autant : personne n'avait faim.","C2-3-3":"Quand j'étais petit, j'avais les cheveux longs.","C2-3-4":"Après l'incendie, les pompiers ont réussi à sauver tout le monde.","C2-3-5":"Le bus est en retard. Autant y aller à pied.","C2-3-6":"Je ne peux pas m'empêcher de rire quand je vois cette vidéo.","C2-3-7":"Tout le personnel doit se présenter à l'entrée principale à 8 h.","C2-3-8":"Ce n'était pas la peine d'aller à la banque.",
+"C2-4-6":"Ces chaussures sont trop petites. Vous en avez des plus grandes ?","C2-4-7":"Elle parle mieux anglais que moi.","C2-4-8":"Moi aussi.",
+"C2-5-1":"C'est impossible de finir aujourd'hui.","C2-5-2":"Le service était très professionnel.","C2-5-3":"J'ai été impressionné par sa gentillesse.","C2-5-4":"Il a mal compris les consignes et s'est trompé de porte.","C2-5-5":"L'échec du projet a surpris tout le monde.","C2-5-7":"Cette règle n'est pas logique.","C2-5-8":"Son anglais s'est énormément amélioré.",
+"C2-6-1":"La chaleur a perturbé mon sommeil.","C2-6-2":"Il y avait moins de monde que prévu.","C2-6-3":"J'ai besoin de m'allonger une minute.","C2-6-4":"À qui de droit,","C2-6-5":"Elle est très sensible : elle pleure devant chaque film.","C2-6-6":"Une petite voiture est plus économique à l'usage.","C2-6-7":"La raison principale de mon départ, c'est le salaire.","C2-6-8":"Le vin accompagnait parfaitement le repas.","C2-6-9":"Nous avons attendu des heures et finalement le bus est arrivé."
+};
+Object.assign(TRANS,{
+"A1-1-2":"Je m'appelle Tom.","A1-1-3":"Comment ça va ? — Bien, merci.","A1-1-4":"Enchanté !","A1-1-5":"Je viens d'Espagne.","A1-1-8":"Comment ça va ?",
+"A1-2-1":"Je suis étudiant.","A1-2-2":"Elle vient d'Italie.","A1-2-3":"Nous sommes prêts.","A1-2-5":"Ça va ?","A1-2-6":"Il fait froid aujourd'hui.","A1-2-7":"J'ai 25 ans.","A1-2-8":"J'ai faim.",
+"A1-3-6":"J'ai vingt ans.","A1-3-7":"Ça coûte onze euros.",
+"A1-4-3":"À vendredi !","A1-4-4":"Mon anniversaire est en mars.","A1-4-5":"Le film commence à 20 h.","A1-4-6":"huit heures et demie","A1-4-7":"Il est sept heures.",
+"A1-5-1":"Je mange une pomme chaque jour.","A1-5-2":"Elle a une voiture.","A1-5-3":"J'ai un chat. Le chat est blanc.","A1-5-4":"une boîte → deux boîtes","A1-5-5":"un enfant → trois enfants","A1-5-6":"une personne → dix personnes","A1-5-7":"J'ai besoin d'un parapluie.","A1-5-8":"J'ai deux grands chiens.",
+"A1-6-1":"Elle a deux frères.","A1-6-2":"As-tu un stylo ?","A1-6-6":"Ma fille a dix ans.",
+"A1-7-1":"Elle habite à Londres.","A1-7-2":"Je bois du café chaque matin.","A1-7-3":"Il n'aime pas le poisson.","A1-7-4":"Est-ce que tu parles français ?","A1-7-5":"cuisiner","A1-7-6":"Mon frère travaille dans une banque.",
+"A1-8-1":"Où habites-tu ? — À Paris.","A1-8-2":"Quand est ton anniversaire ? — En mai.","A1-8-3":"Qui est-ce ? — Ma sœur.","A1-8-4":"Quel âge as-tu ?","A1-8-5":"Combien coûte ce t-shirt ? — Dix livres.","A1-8-6":"Combien d'enfants as-tu ?"
+});
+
 /* ================= PARSE ================= */
-const LV=["A2","B1","B2","C1","C2"];
-const ITEMS={};const ORDER=[];const BYLV={A2:[],B1:[],B2:[],C1:[],C2:[]};
+const LV=["A1","A2","B1","B2","C1","C2"];
+const ITEMS={};const ORDER=[];const BYLV={};LV.forEach(k=>BYLV[k]=[]);
 function parseItem(str,id,lid,lv){
   const f=str.split("|"),t=f[0];let it;
   if(t==="mc")it={q:f[1],a:[f[2]],x:f[3],o:f[4].split(";"),f:f[5]||""};
@@ -1515,8 +1724,8 @@ LESSONS.forEach(l=>{
 PH.forEach(c=>{ITEMS[c.id]={id:c.id,t:"card",fr:c.fr,en:c.en,g:c.g};});
 const TB={};LV.forEach(k=>TB[k]=TESTBANK[k].map((s,i)=>{const f=s.split("|");return f[0]==="ls"?{id:k+"t"+i,t:"ls",audio:f[1],q:f[2],a:f[3],o:f[4].split(";")}:{id:k+"t"+i,t:"mc",q:f[1],a:f[2],o:f[3].split(";")};}));
 const LESSON=id=>LESSONS.find(l=>l.id===id);
-const LVCOL={A2:"#12a37f",B1:"#2f7cf6",B2:"#7b5cff",C1:"#f08a00",C2:"#e5484d"};
-const ICON={"A2-1":"🔁","A2-2":"🧩","A2-3":"⏪","A2-4":"⚖️","A2-5":"❓","A2-6":"✈️","A2-7":"📚","A2-8":"⏰","B1-1":"🎬","B1-2":"🔗","B1-3":"🔮","B1-4":"💬","B1-5":"⚠️","B1-6":"🔧","B1-7":"🧵","B1-8":"🤔","B2-1":"⏳","B2-2":"📖","B2-3":"🤞","B2-4":"🏗️","B2-5":"🗨️","B2-6":"🧷","B2-7":"🏃","B2-8":"🕵️","B2-9":"🔀","B2-10":"🏷️","B2-11":"🇬🇧","C1-1":"🔄","C1-2":"🔦","C1-3":"🎩","C1-4":"✂️","C1-5":"🚀","C1-6":"🎓","C1-7":"🤝","C1-8":"🎚️","C1-9":"📌","C2-1":"🎭","C2-2":"🛠️","C2-3":"🧭","C2-4":"✨","C2-5":"🧱","C2-6":"🎯","C2-7":"🤫"};
+const LVCOL={A1:"#0891b2",A2:"#12a37f",B1:"#2f7cf6",B2:"#7b5cff",C1:"#f08a00",C2:"#e5484d"};
+const ICON={"A1-1":"👋","A1-2":"🙂","A1-3":"🔢","A1-4":"🗓️","A1-5":"🍎","A1-6":"👨‍👩‍👧","A1-7":"☀️","A1-8":"❔","A1-9":"🔍","A2-1":"🔁","A2-2":"🧩","A2-3":"⏪","A2-4":"⚖️","A2-5":"❓","A2-6":"✈️","A2-7":"📚","A2-8":"⏰","B1-1":"🎬","B1-2":"🔗","B1-3":"🔮","B1-4":"💬","B1-5":"⚠️","B1-6":"🔧","B1-7":"🧵","B1-8":"🤔","B2-1":"⏳","B2-2":"📖","B2-3":"🤞","B2-4":"🏗️","B2-5":"🗨️","B2-6":"🧷","B2-7":"🏃","B2-8":"🕵️","B2-9":"🔀","B2-10":"🏷️","B2-11":"🇬🇧","C1-1":"🔄","C1-2":"🔦","C1-3":"🎩","C1-4":"✂️","C1-5":"🚀","C1-6":"🎓","C1-7":"🤝","C1-8":"🎚️","C1-9":"📌","C2-1":"🎭","C2-2":"🛠️","C2-3":"🧭","C2-4":"✨","C2-5":"🧱","C2-6":"🎯","C2-7":"🤫"};
 const lvs=lv=>`--lv:${LVCOL[lv]||"var(--sky)"}`;
 const LVINFO=id=>LEVELS.find(l=>l.id===id);
 
@@ -1544,9 +1753,13 @@ function grade(id,ok){
 function markDay(){const t=today();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-400);}}
 function restore(id,prev){if(prev&&(prev.ok||prev.ko))S.items[id]=prev;else delete S.items[id];save();}
 const mastered=ids=>ids.filter(id=>st(id)&&st(id).b>=3).length;
+const okd=id=>!!(st(id)&&st(id).ok>0);
+const okCount=ids=>ids.filter(okd).length;
+const lessonDone=l=>l.items.length>0&&l.items.every(okd);
+if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist();}).catch(()=>{});}catch(e){}}
 function streak(){const set=new Set(S.days);let t=today();if(!set.has(t))t--;let n=0;while(set.has(t)){n++;t--;}return n;}
 function accuracy(){let o=0,k=0;Object.values(S.items).forEach(v=>{o+=v.ok||0;k+=v.ko||0;});return o+k?Math.round(100*o/(o+k)):null;}
-const curLv=()=>S.level||"A2";
+const curLv=()=>S.level||"A1";
 const lastTest=()=>S.tests.length?S.tests[S.tests.length-1]:null;
 
 /* ================= LOOK ================= */
@@ -1579,7 +1792,7 @@ function expand(s){
   return s.replace(/[^a-z0-9 ]+/g," ").replace(/\b\d+\b/g,m=>NUM[m]||m).replace(/\s+/g," ").trim();
 }
 function forms(str){
-  let v=[" "+String(str).toLowerCase().replace(/[’‘`´]/g,"'")+" "];
+  let v=[" "+String(str).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’‘`´]/g,"'")+" "];
   if(/'d\b/.test(v[0]))v=v.flatMap(x=>[x.replace(/'d\b/g," would"),x.replace(/'d\b/g," had")]);
   const re=new RegExp("\\b"+PRON+"'s\\b","g");
   if(re.test(v[0]))v=v.flatMap(x=>[x.replace(re,"$1 is"),x.replace(re,"$1 has")]);
@@ -1590,6 +1803,17 @@ function isRight(it,ans){
   const inF=forms(ans);if(!inF[0])return false;
   if(!it._f)it._f=new Set(accepted(it).flatMap(forms));
   return inF.some(f=>it._f.has(f));
+}
+const GRAMW=new Set("a an the is are am was were be been do does did done have has had will would can could must should shall may might in on at to for of from since by with this that these those he she it its his her their there then than who which whose where when what much many few little not no yes so but and or if as".split(" "));
+function dl(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}
+const SUF2=["ies","ied","ing","est","es","ed","er","ly","s","d"];
+function stems(w){const o=new Set([w]);for(const x of SUF2)if(w.endsWith(x)&&w.length-x.length>=3){o.add(w.slice(0,-x.length));if(x==="ies"||x==="ied")o.add(w.slice(0,-x.length)+"y");}return o;}
+function gramVariant(x,y){if(GRAMW.has(x)||GRAMW.has(y))return true;const a=stems(x),b=stems(y);for(const t of a)if(b.has(t))return true;return false;}
+function typoOf(it,ans){
+  if(it.t==="mc")return null;
+  const inF=forms(ans)[0];if(!inF)return null;const ti=inF.split(" ");
+  for(const acc of accepted(it))for(const f of forms(acc)){const tg=f.split(" ");if(tg.length!==ti.length)continue;let diff=[];for(let i=0;i<tg.length;i++)if(tg[i]!==ti[i])diff.push(i);if(diff.length!==1)continue;const x=ti[diff[0]],y=tg[diff[0]];if(y.length<4||gramVariant(x,y))continue;if(dl(x,y)<=(y.length<=5?1:2))return {you:x,good:y};}
+  return null;
 }
 const stripFr=s=>s.replace(/\s*\([^)]*\)\s*$/,"");
 function shown(it){
@@ -1644,29 +1868,30 @@ function routeSvg(pos,lbl){
   <g transform="translate(${pp.x} ${pp.y-12}) rotate(${ang})"><path d="M-10 0 L10 0 M2 -7 L7 0 L2 7 M-8 -3.5 L-5.5 0 L-8 3.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 }
 function vHome(m){
-  const lv=curLv(),li=LV.indexOf(lv),lvIds=BYLV[lv],frac=lvIds.length?mastered(lvIds)/lvIds.length:0;
+  const lv=curLv(),li=LV.indexOf(lv),lvIds=BYLV[lv],frac=lvIds.length?okCount(lvIds)/lvIds.length:0;
   const pos=(li+frac)/(LV.length-1)*(LV.length-1)/(LV.length-1);
   const posN=Math.min(1,(li+frac)/(LV.length-1));
-  const due=ORDER.filter(id=>st(id)&&st(id).d<=today()).length,acc=accuracy(),lt=lastTest(),ms=mastered(ORDER);
+  const due=ORDER.filter(id=>st(id)&&st(id).d<=today()).length,acc=accuracy(),lt=lastTest(),ms=okCount(ORDER);
   const next=LV[li+1];
   const hero=document.createElement("section");hero.className="hero";
   hero.innerHTML=`<div class="wrap">${routeSvg(posN,"Progression vers C2")}
   <h1>${lt||S.level?`Niveau ${lv}${next?` · cap sur ${next}`:""}`:"Prêt pour le décollage"}</h1>
-  <p>${!lt&&!S.level?"Commence par le test de niveau (10 à 15 minutes) : l'appli saura où te faire démarrer.":due?`${due} question${due>1?"s":""} à revoir aujourd'hui, au bon moment pour les retenir.`:`${Math.round(frac*100)} % du niveau ${lv} maîtrisé.`}</p>
+  <p>${!lt&&!S.level?"Commence par le test de niveau (10 à 15 minutes) : l'appli saura où te faire démarrer.":due?`${due} question${due>1?"s":""} à revoir aujourd'hui, au bon moment pour les retenir.`:`${Math.round(frac*100)} % du niveau ${lv} réussi.`}</p>
   <div class="kpis">
     <div><b>${lt?lt.level:"—"}</b><small>🎯 niveau estimé</small></div>
-    <div><b>${ms}</b><small>✅ maîtrisée${ms>1?"s":""}</small></div>
+    <div><b>${ms}</b><small>✅ réussie${ms>1?"s":""}</small></div>
     <div><b>${streak()}</b><small>🔥 jour${streak()>1?"s":""} de suite</small></div>
     <div><b>${acc===null?"—":acc+" %"}</b><small>📈 réussite</small></div>
   </div>
-  <div class="cta">${!lt&&!S.level?`<button class="btn acc" data-tab="test">Passer le test</button><button class="btn ghost" data-act="daily">Commencer en A2</button>`:`<button class="btn acc" data-act="daily">Session du jour${due?` (${Math.min(due,10)} à revoir)`:""}</button><button class="btn ghost" data-act="wrong">Mes erreurs</button>`}</div>
+  <div class="cta">${!lt&&!S.level?`<button class="btn acc" data-tab="test">Passer le test</button><button class="btn ghost" data-act="daily">Commencer en A1</button>`:`<button class="btn acc" data-act="daily">Session du jour${due?` (${Math.min(due,10)} à revoir)`:""}</button><button class="btn ghost" data-act="wrong">Mes erreurs</button>`}</div>
   </div>`;
   document.querySelector("main").before(hero);
   const L=LESSONS.filter(l=>l.lv===lv);
   setTimeout(bindReminder,0);
   const weak={};Object.entries(S.items).forEach(([id,v])=>{const it=ITEMS[id];if(it&&it.L&&v.ko&&v.last===0)weak[it.L]=(weak[it.L]||0)+v.ko;});
   const wl=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  m.innerHTML=`${installCard()}${toolsBox()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
+  const nItems=okCount(ORDER),lb=S.lastBackup||0,needBk=nItems>=25&&(Date.now()-lb>14*864e5);
+  m.innerHTML=`${installCard()}${needBk?`<div class="note"><b>💾 Pense à sauvegarder ta progression</b>Ta progression est enregistrée sur ce téléphone. Une copie de sécurité te protège si tu changes de téléphone ou vides ton navigateur.<div class="acts"><button class="btn sm" data-act="backup">Télécharger une sauvegarde</button></div></div>`:""}${S.lastLesson?`<section class="sec">${resumeCard()}</section>`:""}${toolsBox()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
   <section class="sec"><h2><span style="color:${LVCOL[lv]}">Niveau ${lv}</span> · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${L.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn sm" data-practice="${lv}">Entraînement ${lv} (15 questions)</button><button class="btn ghost sm" data-course="${lv}">Tous les niveaux</button></div></section>
@@ -1674,12 +1899,12 @@ function vHome(m){
   <section class="sec"><h2>Comment travailler</h2><p>Lis la règle, écoute les exemples et répète-les à voix haute. Fais une session de 15 questions par jour. Une question ratée revient le jour même ; une question réussie revient de plus en plus tard (1, 2, 4, 8, 16 jours).</p><div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div></section>`;
 }
 function toolsBox(){
-  const T4=[["dict","📖","Dictionnaire","Traduire un mot","#2f7cf6"],["phr","💬","Phrases & mots","Par situation","#12a37f"],["mine","⭐","Mon carnet",S.words.length?S.words.length+" mot"+(S.words.length>1?"s":"")+" à revoir":"Tes mots à revoir","#f08a00"],["res","🎧","Ressources","Lire et écouter","#7b5cff"]];
+  const T4=[["dict","📖","Dictionnaire","Traduire un mot","#2f7cf6"],["phr","💬","Phrases & mots","Par situation","#12a37f"],["mine","⭐","Mon carnet",S.words.length?S.words.length+" mot"+(S.words.length>1?"s":"")+" à revoir":"Tes mots à revoir","#f08a00"],["num","🔢","Nombres & heures","Traduire un chiffre","#0891b2"],["res","🎧","Ressources","Lire et écouter (en ligne)","#7b5cff"]];
   return `<section class="sec"><h2>Boîte à outils</h2>
   <form id="hs" role="search"><input class="f" id="hsq" type="search" placeholder="🔎 Chercher un mot (FR ou EN)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher dans le dictionnaire"></form>
   <div class="tgrid">${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
 }
-function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${ms===ids.length?"done":""}">${ICON[l.id]||l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
+function lessonRow(l){const ids=l.items,n=okCount(ids),done=lessonDone(l);return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${done?"done":""}">${done?"✓":(ICON[l.id]||l.id.slice(3))}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${done?"✅ Terminée":n?`${n}/${ids.length} réussies`:`${ids.length} questions`} · ${l.m} min</span><span class="bar"><i style="width:${100*n/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
 /* ================= ABOUT ================= */
 function vAbout(m){
@@ -1735,24 +1960,63 @@ function vMethod(m){
   <div class="acts"><button class="btn acc" data-tab="home">Revenir au plan du jour</button></div></article>`;
 }
 /* ================= COURSE ================= */
+function lvGrid(sel,attr,pct){return `<div class="lvgrid" role="tablist">${LV.map(k=>`<button class="chip lv ${k===sel?"on":""}" style="${lvs(k)}" ${attr}="${k}" role="tab" aria-selected="${k===sel}">${k}${pct?`<small>${Math.round(100*okCount(BYLV[k])/Math.max(1,BYLV[k].length))} %</small>`:""}</button>`).join("")}</div>`;}
+function resumeCard(){const l=S.lastLesson&&LESSON(S.lastLesson);if(!l)return "";const n=okCount(l.items);return `<button class="row resume" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico">${ICON[l.id]||"▶"}</span><span class="grow"><span class="tag">▶ Reprendre</span><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${n}/${l.items.length} réussies${lessonDone(l)?" · ✓ terminée":""}</span></span><span class="chev">›</span></button>`;}
 function vCourse(m,arg){
   const lv=arg||curLv();
-  m.innerHTML=`<section class="sec"><h2>Cours</h2>
-  <div class="chips" role="tablist">${LV.map(k=>{const ids=BYLV[k];return `<button class="chip lv ${k===lv?"on":""}" style="${lvs(k)}" data-course="${k}" role="tab" aria-selected="${k===lv}">${k}<small>${Math.round(100*mastered(ids)/ids.length)} %</small></button>`;}).join("")}</div>
-  <h2 style="font-size:26px;color:${LVCOL[lv]}">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
-  <div class="list">${LESSONS.filter(l=>l.lv===lv).map(lessonRow).join("")}</div>
+  const ls=LESSONS.filter(l=>l.lv===lv),dn=ls.filter(lessonDone).length;
+  m.innerHTML=`<section class="sec"><h2>Cours</h2>${resumeCard()}
+  ${lvGrid(lv,"data-course",true)}
+  <h2 style="font-size:26px;color:${LVCOL[lv]};margin-top:14px">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
+  <p class="tag">${dn}/${ls.length} leçons terminées</p>
+  <div class="list">${ls.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn acc" data-practice="${lv}">Entraînement ${lv} (15 questions)</button>${lv!==curLv()?`<button class="btn ghost" data-setlv="${lv}">Travailler ce niveau</button>`:""}</div>
-  <h3 style="font-size:18px;margin:24px 0 4px">À lire et à écouter (${lv})</h3>${linkRows(RES[lv])}
+  <h3 style="font-size:18px;margin:24px 0 4px">À lire et à écouter (${lv}) <span class="tag" style="display:inline">· 🌐 connexion nécessaire</span></h3>${linkRows(RES[lv]||[])}
   <div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div>
-  <p class="mute small">Corrigés : les contractions (I'm, didn't…), la ponctuation et les majuscules ne comptent pas. Si ta phrase est juste mais différente du corrigé, touche « Ma réponse était juste ».</p></section>`;
+  <p class="mute small">Corrigés : les contractions (I'm, didn't…), la ponctuation, les majuscules et les accents ne comptent pas. Une petite faute de frappe est signalée sans compter comme une erreur.</p></section>`;
   if(arg)cur.arg=arg;
+}
+/* --- visuels simples --- */
+function tlSvg(k){
+  const Y=34,N=200;const lbl=(x,t,y,c)=>`<text x="${x}" y="${y}" fill="${c||"currentColor"}" font-size="10.5" text-anchor="middle">${t}</text>`;
+  let g="";
+  if(k==="present"){for(let x=30;x<=300;x+=34)g+=`<circle cx="${x}" cy="${Y}" r="4" fill="var(--sky)"/>`;g+=`<rect x="${N-14}" y="${Y-8}" width="28" height="16" rx="8" fill="var(--acc)" opacity=".85"/>`+lbl(110,"habitude : I work every day",Y+24,"var(--sky)")+lbl(N,"maintenant : I'm working",Y-14,"var(--acc)");}
+  if(k==="past"){g+=`<circle cx="80" cy="${Y}" r="6" fill="var(--sky)"/>`+lbl(80,"yesterday : I went",Y+24,"var(--sky)")+lbl(80,"terminé ✓",Y-14);}
+  if(k==="pastcont"){g+=`<rect x="40" y="${Y-6}" width="110" height="12" rx="6" fill="var(--sky)" opacity=".8"/><path d="M118 ${Y-16}l-6 10h8l-6 12" stroke="var(--acc)" stroke-width="2.5" fill="none"/>`+lbl(95,"I was walking… (en cours)",Y+24,"var(--sky)")+lbl(118,"…when it started",Y-20,"var(--acc)");}
+  if(k==="presperf"){g+=`<rect x="70" y="${Y-6}" width="${N-70}" height="12" rx="6" fill="var(--sky)" opacity=".8"/><circle cx="70" cy="${Y}" r="5" fill="var(--sky)"/>`+lbl(70,"2020",Y-12,"var(--sky)")+lbl(135,"I've lived here since 2020",Y+24,"var(--sky)");}
+  if(k==="pastperf"){g+=`<circle cx="60" cy="${Y}" r="6" fill="var(--acc)"/><circle cx="130" cy="${Y}" r="6" fill="var(--sky)"/>`+lbl(60,"1 : had left",Y+24,"var(--acc)")+lbl(130,"2 : I arrived",Y+24,"var(--sky)")+lbl(95,"le plus ancien → had + participe",Y-14);}
+  if(k==="future"){g+=`<circle cx="250" cy="${Y}" r="6" fill="var(--sky)"/><circle cx="290" cy="${Y}" r="6" fill="var(--acc)"/>`+lbl(250,"will / going to",Y+24,"var(--sky)")+lbl(290,"demain",Y-14,"var(--acc)");}
+  return `<figure class="tl"><svg viewBox="0 0 320 70" role="img" aria-label="Ligne du temps"><line x1="10" y1="${Y}" x2="310" y2="${Y}" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><path d="M304 ${Y-5}l7 5-7 5" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/><line x1="${N}" y1="${Y-18}" x2="${N}" y2="${Y+10}" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".7"/>${lbl(N,"maintenant",Y+38)}${lbl(30,"passé",Y+38)}${lbl(296,"futur",Y+38)}${g}</svg></figure>`;
+}
+function numWords(n){
+  const o=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],t=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  const u100=x=>x<20?o[x]:t[Math.floor(x/10)]+(x%10?"-"+o[x%10]:"");
+  const u1000=x=>{const h=Math.floor(x/100),r=x%100;return (h?o[h]+" hundred"+(r?" and ":""):"")+(r||!h?u100(r):"");};
+  if(n===0)return "zero";const parts=[];const mil=Math.floor(n/1e6),th=Math.floor(n%1e6/1000),r=n%1000;
+  if(mil)parts.push(u1000(mil)+" million");if(th)parts.push(u1000(th)+" thousand");if(r)parts.push((parts.length&&r<100?"and ":"")+u1000(r));return parts.join(" ");
+}
+function numConv(v){v=String(v).trim().replace(",",".");if(!v)return "";if(!/^\d{1,7}(\.\d{1,2})?$/.test(v))return "Entre un nombre entre 0 et 9 999 999.";const [i,d]=v.split(".");let w=numWords(+i);if(d)w+=" point "+d.split("").map(c=>numWords(+c)).join(" ");const y=+i>=1100&&+i<2100&&!d?(+i%100===0?numWords(Math.floor(+i/100))+" hundred":numWords(Math.floor(+i/100))+" "+(+i%100<10?"oh-"+numWords(+i%100):numWords(+i%100))):"";return {w,y};}
+function timeConv(v){const m=/^(\d{1,2}):(\d{2})$/.exec(v||"");if(!m)return "";let h=+m[1],mi=+m[2];if(h>23||mi>59)return "";const h12=h%12||12,nx=(h+1)%12||12;const simple=mi===0?numWords(h12)+" o'clock":numWords(h12)+" "+(mi<10?"oh-"+numWords(mi):numWords(mi));let uk;if(mi===0)uk="It's "+numWords(h12)+" o'clock";else if(mi===15)uk="It's quarter past "+numWords(h12);else if(mi===30)uk="It's half past "+numWords(h12);else if(mi===45)uk="It's quarter to "+numWords(nx);else if(mi<30)uk="It's "+numWords(mi)+(mi===1?" minute":(mi%5?" minutes":""))+" past "+numWords(h12);else{const r=60-mi;uk="It's "+numWords(r)+(r===1?" minute":(r%5?" minutes":""))+" to "+numWords(nx);}const ampm=h===0&&mi===0?"midnight":h===12&&mi===0?"midday / noon":h<12?"am (le matin)":"pm (après-midi / soir)";return {simple:"It's "+simple,uk,ampm};}
+function convHtml(kind){
+  if(kind==="num")return `<div class="conv"><label class="f" for="nc-in">🔢 Tape un nombre ou un prix</label><input class="f" id="nc-in" inputmode="decimal" placeholder="ex. 47, 1998 ou 3.5" autocomplete="off"><div id="nc-out" class="conv-out mute">La traduction s'affiche ici, avec le son.</div></div>`;
+  return `<div class="conv"><label class="f" for="tc-in">🕒 Choisis une heure</label><input class="f" id="tc-in" type="time" value="07:45"><div id="tc-out" class="conv-out"></div></div>`;
+}
+function bindConv(){
+  const n=$("#nc-in"),t=$("#tc-in");
+  if(n)n.oninput=()=>{const r=numConv(n.value),o=$("#nc-out");if(!r){o.innerHTML='<span class="mute">La traduction s\'affiche ici, avec le son.</span>';return;}if(typeof r==="string"){o.textContent=r;return;}o.innerHTML=`<div class="model"><span style="flex:1"><b>${esc(r.w)}</b></span>${spk(r.w)}</div>${r.y?`<div class="model"><span style="flex:1">Comme une année : <b>${esc(r.y)}</b></span>${spk(r.y)}</div>`:""}`;};
+  if(t){const f=()=>{const r=timeConv(t.value),o=$("#tc-out");if(!r){o.textContent="";return;}o.innerHTML=`<div class="model"><span style="flex:1">Simple : <b>${esc(r.simple)}</b></span>${spk(r.simple)}</div><div class="model"><span style="flex:1">Britannique : <b>${esc(r.uk)}</b></span>${spk(r.uk)}</div><div class="tag">${r.ampm}</div>`;};t.oninput=f;f();}
 }
 function blk(s){
   if(s[0]==="#")return `<h3>${s.slice(1)}</h3>`;
   if(s[0]==="!")return `<p class="tip">${s.slice(1)}</p>`;
   if(s[0]==="="){const [en,fr]=s.slice(1).split("|");return `<div class="ex"><div class="t"><div class="en">${esc(en)}</div>${fr?`<div class="fr">${esc(fr)}</div>`:""}</div>${spk(en.replace(/[«»]/g,""))}</div>`;}
   if(s==="@verbs")return `<table><thead><tr><th>Base</th><th>Past</th><th>Participe</th><th></th></tr></thead><tbody>${VERBS.map(v=>`<tr><td><b>${v[0]}</b><span class="tag">${v[3]}</span></td><td>${v[1]}</td><td>${v[2]}</td><td style="width:52px">${spk(v[0]+", "+v[1].replace("/"," or ")+", "+v[2].replace("/"," or "))}</td></tr>`).join("")}</tbody></table>`;
-  if(s.startsWith("@phr:")){const g=s.slice(5);return PH.filter(p=>p.g===g).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("");}
+  if(s.startsWith("@phr:")){const g=s.slice(5);return PH.filter(p=>p.g===g).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(sayEn(p.en))}</div>`).join("");}
+  if(s.startsWith("@tl:"))return tlSvg(s.slice(4));
+  if(s==="@numconv")return convHtml("num");
+  if(s==="@timeconv")return convHtml("time");
+  if(s==="@inonat")return `<div class="pyr" aria-label="In, on, at"><div style="width:100%"><b>IN</b> · le plus large : années, mois, saisons, pays, villes, pièces<br><i>in 2027, in June, in Spain, in the kitchen</i></div><div style="width:80%"><b>ON</b> · un jour, une date, une surface, un transport<br><i>on Monday, on 3 May, on the table, on the bus</i></div><div style="width:60%"><b>AT</b> · un point précis : heure, adresse, lieu<br><i>at 7 pm, at the airport, at home</i></div></div>`;
+  if(s==="@count")return `<div class="cnt2"><div><span>🧳 🧳 🧳</span><b>On compte</b>a bag → two bags<br>a friend → three friends<br><i>many, a few, how many</i></div><div><span>💧 💶 ℹ️</span><b>On ne compte pas</b>water, money, information, luggage, advice<br>(jamais de s)<br><i>much, a little, how much</i></div></div>`;
   return `<p>${s}</p>`;
 }
 function renderBlocks(b){
@@ -1764,22 +2028,28 @@ function renderBlocks(b){
   }
   return out;
 }
+const memoBox=l=>l&&l.memo?`<div class="memo"><b>📌 Mémo · à retenir</b><ul>${l.memo.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
 function vLesson(m,id){
-  const l=LESSON(id),same=LESSONS.filter(x=>x.lv===l.lv),idx=LESSONS.indexOf(l),nx=LESSONS[idx+1];
-  m.innerHTML=`<article class="lesson" style="${lvs(l.lv)}"><span class="kind" style="color:var(--lv)">${ICON[l.id]||""} ${l.lv} · leçon ${l.id.slice(3)} · ${l.m} min</span><h2>${esc(l.t)}</h2><p class="mute">${esc(l.s)}</p>${renderBlocks(l.b)}
-  <div class="acts" style="margin-top:26px"><button class="btn acc" data-rel="${id}">S'entraîner (${l.items.length} questions)</button><button class="btn ghost" data-read="${id}">${S.read[id]?"Lue ✓":"Marquer comme lue"}</button></div>
-  ${nx?`<div class="list" style="margin-top:18px">${lessonRow(nx)}</div>`:""}</article>`;
+  const l=LESSON(id),idx=LESSONS.indexOf(l),nx=LESSONS[idx+1]&&LESSONS[idx+1].lv===l.lv?LESSONS[idx+1]:null;
+  S.lastLesson=id;save();
+  const n=okCount(l.items),done=lessonDone(l);
+  m.innerHTML=`<article class="lesson" style="${lvs(l.lv)}"><span class="kind" style="color:var(--lv)">${ICON[l.id]||""} ${l.lv} · leçon ${l.id.slice(3)} · ${l.m} min</span><h2>${esc(l.t)}</h2><p class="mute">${esc(l.s)}</p>
+  <div class="lstat">${done?"✅ Leçon terminée":`${n}/${l.items.length} questions réussies`}<span class="bar"><i style="width:${100*n/l.items.length}%"></i></span></div>
+  ${memoBox(l)}${renderBlocks(l.b)}
+  <div class="acts" style="margin-top:26px"><button class="btn acc" data-rel="${id}">${done?"Revoir":"S'entraîner"} (${l.items.length} questions)</button></div>
+  ${nx?`<div class="list" style="margin-top:18px"><span class="tag">Leçon suivante</span>${lessonRow(nx)}</div>`:""}</article>`;
+  setTimeout(bindConv,0);
 }
 
 /* ================= QUIZ ================= */
-function startQuiz(ids,title,from){if(!ids.length){toast("Aucune question à faire ici pour l'instant.");return;}go("quiz",{ids,i:0,res:[],title,from:from||"course",done:false});}
+function startQuiz(ids,title,from,lesson){if(!ids.length){toast("Aucune question à faire ici pour l'instant.");return;}go("quiz",{ids,i:0,res:[],title,from:from||"course",done:false,lesson:lesson||null,opts:{}});}
 function daily(){
   const t=today();
   const dueIds=ORDER.filter(id=>st(id)&&st(id).d<=t).sort((a,b)=>st(a).d-st(b).d).slice(0,10);
   const li=LV.indexOf(curLv());let fresh=[];
   for(let k=li;k<LV.length&&fresh.length<15-dueIds.length;k++)fresh=fresh.concat(BYLV[LV[k]].filter(id=>!st(id)));
   const ids=shuffle(dueIds).concat(fresh.slice(0,15-dueIds.length));
-  if(!S.level){S.level="A2";save();}
+  if(!S.level){S.level="A1";save();}
   startQuiz(ids,"Session du jour","home");
 }
 function practice(lv){
@@ -1790,49 +2060,89 @@ function practice(lv){
 }
 let Qprev=null;
 const KIND={fill:"Complète",mc:"Choisis",fix:"Corrige la phrase",tr:"Traduis en anglais",dict:"Dictée : écoute et écris",verb:"Écris le past simple et le participe passé"};
+const KIND_E={fill:"Choisis la bonne réponse",fix:"Choisis la phrase correcte",tr:"Choisis la bonne traduction",dict:"Dictée : écoute et choisis",verb:"Choisis le past simple et le participe passé"};
+const SWAP={"doesn't":["don't","isn't"],"don't":["doesn't"],"does":["do","is"],"do":["does"],"has":["have"],"have":["has","had"],"had":["has"],"was":["were"],"were":["was"],"did":["does"],"didn't":["don't"],"is":["are"],"are":["is"],"am":["is"],"will":["would"],"would":["will"],"can":["could"],"much":["many"],"many":["much"],"since":["for"],"for":["since"],"in":["on","at"],"on":["in","at"],"at":["in","on"],"a":["an"],"an":["a"],"the":["a"],"its":["it's"],"it's":["its"],"than":["then"],"who":["which"],"which":["who"],"whose":["who"],"to":["for"],"few":["little"],"little":["few"],"been":["be"],"seen":["saw"],"gone":["went"],"went":["gone"]};
+const NOSUF=new Set("never ever over after other rather whether together remember water number paper weather".split(" "));
+function morph(ans,full){
+  const tk=ans.split(" "),out=new Set();
+  tk.forEach((w,i)=>{const pre=w.replace(/[a-z'’-]+.*$/i,""),post=w.replace(/^[^a-z]*[a-z'’-]+/i,"");const core=w.slice(pre.length,w.length-post.length),lc=core.toLowerCase();if(!lc)return;
+    const vs=[...(SWAP[lc]||[])];
+    if(!GRAMW.has(lc)&&!NOSUF.has(lc)){
+      if(/^[a-z]{4,}s$/.test(lc)&&!/(ss|us|is)$/.test(lc))vs.push(lc.slice(0,-1));
+      if(!full){if(/^[a-z]{3,}$/.test(lc)&&!/(s|ing|ed|ly)$/.test(lc))vs.push(lc+"s");
+        if(/^[a-z]{4,}ed$/.test(lc))vs.push(lc.slice(0,-2));if(/^[a-z]{4,}ing$/.test(lc))vs.push(lc.slice(0,-3));
+        if(/^[a-z]{3,}er$/.test(lc))vs.push(lc.slice(0,-2)+"est","more "+lc.slice(0,-2));if(/^[a-z]{3,}est$/.test(lc))vs.push(lc.slice(0,-3)+"er");}}
+    vs.forEach(v=>{const c=[...tk];const up=core[0]!==core[0].toLowerCase();c[i]=pre+(up?v[0].toUpperCase()+v.slice(1):v)+post;out.add(c.join(" "));});});
+  return [...out];
+}
+function regPast(b){return /e$/.test(b)?b+"d":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ied":b+"ed";}
+function easyOpts(it,Q){
+  if(Q.opts[Q.i])return Q.opts[Q.i];
+  let good,cands=[];
+  if(it.t==="verb"){const v=it.v,p=v[1].split("/")[0],pp=v[2].split("/")[0];good=p+", "+pp;const r=regPast(v[0]);cands=[r+", "+r,p+", "+v[0],v[0]+", "+pp,p+", "+r];const o=VERBS[(VERBS.indexOf(v)+7)%VERBS.length];cands.push(o[1].split("/")[0]+", "+o[2].split("/")[0]);}
+  else{good=it.a[0];cands=morph(good,it.t!=="fill");
+    if(it.t==="fix")cands.unshift(stripFr(it.q));
+    const sameL=LESSON(it.L);if(sameL&&cands.length<4)sameL.items.map(id=>ITEMS[id]).filter(x=>x.t===it.t&&x.id!==it.id).forEach(x=>cands.push(x.a[0]));
+    if(cands.length<3)BYLV[it.lv].map(id=>ITEMS[id]).filter(x=>x.t===it.t&&x.id!==it.id&&x.a[0].split(" ").length===good.split(" ").length).slice(0,6).forEach(x=>cands.push(x.a[0]));
+    if(cands.length<2)shuffle(BYLV[it.lv].map(id=>ITEMS[id]).filter(x=>x.t===it.t&&x.id!==it.id)).slice(0,3).forEach(x=>cands.push(x.a[0]));}
+  const seen=new Set([forms(good)[0]]);const pick=[];
+  for(const c of shuffle(cands.slice(0,1)).concat(shuffle(cands.slice(1)))){const f=forms(c)[0];if(!f||seen.has(f)||isRight(it,c))continue;seen.add(f);pick.push(c);if(pick.length>=(it.t==="fix"?2:3))break;}
+  return Q.opts[Q.i]=shuffle([good,...pick]);
+}
+const modeOf=()=>S.set.mode||"easy";
 function vQuiz(m,Q){
   if(Q.i>=Q.ids.length)return quizEnd(m,Q);
-  const it=ITEMS[Q.ids[Q.i]];
+  const it=ITEMS[Q.ids[Q.i]],easy=modeOf()==="easy"&&it.t!=="mc";
   let body="";
   if(it.t==="mc")body=`<div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
-  else body=`<form class="ans" id="af"><input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${it.t==="verb"?"ex. : went gone":it.t==="fill"?"Le mot manquant ou la phrase":"Ta phrase en anglais"}" aria-label="Ta réponse"><button class="btn" type="submit">Vérifier</button></form>`;
+  else if(easy)body=`<div class="opts ${it.t==="fill"||it.t==="verb"?"":"one"}">${easyOpts(it,Q).map(o=>`<button class="opt" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  else{const nw=it.t==="fill"?it.a[0].split(" ").length:0;body=`<form class="ans" id="af"><input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${it.t==="verb"?"ex. : went gone":it.t==="fill"?(nw>1?`${nw} mots attendus (ou la phrase)`:"1 mot attendu (ou la phrase)"):"Ta phrase en anglais"}" aria-label="Ta réponse"><button class="btn" type="submit">Vérifier</button></form>${it.t==="fill"&&nw>1?`<p class="tag" style="margin-top:6px">💡 Ici, il faut ${nw} mots.</p>`:""}`;}
   const prompt=it.t==="dict"?`<div class="dict"><button class="btn" data-say="${esc(it.a[0])}">Écouter</button><button class="btn ghost" data-say="${esc(it.a[0])}" data-rate="0.7">Plus lent</button></div>${hasTTS?"":`<p class="warn">Pas de voix sur cet appareil : touche « Vérifier » pour voir la phrase.</p>`}`:`<div class="prompt">${esc(it.q)}</div>`;
   m.innerHTML=`<div><div class="qhead"><span>${esc(Q.title)}</span><span>${it.lv} · ${Q.i+1} / ${Q.ids.length}</span></div><div class="qbar"><i style="width:${100*Q.i/Q.ids.length}%"></i></div>
-  <span class="kind">${KIND[it.t]}</span>${prompt}${body}<div id="fb"></div></div>`;
+  <div class="modesw" role="group" aria-label="Mode">${[["easy","🎯 Choix"],["hard","✍️ Écrire"]].map(([k,n])=>`<button class="${modeOf()===k?"on":""}" data-mode="${k}" aria-pressed="${modeOf()===k}">${n}</button>`).join("")}</div>
+  <span class="kind">${easy?KIND_E[it.t]:KIND[it.t]}</span>${prompt}${body}<div id="fb"></div></div>`;
   const inp=$("#ai");if(inp&&it.t!=="dict")setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},60);
 }
+function frOf(it){if(it.t==="tr")return it.q;if(it.t==="verb")return it.v[3];return TRANS[it.id]||"";}
 function check(ans){
   const Q=cur.arg;if(Q.done)return;const it=ITEMS[Q.ids[Q.i]];
-  const ok=isRight(it,ans);Q.done=true;Qprev=grade(it.id,ok);Q.res[Q.i]={id:it.id,ok,ans};
-  if(it.t==="mc")document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.dataset.opt===it.a[0])b.classList.add("good");else if(b.dataset.opt===ans)b.classList.add("bad");});
+  let ok=isRight(it,ans),typo=null;if(!ok&&modeOf()==="hard"){typo=typoOf(it,ans);if(typo)ok=true;}
+  Q.done=true;Qprev=grade(it.id,ok);Q.res[Q.i]={id:it.id,ok,ans};
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(isRight(it,b.dataset.opt))b.classList.add("good");else if(b.dataset.opt===ans)b.classList.add("bad");});
   const inp=$("#ai");if(inp)inp.disabled=true;const sb=$("#af button");if(sb)sb.remove();
-  const model=shown(it),st2=sayText(it);
+  const model=shown(it),st2=sayText(it),fr=frOf(it),l=LESSON(it.L);
   const alt=(it.t==="tr"||it.t==="fix")?it.a.slice(1).filter(a=>a!==model).slice(0,4):[];
-  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}" role="status"><h3>${ok?["Bien joué 👏","Exact ✨","Parfait 🎯","Bravo 🙌"][Math.floor(Math.random()*4)]:"Pas tout à fait 💡"}</h3>
-  ${!ok&&ans&&it.t!=="mc"?`<div class="you">Ta réponse : <s>${esc(ans)}</s></div>`:""}
+  $("#fb").innerHTML=`<div class="fb ${ok?(typo?"ty":"ok"):"ko"}" role="status"><h3>${typo?"Presque parfait ✍️":ok?["Bien joué 👏","Exact ✨","Parfait 🎯","Bravo 🙌"][Math.floor(Math.random()*4)]:"Pas tout à fait 💡"}</h3>
+  ${typo?`<div class="you">Juste, mais attention à l'orthographe : <s>${esc(typo.you)}</s> → <b>${esc(typo.good)}</b></div>`:""}
+  ${!ok&&ans&&it.t!=="mc"&&modeOf()==="hard"?`<div class="you">Ta réponse : <s>${esc(ans)}</s></div>`:""}
   <div class="model"><span style="flex:1">${esc(model)}</span>${st2?spk(st2):""}</div>
+  ${fr&&fr!==model?`<div class="frl">🇫🇷 ${esc(fr)}</div>`:""}
   ${alt.length?`<div class="small mute">Aussi accepté : ${alt.map(esc).join(" • ")}</div>`:""}
-  ${it.x?`<p style="margin:8px 0 0">${esc(it.x)}</p>`:""}
-  <div class="acts">${!ok&&(it.t==="tr"||it.t==="fix")&&ans?`<button class="btn ghost sm" data-act="override">Ma réponse était juste</button>`:""}<button class="btn" data-act="next" id="nx">${Q.i+1<Q.ids.length?"Suivant":"Voir le résultat"}</button>${!ok?`<button class="btn ghost sm" data-lesson="${it.L}">Revoir la règle</button>`:""}</div></div>`;
+  ${it.x?`<p style="margin:8px 0 0"><b>Pourquoi ?</b> ${esc(it.x)}</p>`:""}
+  ${!ok&&l&&l.memo?`<div class="memo sm"><b>📌 La règle</b><ul>${l.memo.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
+  <div class="acts">${!ok&&(it.t==="tr"||it.t==="fix")&&ans&&modeOf()==="hard"?`<button class="btn ghost sm" data-act="override">Ma réponse était juste</button>`:""}<button class="btn" data-act="next" id="nx">${Q.i+1<Q.ids.length?"Suivant":"Voir le résultat"}</button>${!ok?`<button class="btn ghost sm" data-lesson="${it.L}">Voir la leçon</button>`:""}</div></div>`;
   setTimeout(()=>{const n=$("#nx");if(n){try{n.focus({preventScroll:true});}catch(e){}n.scrollIntoView({block:"nearest",behavior:"smooth"});}},50);
 }
 function quizEnd(m,Q){
   const n=Q.res.filter(r=>r&&r.ok).length,tot=Q.ids.length,wrong=Q.res.filter(r=>r&&!r.ok);
   if(Q.title==="Session du jour"||tot>=10)tick("s",true);
-  m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div style="font-size:52px;line-height:1.1">${n===tot?"🏆":n/tot>=.7?"🎉":"💪"}</div><div class="score">${n}/${tot}</div><p>${n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
-  ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div></div>${s?spk(s):""}</div>`;}).join("")}`:""}
-  <div class="acts" style="margin-top:20px">${wrong.length?`<button class="btn acc" data-act="redo">Refaire les ${wrong.length} erreurs</button>`:""}<button class="btn ghost" data-tab="home">Accueil</button></div></section>`;
+  const L=Q.lesson&&LESSON(Q.lesson),done=L&&lessonDone(L),nx=L&&LESSONS[LESSONS.indexOf(L)+1];
+  m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div style="font-size:52px;line-height:1.1">${done?"✅":n===tot?"🏆":n/tot>=.7?"🎉":"💪"}</div><div class="score">${n}/${tot}</div>
+  ${L?`<p><b>${done?"Leçon terminée ! Elle est cochée dans tes cours.":`${okCount(L.items)}/${L.items.length} questions de la leçon réussies. Refais les erreurs pour la terminer.`}</b></p>`:""}
+  <p>${n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour bien les ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
+  ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it),fr=frOf(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div>${fr&&fr!==it.q?`<div class="fr">🇫🇷 ${esc(fr)}</div>`:""}</div>${s?spk(s):""}</div>`;}).join("")}`:""}
+  <div class="acts" style="margin-top:20px">${wrong.length?`<button class="btn acc" data-act="redo">Refaire les ${wrong.length} erreurs</button>`:""}${done&&nx&&nx.lv===L.lv?`<button class="btn" data-lesson="${nx.id}">Leçon suivante</button>`:""}<button class="btn ghost" data-tab="home">Accueil</button></div></section>`;
 }
 
 /* ================= PLACEMENT TEST ================= */
 let T=null;
 const PER=6,PASS=4;
-function newTest(){T={li:0,picks:shuffle(TB.A2).slice(0,PER),i:0,ans:[],scores:{},log:[],done:false};}
+function newTest(){T={li:0,picks:shuffle(TB[LV[0]]).slice(0,PER),i:0,ans:[],scores:{},log:[],done:false};}
 function vTest(m){
   if(!T){
     const hist2=S.tests.slice().reverse();
-    m.innerHTML=`<section class="sec"><div style="font-size:44px">🧭</div><h2>Test de niveau</h2><p>Un test adaptatif de A2 à C2 : grammaire, vocabulaire et compréhension orale. Tu commences en A2 ; tant que tu réussis au moins ${PASS} questions sur ${PER}, le test monte d'un niveau.</p>
-    <div class="note"><b>Avant de commencer</b>Entre 6 et 30 questions, 5 à 15 minutes. Mets le son pour les questions d'écoute. Si tu ne sais pas, touche « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste.</div>
+    m.innerHTML=`<section class="sec"><div style="font-size:44px">🧭</div><h2>Test de niveau</h2><p>Un test adaptatif de A1 à C2 : grammaire, vocabulaire et compréhension orale. Tu commences en A1 ; tant que tu réussis au moins ${PASS} questions sur ${PER}, le test monte d'un niveau.</p>
+    <div class="note"><b>Avant de commencer</b>Entre 6 et 36 questions, 5 à 15 minutes. Mets le son pour les questions d'écoute. Si tu ne sais pas, touche « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste.</div>
     <div class="acts"><button class="btn acc" data-act="tstart">Commencer le test</button></div>
     <p class="mute small">C'est une estimation pour choisir ton point de départ, pas une certification CECR officielle. L'expression orale et écrite n'est pas évaluée ici.</p></section>
     ${hist2.length?`<section class="sec"><h2>Historique</h2><div class="list">${hist2.map(t=>`<div class="row"><span class="num done">${t.level}</span><span class="grow"><b>Niveau ${t.level}</b><span class="tag">${fmtDate(t.date)} · ${Object.entries(t.scores).map(([k,v])=>k+" "+v+"/"+PER).join(" · ")}</span></span></div>`).join("")}</div></section>`:""}`;
@@ -1841,7 +2151,7 @@ function vTest(m){
   if(T.done)return testResult(m);
   const it=T.picks[T.i],lv=LV[T.li];
   const audio=it.t==="ls"?`<div class="dict" style="margin-bottom:14px"><button class="btn" data-say="${esc(it.audio)}">Écouter</button><button class="btn ghost" data-say="${esc(it.audio)}" data-rate="0.75">Plus lent</button></div>${hasTTS?"":`<p class="note">${esc(it.audio)}</p>`}`:"";
-  m.innerHTML=`<div><div class="qhead"><span>Test de niveau · étape ${T.li+1}/5</span><span>${T.i+1} / ${PER}</span></div><div class="qbar"><i style="width:${100*(T.li*PER+T.i)/(PER*LV.length)}%"></i></div>
+  m.innerHTML=`<div><div class="qhead"><span>Test de niveau · étape ${T.li+1}/${LV.length}</span><span>${T.i+1} / ${PER}</span></div><div class="qbar"><i style="width:${100*(T.li*PER+T.i)/(PER*LV.length)}%"></i></div>
   <span class="kind">${it.t==="ls"?"Écoute":"Choisis"}</span>${audio}<div class="prompt">${esc(it.q)}</div>
   <div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-topt="${esc(o)}">${esc(o)}</button>`).join("")}<button class="opt idk" data-topt="">Je ne sais pas</button></div></div>`;
 }
@@ -1856,15 +2166,15 @@ function testAnswer(a){
 }
 function finishTest(){
   let passed=null;LV.forEach(k=>{if(T.scores[k]!==undefined&&T.scores[k]>=PASS)passed=k;});
-  const level=passed||"A1";
-  let rec;if(!passed)rec="A2";else{const i=LV.indexOf(passed);rec=T.scores[passed]===PASS?passed:(LV[i+1]||"C2");}
+  const level=passed||"Débutant";
+  let rec;if(!passed)rec="A1";else{const i=LV.indexOf(passed);rec=T.scores[passed]===PASS?passed:(LV[i+1]||"C2");}
   T.done=true;T.level=level;T.rec=rec;
   S.tests.push({date:Date.now(),level,scores:T.scores});S.tests=S.tests.slice(-20);markDay();save();
 }
 function testResult(m){
   const info=LVINFO(T.level);
-  m.innerHTML=`<section class="sec"><span class="kind">Résultat</span><div style="font-size:52px;line-height:1.1">🎓</div><div class="score" style="color:${LVCOL[T.level]||"var(--sky)"}">${T.level}</div><h2 style="margin:8px 0">${T.level==="A1"?"Débutant":info.name}</h2>
-  <p>${T.level==="A1"?"Les bases ne sont pas encore solides : commence par le niveau A2, leçon par leçon.":info.can}</p>
+  m.innerHTML=`<section class="sec"><span class="kind">Résultat</span><div style="font-size:52px;line-height:1.1">🎓</div><div class="score" style="color:${LVCOL[T.level]||"var(--sky)"}">${T.level==="Débutant"?"🌱":T.level}</div><h2 style="margin:8px 0">${info?info.name:"Grand débutant"}</h2>
+  <p>${info?info.can:"Aucun souci : tout le monde commence quelque part. Le niveau A1 part de zéro, leçon par leçon."}</p>
   <div class="lvbars">${LV.map(k=>{const s=T.scores[k];return `<div><span>${k}</span><span class="b"><i style="background:${LVCOL[k]};width:${s===undefined?0:100*s/PER}%"></i></span><span class="mute">${s===undefined?"—":s+"/"+PER}${s!==undefined&&s>=PASS?" ✓":""}</span></div>`;}).join("")}</div>
   <div class="note"><b>Recommandation</b>${T.rec===T.level?`Tu as validé ${T.level} de justesse : consolide ce niveau avant de monter.`:`Travaille le niveau ${T.rec}. Les leçons des niveaux précédents restent accessibles pour réviser.`}</div>
   <div class="acts"><button class="btn acc" data-setlv="${T.rec}" data-start="1">Travailler le niveau ${T.rec}</button><button class="btn ghost" data-act="tagain">Refaire le test</button></div>
@@ -1874,31 +2184,31 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
+const GROUPS=[["basics","🌱","Les bases","Mots du quotidien pour débuter (A1)","#0891b2","s"],["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
 let PHG=null;let REG=lsGet("englishFlight.reg")||"s";
 const sayEn=e=>e.split(" / ")[0].replace(/\s*\([^)]*\)/g,"").trim();
 function vCards(m){
   if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     if(PHG){
-      const g=GROUPS.find(x=>x[0]===PHG),list=PH.filter(p=>p.g===PHG),ms=mastered(list.map(p=>p.id));
+      const g=GROUPS.find(x=>x[0]===PHG),list=PH.filter(p=>p.g===PHG),ms=okCount(list.map(p=>p.id));
       m.innerHTML=`${toolChips()}<section class="sec" style="--lv:${g[4]}"><button class="btn ghost sm" data-phg="">← Tous les thèmes</button>
       <div style="display:flex;align-items:center;gap:12px;margin:16px 0 4px"><span class="num ico" style="width:52px;height:52px;font-size:26px">${g[1]}</span><div><h2 style="color:var(--lv)">${g[2]}</h2><span class="tag">${g[3]}</span></div></div>
-      <p class="tag" style="margin-top:8px">${ms}/${list.length} cartes retenues</p><span class="bar"><i style="width:${100*ms/list.length}%"></i></span>
+      <p class="tag" style="margin-top:8px">${ms}/${list.length} cartes sues</p><span class="bar"><i style="width:${100*ms/list.length}%"></i></span>
       <div class="acts" style="margin-bottom:12px"><button class="btn acc" data-act="grprev" style="background:var(--lv)">S'entraîner (${Math.min(list.length,20)} cartes)</button></div>
       ${(()=>{const ph=list.filter(p=>!p.w),wd=list.filter(p=>p.w);return `<div class="tseg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 10px"><a class="on" href="#th-p" style="text-decoration:none;display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:44px;font-weight:700;font-size:14px">💬 ${ph.length} phrases</a><a href="#th-w" style="text-decoration:none;display:flex;align-items:center;justify-content:center;border-radius:12px;min-height:44px;font-weight:700;font-size:14px;color:var(--mute)">🔤 ${wd.length} mots clés</a></div>
       <h3 id="th-p" style="font-size:17px;margin:14px 0 6px">💬 Phrases</h3>${ph.map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(sayEn(p.en))}</div>`).join("")}
       ${wd.length?`<h3 id="th-w" style="font-size:17px;margin:22px 0 6px">🔤 Mots clés</h3><div class="wgrid">${wd.map(p=>`<div class="wd"><div class="t"><b>${esc(p.en)}</b><span>${esc(p.fr)}</span></div>${spk(firstEn(p.en))}</div>`).join("")}</div>`:""}`;})()}</section>`;
       return;
     }
-    const ms=mastered(PH.map(p=>p.id));
+    const ms=okCount(PH.map(p=>p.id));
     m.innerHTML=`${toolChips()}<section class="sec"><h2>💬 Phrases utiles</h2><p class="mute" style="margin-top:4px">${PH.filter(p=>!p.w).length} phrases et ${PH.filter(p=>p.w).length} mots clés, en anglais standard ou décontracté. Choisis-en une, dis chaque phrase en anglais à voix haute, puis vérifie.</p>
     ${C.ids.length?`<div class="note" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b>Révision du jour</b>${C.ids.length} phrases de tous les thèmes, choisies au bon moment.</div><button class="btn acc sm" data-act="cstart">Commencer</button></div>`:""}
     <div class="tseg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 8px">${[["s","🎩","Standard"],["c","😎","Décontracté"]].map(([k,e,n])=>`<button class="${k===REG?"on":""}" data-reg="${k}" aria-pressed="${k===REG}" style="flex-direction:row;gap:8px;font-size:15px"><span>${e}</span>${n}</button>`).join("")}</div>
     <p class="mute small" style="margin:0 0 4px">${REG==="s"?"Un anglais correct et poli, utilisable partout : voyage, travail, démarches.":"L'anglais familier des amis, des jeunes et des messages. Parfait entre potes, à éviter au travail ou avec des inconnus. (UK) = plutôt britannique, (US) = plutôt américain."}</p>
     <h3 style="font-size:18px;margin:14px 0 10px">Choisis une situation</h3>
-    <div class="themes">${GROUPS.filter(x=>x[5]===REG).map(([g,e,n,d,c])=>{const ids=PH.filter(p=>p.g===g).map(p=>p.id),mm=mastered(ids);return `<button class="theme" style="--lv:${c}" data-phg="${g}"><span class="e">${e}</span><b>${n}</b><small>${d}</small><span class="cnt">${[[PH.filter(p=>p.g===g&&!p.w).length,"phrases"],[PH.filter(p=>p.g===g&&p.w).length,"mots"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(" · ")}${mm?` · ${mm} ✓`:""}</span><span class="bar"><i style="width:${100*mm/ids.length}%"></i></span></button>`;}).join("")}</div>
-    <p class="tag" style="margin-top:12px">${ms}/${PH.length} cartes retenues au total</p></section>`;
+    <div class="themes">${GROUPS.filter(x=>x[5]===REG).map(([g,e,n,d,c])=>{const ids=PH.filter(p=>p.g===g).map(p=>p.id),mm=okCount(ids);return `<button class="theme" style="--lv:${c}" data-phg="${g}"><span class="e">${e}</span><b>${n}</b><small>${d}</small><span class="cnt">${[[PH.filter(p=>p.g===g&&!p.w).length,"phrases"],[PH.filter(p=>p.g===g&&p.w).length,"mots"]].filter(x=>x[0]).map(x=>x[0]+" "+x[1]).join(" · ")}${mm?` · ${mm} ✓`:""}</span><span class="bar"><i style="width:${100*mm/ids.length}%"></i></span></button>`;}).join("")}</div>
+    <p class="tag" style="margin-top:12px">${ms}/${PH.length} cartes sues au total</p></section>`;
     return;
   }
   if(C.i>=C.ids.length){C.end=true;if(C.ids.length>=5)tick("c",true);m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
@@ -1911,9 +2221,9 @@ function vCards(m){
 
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
-function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
+function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["num","🔢","Nombres"],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
 function howto(steps){return `<div class="how">${steps.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join("")}</div>`;}
-function vTools(m){if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
+function vTools(m){if(TOOL==="num")return vNum(m);if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
 const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
 let DICT=null,dictErr=false,dq="",dqT=null;
@@ -1950,14 +2260,20 @@ function vDict(m){
   const i=$("#dq");i.addEventListener("input",()=>{dq=i.value;clearTimeout(dqT);dqT=setTimeout(dictResults,120);});
   dictResults();loadDict();
 }
+function vNum(m){
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>🔢 Nombres & heures</h2><p class="mute" style="margin-top:4px">Tape un nombre, un prix, une année ou une heure : l'appli l'écrit en anglais et te le lit. Fonctionne hors ligne.</p>
+  ${convHtml("num")}${convHtml("time")}
+  <div class="memo"><b>📌 À retenir</b><ul><li>13 à 19 → -teen (thirteen) • 20, 30… → -ty (thirty)</li><li>Virgule = milliers (1,000) • point = décimales (3.5 = three point five)</li><li>Années par paires : 1998 = nineteen ninety-eight • 2026 = twenty twenty-six</li><li>Heure simple : 7:45 = seven forty-five</li></ul></div></section>`;
+  setTimeout(bindConv,0);
+}
 function vMine(m){
   const ws=S.words.slice().reverse();
   m.innerHTML=`${toolChips()}<section class="sec"><h2>⭐ Mon carnet</h2><p class="mute" style="margin-top:4px">Ton vocabulaire personnel : les mots que tu veux vraiment retenir.</p>${howto(["Ajoute un mot avec ☆ dans le dictionnaire","Révise-le ici, comme une carte","Il revient au bon moment jusqu'à ce que tu le saches"])}
   ${ws.length?`<div class="acts" style="margin-bottom:10px"><button class="btn acc" data-act="minerev">Réviser mon carnet (${Math.min(ws.length,20)})</button></div>`+ws.map(w=>`<div class="ex"><div class="t"><div class="hw">${esc(w.fr)}</div><div class="fr">${esc(w.en)}</div></div>${spk(firstEn(w.en))}<button class="star on" data-save="${esc(w.fr)}" data-en="${esc(w.en)}" aria-label="Retirer du carnet">★</button></div>`).join(""):`<div class="note"><b>Ton carnet est vide</b>Cherche un mot dans le dictionnaire et touche ☆ pour l'ajouter.<div class="acts"><button class="btn sm" data-tool="dict">Ouvrir le dictionnaire</button></div></div>`}</section>`;
 }
-function linkRows(list){return `<div class="list">${list.map(([t,d,u])=>`<a class="row" href="${esc(u)}" target="_blank" rel="noopener"><span class="grow"><b>${esc(t)}</b><span class="tag">${esc(d)}</span></span><span class="chev">↗</span></a>`).join("")}</div>`;}
+function linkRows(list){return `<div class="list">${list.map(([t,d,u])=>`<a class="row" href="${esc(u)}" target="_blank" rel="noopener"><span class="grow"><b>${esc(t)}</b><span class="tag">${esc(d)}</span></span><span class="chev">🌐</span></a>`).join("")}</div>`;}
 function vRes(m){
-  m.innerHTML=`${toolChips()}<section class="sec"><h2>🎧 Ressources gratuites</h2><p class="mute" style="margin-top:4px">Des sites et podcasts sérieux pour lire et écouter de l'anglais à ton niveau (connexion nécessaire ; les podcasts se téléchargent pour l'avion).</p>${howto(["Choisis ton niveau ci-dessous","Écoute ou lis 10 minutes","Ajoute les mots nouveaux à ton carnet"])}
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>🎧 Ressources gratuites</h2><div class="note" style="margin-top:8px"><b>🌐 Connexion internet nécessaire</b>Ces sites ne fonctionnent pas hors ligne. Astuce avion : télécharge les podcasts en Wi-Fi avant de partir.</div>${howto(["Choisis ton niveau ci-dessous","Écoute ou lis 10 minutes","Ajoute les mots nouveaux à ton carnet"])}
   <div class="chips">${LV.map(k=>`<a class="chip lv" style="${lvs(k)};text-decoration:none;display:inline-flex;align-items:center" href="#res-${k}">${k}</a>`).join("")}</div>
   ${LV.map(k=>`<h3 id="res-${k}" style="font-size:18px;margin:22px 0 4px;color:${LVCOL[k]}">${k} · ${LVINFO(k).name}</h3>${linkRows(RES[k])}`).join("")}
   <h3 style="font-size:18px;margin:22px 0 4px;color:var(--sky)">Dictionnaires en ligne</h3>${linkRows(DICTLINKS)}
@@ -1994,15 +2310,20 @@ function warnings(low){
   if(/\bactually\b/.test(low))w.push("Actually = en fait. Pour « actuellement », dis currently ou at the moment.");
   return w;
 }
+const STARTERS={A1:["Hello! My name is ","I'm from ","I'm ... years old. ","I like ","I don't like "],A2:["I live in ","I work as ","In my free time, I ","My family is ","At the weekend, I usually "],B1:["Last month, I went to ","When I arrived, ","The best moment was when ","Unfortunately, ","Next year, I'm going to "],B2:["On the one hand, ","On the other hand, ","However, ","If I had the chance, I would ","In conclusion, "],C1:["Dear Sir or Madam, ","I am writing to complain about ","Not only was ","I would be grateful if you could ","Yours faithfully, "],C2:["It is often argued that ","Admittedly, ","That said, ","What is often overlooked is ","On balance, "]};
 const MODEL_ME="I'm from Switzerland, and I've worked in customer service for eight years. I'm used to dealing with people under pressure, and I enjoy solving problems quickly. I used to work night shifts, so I'm very flexible. Recently, I've been learning English every day because I'd like to work in an international team. In the future, I'm going to look for a job where I can use my languages and travel more.";
 let tId=null,tLeft=60;
 function stopTimer(){if(tId){clearInterval(tId);tId=null;}}
 function vSpeak(m,arg){
   const lv=arg||curLv(),pr=PROMPTS.find(p=>p.lv===lv);
-  m.innerHTML=`<section class="sec"><h2>Écrire</h2>
-  <div class="chips">${PROMPTS.map(p=>`<button class="chip ${p.lv===lv?"on":""}" data-speak="${p.lv}">${p.lv}<small>${esc(p.t)}</small></button>`).join("")}</div>
-  <h2 style="font-size:24px">${esc(pr.t)}</h2><p>${esc(pr.d)}</p>
-  <textarea id="prod" aria-label="Ton texte" placeholder="Écris en anglais…">${esc(S.prod[lv]||"")}</textarea>
+  const ST=STARTERS[lv]||[];
+  m.innerHTML=`<section class="sec"><h2>✍️ Écrire</h2><p class="mute" style="margin-top:4px">Écrire, c'est la meilleure façon de fixer ce que tu as appris. 5 minutes suffisent, personne ne te note : l'appli te guide et vérifie ton texte au fur et à mesure.</p>
+  ${howto(["Choisis ton niveau","Touche les débuts de phrases pour t'aider","Complète, puis regarde les ✓ et le texte modèle"])}
+  ${lvGrid(lv,"data-speak",false)}
+  <div class="wcard" style="${lvs(lv)}"><span class="kind" style="color:var(--lv)">Sujet ${lv}</span><h2 style="font-size:24px">${esc(pr.t)}</h2><p style="margin:6px 0 0">${esc(pr.d)}</p></div>
+  <p class="tag" style="margin:12px 0 6px">💡 Débuts de phrases : touche pour les ajouter</p>
+  <div class="starters">${ST.map(x=>`<button class="chip" data-start-txt="${esc(x)}">${esc(x.trim())}…</button>`).join("")}</div>
+  <textarea id="prod" aria-label="Ton texte" placeholder="Écris en anglais… Commence par une phrase simple, puis ajoute-en une autre.">${esc(S.prod[lv]||"")}</textarea>
   <div id="ana"></div>
   <details><summary>Voir un texte modèle</summary><div class="ex"><div class="t"><div class="en" style="font-weight:500;white-space:pre-line">${esc(pr.model)}</div></div>${spk(pr.model)}</div></details>
   <p class="mute small">L'analyse repère des formes, elle ne remplace pas un correcteur humain : une phrase peut passer les tests et rester maladroite. Ton texte reste sur cet appareil.</p></section>
@@ -2081,11 +2402,14 @@ function vSettings(m){
   <div class="acts"><button class="btn ghost sm" data-say="I arrived in Bangkok yesterday and took a taxi to my hotel.">Tester la voix</button></div></section>
   <section class="sec"><h2>Rappel quotidien</h2>${reminderHtml()}</section>
   <section class="sec"><h2>Installer</h2>${installHelp()}</section>
-  <section class="sec"><h2>Sauvegarde</h2><p>La progression est stockée dans ce navigateur. Exporte-la pour la garder ou la transférer sur un autre appareil.</p>
-  <div class="acts"><button class="btn sm" data-act="export">Copier ma progression</button>${framed?"":`<a class="btn ghost sm" id="dl" download="english-flight-progression.json">Télécharger</a>`}</div>
+  <section class="sec" id="save"><h2>💾 Sauvegarde</h2><p>Ta progression est enregistrée <b>automatiquement sur ce téléphone</b>, en ligne comme hors ligne, après chaque réponse. Pour ne jamais la perdre (changement de téléphone, navigateur vidé), télécharge une copie de temps en temps.</p>
+  <p class="tag">${S.lastBackup?"Dernière sauvegarde : "+fmtDate(S.lastBackup):"Aucune sauvegarde téléchargée pour l'instant."} · ${okCount(ORDER)} questions réussies</p>
+  <div class="acts"><button class="btn sm" data-act="backup">Télécharger une sauvegarde</button><label class="btn ghost sm" for="impf" style="cursor:pointer">Restaurer un fichier</label><input type="file" id="impf" accept=".json,application/json" hidden></div>
+  <p class="tag" style="margin-top:12px">⚠️ Ouvre toujours l'appli depuis la même icône : Chrome et Samsung Internet ont chacun leur propre mémoire.</p>
+  <details><summary>Autre méthode : copier-coller</summary><div class="acts"><button class="btn ghost sm" data-act="export">Copier ma progression</button></div>
   <label class="f" for="imp">Importer (colle un export ici)</label><textarea id="imp" style="min-height:90px"></textarea>
-  <div class="acts"><button class="btn ghost sm" data-act="import">Importer dans ce profil</button><button class="btn ghost sm" data-act="reset" id="rs">Réinitialiser ce profil</button></div></section>`;
-  const dl=$("#dl");if(dl)try{dl.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));}catch(e){dl.remove();}
+  <div class="acts"><button class="btn ghost sm" data-act="import">Importer dans ce profil</button></div></details><div class="acts"><button class="btn ghost sm" data-act="reset" id="rs">Réinitialiser ce profil</button></div></section>`;
+  const fi=$("#impf");if(fi)fi.onchange=()=>{const f=fi.files&&fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(o&&o.state)o=o.state;if(!o||typeof o.items!=="object")throw 0;S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};if(!Array.isArray(S.words))S.words=[];save();toast("Progression restaurée ✓");draw();}catch(e){toast("Ce fichier n'est pas une sauvegarde English Flight.");}};r.readAsText(f);};
   bindReminder();
   $("#acc").onchange=e=>{S.set.acc=e.target.value;S.set.voice="";save();draw();};
   $("#vc").onchange=e=>{S.set.voice=e.target.value;save();};
@@ -2101,9 +2425,10 @@ document.addEventListener("click",e=>{
   if(d.tab){hist.length=0;if(d.tool){TOOL=d.tool;if(d.tool==="phr")PHG=null;}if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="cards"&&!d.tool&&cur.view==="cards"&&TOOL!=="dict")TOOL="dict";if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
   if(d.course){if(cur.view==="course"){cur.arg=d.course;draw();}else go("course",d.course);return;}
   if(d.speak){cur.arg=d.speak;draw();return;}
+  if(d.startTxt!==undefined){const ta=$("#prod");if(ta){const v=ta.value;ta.value=v+(v&&!/[\s\n]$/.test(v)?" ":"")+d.startTxt;ta.dispatchEvent(new Event("input"));ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}}return;}
   if(d.lesson){go("lesson",d.lesson);return;}
   if(d.practice){practice(d.practice);return;}
-  if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course");return;}
+  if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course",d.rel);return;}
   if(d.read){S.read[d.read]=!S.read[d.read];save();draw();return;}
   if(d.setlv){S.level=d.setlv;save();if(d.start){T=null;hist.length=0;cur={view:"course",arg:d.setlv};}draw();toast("Niveau de travail : "+d.setlv);return;}
   if(d.reg){REG=d.reg;lsSet("englishFlight.reg",REG);draw();return;}
@@ -2113,6 +2438,7 @@ document.addEventListener("click",e=>{
   if(d.tool&&!d.tab){if(d.tool==="phr")PHG=null;TOOL=d.tool;if(TOOL==="phr"&&C&&!C.end)C.started=false;draw();return;}
   if(d.save!==undefined){const i=S.words.findIndex(w=>w.fr===d.save);if(i>=0){S.words.splice(i,1);toast("Retiré du carnet.");}else{S.words.push({id:"W:"+dnorm(d.save)+":"+Date.now().toString(36),fr:d.save,en:d.en});toast("Ajouté à ton carnet.");}save();if(TOOL==="mine")draw();else{t.classList.toggle("on");t.textContent=t.classList.contains("on")?"★":"☆";}return;}
   if(d.look){lsSet("englishFlight.look",d.look);applyLook();draw();return;}
+  if(d.mode){S.set.mode=d.mode;save();if(cur.view==="quiz"&&!cur.arg.done){cur.arg.opts={};draw();}else document.querySelectorAll(".modesw button").forEach(b=>b.classList.toggle("on",b.dataset.mode===d.mode));toast(d.mode==="easy"?"Mode choix multiples":"Mode écrit (plus difficile)");return;}
   if(d.opt!==undefined){check(d.opt);return;}
   if(d.topt!==undefined){testAnswer(d.topt);return;}
   if(d.prof){if(d.prof!==P.cur){P.cur=d.prof;saveP();loadState();C=null;T=null;toast("Profil : "+P.list.find(p=>p.id===P.cur).name);}draw();return;}
@@ -2131,10 +2457,11 @@ document.addEventListener("click",e=>{
   else if(a==="timer"){if(tId){stopTimer();t.textContent="Reprendre";return;}if(tLeft<=0)tLeft=60;t.textContent="Pause";tId=setInterval(()=>{tLeft--;const el=$("#tm");if(!el){stopTimer();return;}el.textContent=Math.floor(tLeft/60)+":"+String(tLeft%60).padStart(2,"0");if(tLeft<=0){stopTimer();$("#tb").textContent="Recommencer";toast("60 secondes : c'est fini. Recommence sans regarder tes notes.");}},1000);}
   else if(a==="install"){if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;draw();});}}
   else if(a==="introdone"){lsSet("englishFlight.seenIntro","1");hist.length=0;cur={view:d.next||"home"};draw();}
+  else if(a==="backup"){try{const b=new Blob([JSON.stringify({app:"English Flight",v:2,date:new Date().toISOString(),profile:(P.list.find(p=>p.id===P.cur)||{}).name,state:S})],{type:"application/json"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="english-flight-sauvegarde-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(l);l.click();l.remove();S.lastBackup=Date.now();save();toast("Sauvegarde téléchargée.");setTimeout(()=>{URL.revokeObjectURL(u);draw();},800);}catch(e){toast("Téléchargement impossible ici : utilise « Copier ma progression ».");}}
   else if(a==="hiderem"){lsSet("englishFlight.remDone","1");draw();}
   else if(a==="hideinst"){lsSet("englishFlight.hideInstall","1");draw();}
   else if(a==="export"){const s=JSON.stringify(S);if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast("Progression copiée."),()=>{$("#imp").value=s;toast("Copie refusée : le texte est dans le champ ci-dessous.");});else{$("#imp").value=s;toast("Copie le texte du champ ci-dessous.");}}
-  else if(a==="import"){try{const o=JSON.parse($("#imp").value);if(!o||typeof o.items!=="object")throw 0;S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};save();toast("Progression importée.");draw();}catch(err){toast("Ce texte n'est pas un export valide.");}}
+  else if(a==="import"){try{let o=JSON.parse($("#imp").value);if(o&&o.state)o=o.state;if(!o||typeof o.items!=="object")throw 0;S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};save();toast("Progression importée.");draw();}catch(err){toast("Ce texte n'est pas un export valide.");}}
   else if(a==="reset"){if(t.dataset.sure){S=clone(DEF);C=null;T=null;save();toast("Profil réinitialisé.");draw();}else{t.dataset.sure="1";t.textContent="Confirmer la réinitialisation";t.style.color="var(--ko)";}}
   else if(a==="padd"){const id="p"+Date.now().toString(36);P.list.push({id,name:"Profil "+(P.list.length+1)});P.cur=id;saveP();loadState();C=null;T=null;draw();toast("Nouveau profil créé : renomme-le ci-dessous.");}
   else if(a==="pdel"){if(t.dataset.sure){try{localStorage.removeItem("englishFlight.p."+P.cur);}catch(e){}P.list=P.list.filter(p=>p.id!==P.cur);P.cur=P.list[0].id;saveP();loadState();C=null;T=null;draw();toast("Profil supprimé.");}else{t.dataset.sure="1";t.textContent="Confirmer la suppression";t.style.color="var(--ko)";}}
@@ -2149,7 +2476,7 @@ $("#gear").onclick=()=>go("settings");
 $("#who").onclick=()=>go("settings");
 
 if(!lsGet("englishFlight.seenIntro"))cur={view:"intro"};
-window.__EF={forms,isRight,ITEMS,ORDER,BYLV,TB,LESSONS,sayText,shown};
+window.__EF={TRANS,typoOf,easyOpts,morph,numConv,timeConv,okCount,lessonDone,forms,isRight,ITEMS,ORDER,BYLV,TB,LESSONS,sayText,shown};
 draw();
 
 }
