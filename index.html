@@ -95,6 +95,14 @@ a.row{color:inherit;text-decoration:none}
 .chip.lv{border-color:color-mix(in srgb,var(--lv) 45%,var(--line));color:var(--lv)}
 .chip.lv.on{background:var(--lv);border-color:var(--lv);color:#fff}
 .chip small{display:block;font-weight:600;font-size:11px;opacity:.8;line-height:1}
+.tseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border-radius:16px;padding:4px;margin-bottom:18px}
+.tseg button{border:0;background:transparent;border-radius:12px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;color:var(--mute)}
+.tseg button span{font-size:20px;line-height:1.1}
+.tseg button.on{background:var(--bg);color:var(--sky);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme{border:0;border-radius:18px;padding:14px;background:color-mix(in srgb,var(--lv) 11%,var(--bg));color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:3px;min-height:150px}
+.theme .e{font-size:30px;line-height:1.1;margin-bottom:4px}.theme b{font-size:16px;line-height:1.2;color:var(--lv)}.theme small{font-size:13px;color:var(--mute);line-height:1.3;flex:1}.theme .cnt{font-size:12px;font-weight:700;color:var(--ink)}
+.theme .bar{margin-top:4px;background:color-mix(in srgb,var(--lv) 20%,var(--bg))}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}
 .how div{background:var(--card);border-radius:12px;padding:8px 9px;font-size:13px;line-height:1.3}
 .how b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:12px;margin-bottom:4px}
@@ -1826,17 +1834,26 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["travel","✈️ Voyage"],["daily","🛍️ Services & quotidien"],["urgent","🚑 Urgences & santé"],["conv","☕ Conversation"],["social","🙋 Parler de soi"],["work","💼 Au travail"],["biz","🤝 Business, vente & conseil"],["admin","📄 Démarches & juridique"],["adv","🎓 Niveau avancé"]];
-let PHG="travel";
+const GROUPS=[["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d"]];
+let PHG=null;
 function vCards(m){
   if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
+    if(PHG){
+      const g=GROUPS.find(x=>x[0]===PHG),list=PH.filter(p=>p.g===PHG),ms=mastered(list.map(p=>p.id));
+      m.innerHTML=`${toolChips()}<section class="sec" style="--lv:${g[4]}"><button class="btn ghost sm" data-phg="">← Tous les thèmes</button>
+      <div style="display:flex;align-items:center;gap:12px;margin:16px 0 4px"><span class="num ico" style="width:52px;height:52px;font-size:26px">${g[1]}</span><div><h2 style="color:var(--lv)">${g[2]}</h2><span class="tag">${g[3]}</span></div></div>
+      <p class="tag" style="margin-top:8px">${ms}/${list.length} retenues</p><span class="bar"><i style="width:${100*ms/list.length}%"></i></span>
+      <div class="acts" style="margin-bottom:12px"><button class="btn acc" data-act="grprev" style="background:var(--lv)">S'entraîner sur ce thème (${list.length})</button></div>
+      ${list.map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")}</section>`;
+      return;
+    }
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`${toolChips()}<section class="sec"><h2>💬 Phrases utiles</h2><p class="mute" style="margin-top:4px">${PH.length} phrases prêtes à l'emploi pour le voyage, le travail, les démarches et la conversation.</p>${howto(["Lis la phrase en français","Dis-la en anglais, à voix haute","Retourne la carte et écoute la bonne version"])}<p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
-    <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
-    <section class="sec"><h2>Par thème</h2><div class="chips">${GROUPS.map(([g,n])=>`<button class="chip ${g===PHG?"on":""}" data-phg="${g}">${n}</button>`).join("")}</div>
-    ${PH.filter(p=>p.g===PHG).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")}
-    <div class="acts"><button class="btn sm" data-act="grprev">Réviser ce thème (${PH.filter(p=>p.g===PHG).length})</button></div></section>`;
+    m.innerHTML=`${toolChips()}<section class="sec"><h2>💬 Phrases utiles</h2><p class="mute" style="margin-top:4px">${PH.length} phrases prêtes à l'emploi. Choisis une situation, dis chaque phrase en anglais à voix haute, puis vérifie.</p>
+    ${C.ids.length?`<div class="note" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:160px"><b>Révision du jour</b>${C.ids.length} phrases de tous les thèmes, choisies au bon moment.</div><button class="btn acc sm" data-act="cstart">Commencer</button></div>`:""}
+    <h3 style="font-size:18px;margin:18px 0 10px">Choisis une situation</h3>
+    <div class="themes">${GROUPS.map(([g,e,n,d,c])=>{const ids=PH.filter(p=>p.g===g).map(p=>p.id),mm=mastered(ids);return `<button class="theme" style="--lv:${c}" data-phg="${g}"><span class="e">${e}</span><b>${n}</b><small>${d}</small><span class="cnt">${ids.length} phrases${mm?` · ${mm} retenues`:""}</span><span class="bar"><i style="width:${100*mm/ids.length}%"></i></span></button>`;}).join("")}</div>
+    <p class="tag" style="margin-top:12px">${ms}/${PH.length} phrases retenues au total</p></section>`;
     return;
   }
   if(C.i>=C.ids.length){C.end=true;if(C.ids.length>=5)tick("c",true);m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
@@ -1849,7 +1866,7 @@ function vCards(m){
 
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
-function toolChips(){return `<div class="chips">${[["dict","📖 Dictionnaire"],["phr","💬 Phrases"],["mine","⭐ Mon carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","🎧 Ressources"]].map(([k,n])=>`<button class="chip ${k===TOOL?"on":""}" data-tool="${k}">${n}</button>`).join("")}</div>`;}
+function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
 function howto(steps){return `<div class="how">${steps.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join("")}</div>`;}
 function vTools(m){if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
@@ -2036,7 +2053,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
   if(d.remset){lsSet("englishFlight.remDone","1");return;}
   if(d.say!==undefined){say(d.say,d.rate?+d.rate:undefined);return;}
-  if(d.tab){hist.length=0;if(d.tool)TOOL=d.tool;if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="cards"&&!d.tool&&cur.view==="cards"&&TOOL!=="dict")TOOL="dict";if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
+  if(d.tab){hist.length=0;if(d.tool){TOOL=d.tool;if(d.tool==="phr")PHG=null;}if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="cards"&&!d.tool&&cur.view==="cards"&&TOOL!=="dict")TOOL="dict";if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
   if(d.course){if(cur.view==="course"){cur.arg=d.course;draw();}else go("course",d.course);return;}
   if(d.speak){cur.arg=d.speak;draw();return;}
   if(d.lesson){go("lesson",d.lesson);return;}
@@ -2044,10 +2061,10 @@ document.addEventListener("click",e=>{
   if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course");return;}
   if(d.read){S.read[d.read]=!S.read[d.read];save();draw();return;}
   if(d.setlv){S.level=d.setlv;save();if(d.start){T=null;hist.length=0;cur={view:"course",arg:d.setlv};}draw();toast("Niveau de travail : "+d.setlv);return;}
-  if(d.phg){PHG=d.phg;draw();return;}
+  if(d.phg!==undefined){PHG=d.phg||null;draw();return;}
   if(d.tick){tick(d.tick);draw();return;}
   if(d.go){go(d.go);return;}
-  if(d.tool&&!d.tab){TOOL=d.tool;if(TOOL==="phr"&&C&&!C.end)C.started=false;draw();return;}
+  if(d.tool&&!d.tab){if(d.tool==="phr")PHG=null;TOOL=d.tool;if(TOOL==="phr"&&C&&!C.end)C.started=false;draw();return;}
   if(d.save!==undefined){const i=S.words.findIndex(w=>w.fr===d.save);if(i>=0){S.words.splice(i,1);toast("Retiré du carnet.");}else{S.words.push({id:"W:"+dnorm(d.save)+":"+Date.now().toString(36),fr:d.save,en:d.en});toast("Ajouté à ton carnet.");}save();if(TOOL==="mine")draw();else{t.classList.toggle("on");t.textContent=t.classList.contains("on")?"★":"☆";}return;}
   if(d.look){lsSet("englishFlight.look",d.look);applyLook();draw();return;}
   if(d.opt!==undefined){check(d.opt);return;}
@@ -2061,7 +2078,7 @@ document.addEventListener("click",e=>{
   else if(a==="redo"){const Q=cur.arg;startQuiz(shuffle(Q.res.filter(r=>r&&!r.ok).map(r=>r.id)),"Mes erreurs",Q.from);}
   else if(a==="tstart"||a==="tagain"){newTest();draw();}
   else if(a==="cstart"){C.started=true;draw();}
-  else if(a==="grprev"){const g=GROUPS.find(x=>x[0]===PHG);C={ids:shuffle(PH.filter(p=>p.g===PHG).map(p=>p.id)),i:0,show:false,ok:0,end:false,started:true,title:g?g[1]:"Phrases"};TOOL="phr";draw();}
+  else if(a==="grprev"){const g=GROUPS.find(x=>x[0]===PHG);C={ids:shuffle(PH.filter(p=>p.g===PHG).map(p=>p.id)),i:0,show:false,ok:0,end:false,started:true,title:g?g[1]+" "+g[2]:"Phrases"};TOOL="phr";draw();}
   else if(a==="minerev"){C={ids:shuffle(S.words.map(w=>w.id)).slice(0,20),i:0,show:false,ok:0,end:false,started:true,title:"Mon carnet"};TOOL="phr";draw();}
   else if(a==="cshow"){C.show=true;draw();}
   else if(a==="cok"||a==="cko"){grade(C.ids[C.i],a==="cok");if(a==="cok")C.ok++;C.i++;C.show=false;draw();}
