@@ -80,6 +80,11 @@ main{padding:22px 0 10px}
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px;display:block}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:8px}
 .chev{color:var(--mute);flex:none;font-size:22px}
+a.row{color:inherit;text-decoration:none}
+.star{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:22px}
+.star.on{color:var(--acc)}
+.hw{font-weight:700}.hw small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.dh{font-size:15px;color:var(--mute);margin:18px 0 4px;font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scroll-snap-type:x mandatory}
 .chip{flex:none;scroll-snap-align:start;min-height:44px;min-width:64px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-weight:800;padding:6px 14px}
 .chip.on{background:var(--sky);border-color:var(--sky);color:#fff}
@@ -176,7 +181,7 @@ nav.tabs button.on{color:var(--sky)}
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-3-3-6 2-5-5-2 1 3 6-5 2-2-2-1 1z"/></svg>Vol</button>
   <button data-tab="course"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Cours</button>
   <button data-tab="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Test</button>
-  <button data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 3h10"/><path d="M8 12h8"/></svg>Phrases</button>
+  <button data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M7 3h10"/><path d="M8 12h8"/></svg>Outils</button>
   <button data-tab="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Écrire</button>
 </nav>
 
@@ -1336,6 +1341,16 @@ TESTBANK.C2.push("mc|«With all due respect» usually introduces…|a disagreeme
 
 [["urgent","J'ai besoin d'aide.","I need help."],["urgent","C'est une urgence.","It's an emergency."],["urgent","Appelez une ambulance, s'il vous plaît.","Please call an ambulance."],["urgent","Où est l'hôpital le plus proche ?","Where is the nearest hospital?"],["urgent","Où est la pharmacie la plus proche ?","Where is the nearest pharmacy?"],["urgent","Je ne me sens pas bien.","I don't feel well."],["urgent","Je suis allergique aux arachides.","I'm allergic to peanuts."],["urgent","J'ai perdu mon passeport.","I've lost my passport."],["urgent","On m'a volé mon sac.","My bag has been stolen."],["urgent","Pouvez-vous m'aider à retrouver mon hôtel ?","Could you help me find my hotel?"]].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
 
+const BC="https://learnenglish.britishcouncil.org/free-resources/";
+const RES={
+A2:[["LearnEnglish · Lecture A2","Textes courts avec exercices (British Council).",BC+"reading/a2"],["LearnEnglish · Écoute A2","Dialogues du quotidien avec transcription.",BC+"listening/a2"],["Vocabulaire A1–A2","Exercices de vocabulaire illustrés.",BC+"vocabulary/a1-a2"],["Story zone","Histoires courtes, section A2/B1.",BC+"general/story-zone"]],
+B1:[["LearnEnglish · Lecture B1","Articles et textes de niveau intermédiaire.",BC+"reading/b1"],["LearnEnglish · Écoute B1","Conversations et annonces avec exercices.",BC+"listening/b1"],["Learning English Stories (BBC)","Une histoire courte chaque semaine, en podcast.","https://podcasts.apple.com/podcast/id925326414"],["Dramas de la BBC","Feuilletons audio pour apprenants, niveau intermédiaire.","https://www.bbc.co.uk/learningenglish/english/features/drama"]],
+B2:[["LearnEnglish · Lecture B2","Textes plus longs, opinions et arguments.",BC+"reading/b2"],["LearnEnglish · Écoute B2","Interviews et discussions.",BC+"listening/b2"],["6 Minute English (BBC)","Une discussion de 6 minutes et son vocabulaire, en podcast.","https://podcasts.apple.com/podcast/id262026947"],["Magazine zone","Articles de magazine B1–B2.",BC+"general/magazine-zone"],["Learning English from the News (BBC)","L'anglais des titres de presse.","https://www.bbc.co.uk/learningenglish/english/news_english"]],
+C1:[["LearnEnglish · Lecture C1","Textes complexes et nuancés.",BC+"reading/c1"],["LearnEnglish · Écoute C1","Conférences, débats, interviews.",BC+"listening/c1"],["Office English (BBC)","L'anglais du bureau et des réunions.","https://www.bbc.co.uk/learningenglish/english/features/office-english"],["Grammaire C1","Points de grammaire avancés avec exercices.",BC+"grammar/c1"],["TED Talks","Conférences avec sous-titres anglais et transcription.","https://www.ted.com/talks"]],
+C2:[["The Long Read (The Guardian)","Longs articles de fond, gratuits.","https://www.theguardian.com/news/series/the-long-read"],["BBC Sounds","Radio et podcasts pour natifs : documentaires, débats.","https://www.bbc.co.uk/sounds"],["YouGlish","Entendre un mot prononcé dans de vraies vidéos.","https://youglish.com/english"]]
+};
+const DICTLINKS=[["WordReference","Dictionnaire français ↔ anglais très complet, avec forum.","https://www.wordreference.com/fren/"],["Linguee","Des milliers de phrases réelles traduites, pour voir un mot en contexte.","https://www.linguee.fr/francais-anglais/"],["Cambridge Dictionary","Définitions en anglais et prononciation UK / US (dès B2).","https://dictionary.cambridge.org/dictionary/english/"]];
+
 /* ================= PARSE ================= */
 const LV=["A2","B1","B2","C1","C2"];
 const ITEMS={};const ORDER=[];const BYLV={A2:[],B1:[],B2:[],C1:[],C2:[]};
@@ -1360,13 +1375,13 @@ const LVINFO=id=>LEVELS.find(l=>l.id===id);
 
 /* ================= PROFILES & STATE ================= */
 const PKEY="englishFlight.profiles";
-const DEF={items:{},days:[],best:{},read:{},level:null,tests:[],prod:{},oral:"",set:{acc:"en-GB",rate:0.95,voice:""}};
+const DEF={items:{},days:[],best:{},read:{},level:null,tests:[],prod:{},oral:"",words:[],set:{acc:"en-GB",rate:0.95,voice:""}};
 let P,S,saveOk=true;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){if(saveOk){saveOk=false;toast("Sauvegarde locale indisponible : exporte ta progression dans les réglages.");}return false;}}
 function loadProfiles(){try{P=JSON.parse(lsGet(PKEY)||"null");}catch(e){P=null;}if(!P||!P.list||!P.list.length)P={list:[{id:"p1",name:"Moi"}],cur:"p1"};if(!P.list.find(p=>p.id===P.cur))P.cur=P.list[0].id;}
-function loadState(){let o={};try{o=JSON.parse(lsGet("englishFlight.p."+P.cur)||"{}")||{};}catch(e){}S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};}
+function loadState(){let o={};try{o=JSON.parse(lsGet("englishFlight.p."+P.cur)||"{}")||{};}catch(e){}S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};if(!Array.isArray(S.words))S.words=[];}
 const save=()=>lsSet("englishFlight.p."+P.cur,JSON.stringify(S));
 const saveP=()=>lsSet(PKEY,JSON.stringify(P));
 loadProfiles();loadState();
@@ -1458,15 +1473,15 @@ let cur={view:"home"};const hist=[];
 function go(view,arg){hist.push(cur);cur={view,arg};draw();}
 function draw(){
   const v=cur.view;
-  const tabOf={home:"home",course:"course",lesson:"course",quiz:cur.arg&&cur.arg.from||"course",test:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
+  const tabOf={home:"home",course:"course",lesson:"course",quiz:cur.arg&&cur.arg.from||"course",method:"home",test:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tabOf));
-  $("#back").hidden=!["lesson","quiz","settings"].includes(v);
+  $("#back").hidden=!["lesson","quiz","settings","method"].includes(v);
   const w=$("#who");w.hidden=P.list.length<2;w.textContent=(P.list.find(p=>p.id===P.cur)||{}).name||"";
   if(hasTTS)try{speechSynthesis.cancel();}catch(e){}
   stopTimer();
   const h=document.querySelector(".hero");if(h)h.remove();
   const m=$("#main");
-  ({home:vHome,course:vCourse,lesson:vLesson,quiz:vQuiz,test:vTest,cards:vCards,speak:vSpeak,settings:vSettings}[v]||vHome)(m,cur.arg);
+  ({home:vHome,course:vCourse,lesson:vLesson,quiz:vQuiz,test:vTest,cards:vTools,speak:vSpeak,settings:vSettings,method:vMethod}[v]||vHome)(m,cur.arg);
   window.scrollTo(0,0);
 }
 function back(){cur=hist.pop()||{view:"home"};if(cur.view==="quiz")cur={view:"course"};draw();}
@@ -1504,7 +1519,7 @@ function vHome(m){
   setTimeout(bindReminder,0);
   const weak={};Object.entries(S.items).forEach(([id,v])=>{const it=ITEMS[id];if(it&&it.L&&v.ko&&v.last===0)weak[it.L]=(weak[it.L]||0)+v.ko;});
   const wl=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  m.innerHTML=`${installCard()}${(S.level||Object.keys(S.items).length)?reminderCard():""}
+  m.innerHTML=`${installCard()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
   <section class="sec"><h2>Niveau ${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${L.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn sm" data-practice="${lv}">Entraînement ${lv} (15 questions)</button><button class="btn ghost sm" data-course="${lv}">Tous les niveaux</button></div></section>
@@ -1513,6 +1528,36 @@ function vHome(m){
 }
 function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}"><span class="num ${ms===ids.length?"done":""}">${l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
+/* ================= DAILY PLAN & METHOD ================= */
+const TASKS=[["s","Session du jour","15 questions corrigées, révisions au bon moment",10],["c","Phrases ou carnet","12 cartes à dire à voix haute",5],["l","Écouter ou lire 10 min","Un podcast ou un texte de ton niveau (Outils → Ressources)",10],["p","Parler 5 min à voix haute","Répéter des exemples, te présenter, raconter ta journée",5]];
+function planToday(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),t:{}};return S.plan;}
+function tick(k,on){const p=planToday();on=on===undefined?!p.t[k]:on;if(!!p.t[k]===on)return;p.t[k]=on;const mn=(TASKS.find(x=>x[0]===k)||[0,0,0,0])[3];S.mins=Math.max(0,(S.mins||0)+(on?mn:-mn));if(!S.full)S.full={};const n=Object.values(p.t).filter(Boolean).length;if(n>=3)S.full[p.d]=1;else delete S.full[p.d];markDay();save();}
+function weekFull(){const t=today();let n=0;for(let i=0;i<7;i++)if(S.full&&S.full[t-i])n++;return n;}
+function planCard(){
+  const p=planToday(),wf=weekFull(),h=Math.floor((S.mins||0)/60),mm=(S.mins||0)%60;
+  const lt=lastTest(),old=lt&&today()-Math.round(lt.date/864e5)>=42;
+  return `<section class="sec"><h2>Plan du jour · 30 min</h2>
+  <div class="list">${TASKS.map(([k,t,d])=>`<div class="row"><button class="star ${p.t[k]?"on":""}" data-tick="${k}" aria-pressed="${!!p.t[k]}" aria-label="${esc(t)}">${p.t[k]?"✓":"○"}</button><span class="grow"><b>${t}</b><span class="tag">${d}</span></span>${k==="s"?`<button class="btn sm" data-act="daily">Lancer</button>`:k==="c"?`<button class="btn ghost sm" data-tab="cards" data-tool="phr">Ouvrir</button>`:k==="l"?`<button class="btn ghost sm" data-tab="cards" data-tool="res">Choisir</button>`:""}</div>`).join("")}</div>
+  <p style="margin:12px 0 4px"><b>${wf}/5</b> journées complètes cette semaine <span class="mute">(3 tâches sur 4 cochées)</span></p><span class="bar"><i style="width:${Math.min(100,wf*20)}%"></i></span>
+  <p class="mute small">Environ ${h} h ${String(mm).padStart(2,"0")} de pratique enregistrées. Repère Cambridge : environ 200 heures d'étude par niveau.</p>
+  ${old?`<div class="note"><b>Ça fait plus de 6 semaines</b>Refais le test de niveau pour mesurer ta progression. <button class="btn sm" data-tab="test" style="margin-top:8px">Refaire le test</button></div>`:""}
+  <div class="acts"><button class="btn ghost sm" data-go="method">Comprendre la méthode</button></div></section>`;
+}
+function vMethod(m){
+  m.innerHTML=`<article class="lesson"><span class="kind">La méthode</span><h2>Ce qui fait vraiment progresser</h2>
+  <p>Aucune méthode n'est infaillible, et aucune appli ne mène seule au C2. Mais certains principes sont solidement établis par la recherche. English Flight est construit dessus ; le reste dépend de ta régularité.</p>
+  <h3>1. Se tester plutôt que relire</h3><p>Chercher une réponse dans sa mémoire ancre mieux que relire une règle. C'est pourquoi chaque leçon se termine par des questions, et pourquoi tu dois répondre <b>avant</b> de regarder la correction.</p>
+  <h3>2. Espacer les révisions</h3><p>Revoir une notion plusieurs fois, à quelques jours d'intervalle, retient beaucoup mieux que tout réviser d'un coup. L'appli s'en charge : une erreur revient le jour même, une réussite revient après 1, 2, 4, 8, 16 puis 32 jours. Il suffit de faire la <b>session du jour</b>.</p>
+  <h3>3. Beaucoup d'anglais compréhensible</h3><p>La grammaire ne suffit pas : il faut des heures d'écoute et de lecture à ton niveau, où tu comprends presque tout. C'est la tâche « Écouter ou lire 10 min ». Les ressources sont classées par niveau dans Outils.</p>
+  <h3>4. Produire et être corrigé</h3><p>On n'apprend à parler qu'en parlant. Répète les exemples à voix haute, enregistre-toi, présente-toi en 60 secondes, écris les sujets de l'onglet Écrire. Dès le B1, une conversation par semaine avec une vraie personne (échange linguistique, cours en ligne, collègue) vaut plus que n'importe quelle appli.</p>
+  <h3>5. La régularité avant l'intensité</h3><p>30 minutes chaque jour valent mieux que 4 heures le dimanche. L'objectif : <b>5 journées complètes par semaine</b>. Le rappel quotidien (réglages) t'aide à tenir.</p>
+  <h3>Combien de temps ?</h3>
+  <div class="scroll"><table><thead><tr><th>Niveau</th><th>Heures cumulées depuis zéro</th></tr></thead><tbody><tr><td><b>A2</b></td><td>180–200 h</td></tr><tr><td><b>B1</b></td><td>350–400 h</td></tr><tr><td><b>B2</b></td><td>500–600 h</td></tr><tr><td><b>C1</b></td><td>700–800 h</td></tr><tr><td><b>C2</b></td><td>1 000–1 200 h</td></tr></tbody></table></div>
+  <p class="mute small">Repères de Cambridge English (heures d'apprentissage guidé), à prendre comme ordre de grandeur : chacun progresse à son rythme.</p>
+  <p>Concrètement, il faut environ 200 heures pour passer d'un niveau au suivant. À 30 minutes par jour, cela fait un peu plus d'un an par niveau ; à une heure par jour, environ sept mois.</p>
+  <h3>Mesurer ses progrès</h3><p>Refais le test de niveau toutes les 6 semaines environ. Regarde aussi les signes concrets : comprendre un épisode de podcast sans la transcription, tenir une conversation de 10 minutes, écrire un e-mail sans dictionnaire.</p>
+  <div class="acts"><button class="btn acc" data-tab="home">Revenir au plan du jour</button></div></article>`;
+}
 /* ================= COURSE ================= */
 function vCourse(m,arg){
   const lv=arg||curLv();
@@ -1521,6 +1566,7 @@ function vCourse(m,arg){
   <h2 style="font-size:26px">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${LESSONS.filter(l=>l.lv===lv).map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn acc" data-practice="${lv}">Entraînement ${lv} (15 questions)</button>${lv!==curLv()?`<button class="btn ghost" data-setlv="${lv}">Travailler ce niveau</button>`:""}</div>
+  <h3 style="font-size:18px;margin:24px 0 4px">À lire et à écouter (${lv})</h3>${linkRows(RES[lv])}
   <div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div>
   <p class="mute small">Corrigés : les contractions (I'm, didn't…), la ponctuation et les majuscules ne comptent pas. Si ta phrase est juste mais différente du corrigé, touche « Ma réponse était juste ».</p></section>`;
   if(arg)cur.arg=arg;
@@ -1596,6 +1642,7 @@ function check(ans){
 }
 function quizEnd(m,Q){
   const n=Q.res.filter(r=>r&&r.ok).length,tot=Q.ids.length,wrong=Q.res.filter(r=>r&&!r.ok);
+  if(Q.title==="Session du jour"||tot>=10)tick("s",true);
   m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div class="score">${n}/${tot}</div><p>${n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
   ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div></div>${s?spk(s):""}</div>`;}).join("")}`:""}
   <div class="acts" style="margin-top:20px">${wrong.length?`<button class="btn acc" data-act="redo">Refaire les ${wrong.length} erreurs</button>`:""}<button class="btn ghost" data-tab="home">Accueil</button></div></section>`;
@@ -1653,22 +1700,74 @@ function testResult(m){
 let C=null;
 const GROUPS=[["travel","Voyage"],["urgent","Urgences & santé"],["social","Social & travail"],["adv","Niveau avancé"]];
 function vCards(m){
-  if(!C||C.end){const t=today();const d=PH.filter(p=>st(p.id)&&st(p.id).d<=t).map(p=>p.id),nw=PH.filter(p=>!st(p.id)).map(p=>p.id);C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
+  if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases de voyage, d'urgence, de travail et de conversation avancée. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
+    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases de voyage, d'urgence, de travail et de conversation avancée. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
     <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
     <section class="sec"><h2>Guide de conversation</h2>${GROUPS.map(([g,n])=>`<h3 style="font-size:17px;margin:16px 0 6px;color:var(--sky)">${n}</h3>`+PH.filter(p=>p.g===g).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")).join("")}</section>`;
     return;
   }
-  if(C.i>=C.ids.length){C.end=true;m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
-  const p=ITEMS[C.ids[C.i]];
-  m.innerHTML=`<div class="qhead"><span>Phrases utiles</span><span>${C.i+1} / ${C.ids.length}</span></div><div class="qbar"><i style="width:${100*C.i/C.ids.length}%"></i></div>
+  if(C.i>=C.ids.length){C.end=true;if(C.ids.length>=5)tick("c",true);m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
+  const p=cardItem(C.ids[C.i]);if(!p){C.i++;return vCards(m);}
+  m.innerHTML=`<div class="qhead"><span>${C.title||"Phrases utiles"}</span><span>${C.i+1} / ${C.ids.length}</span></div><div class="qbar"><i style="width:${100*C.i/C.ids.length}%"></i></div>
   <div class="card"><span class="lab">Dis-le en anglais</span><div class="fr">${esc(p.fr)}</div>${C.show?`<div class="en"><span style="flex:1">${esc(p.en)}</span>${spk(p.en)}</div>`:""}</div>
   <div class="acts" style="margin-top:16px">${C.show?`<button class="btn ghost" data-act="cko">À revoir</button><button class="btn" data-act="cok">Je savais</button>`:`<button class="btn acc" data-act="cshow">Voir la réponse</button>`}</div>`;
   if(C.show)say(p.en);
 }
 
+/* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
+let TOOL="dict";
+function toolChips(){return `<div class="chips">${[["dict","Dictionnaire"],["phr","Phrases"],["mine","Mon carnet"+(S.words.length?" ("+S.words.length+")":"")],["res","Ressources"]].map(([k,n])=>`<button class="chip ${k===TOOL?"on":""}" data-tool="${k}">${n}</button>`).join("")}</div>`;}
+function vTools(m){if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
+function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
+const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
+let DICT=null,dictErr=false,dq="",dqT=null;
+async function loadDict(){
+  if(DICT||dictErr)return;
+  try{const r=await fetch("dict.json");if(!r.ok)throw 0;const d=await r.json();DICT={src:d.src,fe:d.fe.map(e=>[e[0],e[1],e[2],dnorm(e[0])]),ef:d.ef.map(e=>[e[0],e[1],dnorm(e[0])]),ess:d.ess.map(e=>[e[0],e[1],dnorm(e[0]),dnorm(e[1])])};}
+  catch(e){dictErr=true;}
+  if(cur.view==="cards"&&TOOL==="dict")dictResults();
+}
+const firstEn=s=>s.split(/,|\/|\(/)[0].trim();
+const saved=fr=>S.words.some(w=>w.fr===fr);
+function wordRow(fr,tag,en,sayEn){const on=saved(fr);return `<div class="ex"><div class="t"><div class="hw">${esc(fr)}${tag?`<small>${esc(tag)}</small>`:""}</div><div class="fr">${esc(en)}</div></div>${sayEn?spk(sayEn):""}<button class="star ${on?"on":""}" data-save="${esc(fr)}" data-en="${esc(en)}" aria-label="${on?"Retirer du carnet":"Ajouter au carnet"}">${on?"★":"☆"}</button></div>`;}
+function rank(list,key,n,lim){const ex=[],pre=[],inn=[];for(const e of list){const k=e[key];if(k===n)ex.push(e);else if(k.startsWith(n))pre.push(e);else if(n.length>2&&k.includes(n))inn.push(e);if(ex.length+pre.length>lim*2)break;}return ex.concat(pre,inn).slice(0,lim);}
+function dictResults(){
+  const box=$("#dres");if(!box)return;
+  if(dictErr){box.innerHTML=`<div class="note"><b>Dictionnaire hors ligne indisponible ici</b>Il fonctionne dans l'appli installée depuis le lien GitHub. En attendant, utilise un dictionnaire en ligne :</div>${linkRows(DICTLINKS)}`;return;}
+  if(!DICT){box.innerHTML=`<p class="mute">Chargement du dictionnaire…</p>`;return;}
+  const n=dnorm(dq);
+  if(!n){box.innerHTML=`<p class="mute small">Tape un mot en français ou en anglais : les deux sens sont cherchés en même temps. Les accents sont facultatifs. Touche ☆ pour ajouter un mot à ton carnet de révision.</p>`;return;}
+  const wb=k=>(" "+k.replace(/['/(),-]/g," ")).includes(" "+n);const ess=DICT.ess.filter(e=>wb(e[2])||wb(e[3])).sort((a,b)=>(a[2]===n||a[3]===n?0:1)-(b[2]===n||b[3]===n?0:1)).slice(0,8);
+  const fe=rank(DICT.fe,3,n,15),ef=rank(DICT.ef,2,n,15);
+  let h="";
+  const vb=VERBS.filter(v=>v[1].split("/").concat(v[2].split("/")).includes(n)&&v[0]!==n);
+  if(vb.length)h+=`<div class="dh">Verbe irrégulier</div>`+vb.map(v=>`<div class="ex"><div class="t"><div class="hw">${esc(n)}</div><div class="fr">forme de <b>${v[0]}</b> (${esc(v[3])}) : ${v[0]}, ${v[1]}, ${v[2]}</div></div>${spk(v[0]+", "+v[1].replace("/"," or ")+", "+v[2].replace("/"," or "))}</div>`).join("");
+  if(ess.length)h+=`<div class="dh">Essentiels voyage & travail</div>`+ess.map(e=>wordRow(e[0],"",e[1],firstEn(e[1]))).join("");
+  if(fe.length)h+=`<div class="dh">Français → anglais</div>`+fe.map(e=>wordRow(e[0],e[1],e[2],firstEn(e[2]))).join("");
+  if(ef.length)h+=`<div class="dh">Anglais → français</div>`+ef.map(e=>`<div class="ex"><div class="t"><div class="hw">${esc(e[0])}</div><div class="fr">${esc(e[1])}</div></div>${spk(e[0])}<button class="star ${saved(firstEn(e[1]))?"on":""}" data-save="${esc(firstEn(e[1]))}" data-en="${esc(e[0])}" aria-label="Ajouter au carnet">${saved(firstEn(e[1]))?"★":"☆"}</button></div>`).join("");
+  if(!h)h=`<p class="mute">Aucun résultat pour « ${esc(dq)} ». Essaie l'infinitif ou le singulier, ou cherche dans un dictionnaire en ligne :</p>${linkRows(DICTLINKS)}`;
+  box.innerHTML=h;
+}
+function vDict(m){
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>Dictionnaire</h2><input class="f" id="dq" type="search" placeholder="Un mot en français ou en anglais" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher un mot" value="${esc(dq)}"><div id="dres" style="margin-top:12px"></div>
+  <p class="mute small" style="margin-top:18px">Dictionnaire de base hors ligne : environ 8 500 mots dans chaque sens (FreeDict, licence libre GPL), plus une sélection d'essentiels. Pour les nuances et les expressions, préfère WordReference ou Linguee (onglet Ressources).</p></section>`;
+  const i=$("#dq");i.addEventListener("input",()=>{dq=i.value;clearTimeout(dqT);dqT=setTimeout(dictResults,120);});
+  dictResults();loadDict();
+}
+function vMine(m){
+  const ws=S.words.slice().reverse();
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>Mon carnet</h2><p>Les mots ajoutés depuis le dictionnaire (☆). Ils entrent dans tes révisions de phrases, au même rythme : le jour même si tu te trompes, puis de plus en plus espacés.</p>
+  ${ws.length?`<div class="acts" style="margin-bottom:10px"><button class="btn acc" data-act="minerev">Réviser mon carnet (${Math.min(ws.length,20)})</button></div>`+ws.map(w=>`<div class="ex"><div class="t"><div class="hw">${esc(w.fr)}</div><div class="fr">${esc(w.en)}</div></div>${spk(firstEn(w.en))}<button class="star on" data-save="${esc(w.fr)}" data-en="${esc(w.en)}" aria-label="Retirer du carnet">★</button></div>`).join(""):`<div class="note"><b>Ton carnet est vide</b>Cherche un mot dans le dictionnaire et touche ☆ pour l'ajouter.</div>`}</section>`;
+}
+function linkRows(list){return `<div class="list">${list.map(([t,d,u])=>`<a class="row" href="${esc(u)}" target="_blank" rel="noopener"><span class="grow"><b>${esc(t)}</b><span class="tag">${esc(d)}</span></span><span class="chev">↗</span></a>`).join("")}</div>`;}
+function vRes(m){
+  m.innerHTML=`${toolChips()}<section class="sec"><h2>Ressources gratuites</h2><p>Des sites et podcasts sérieux pour lire et écouter de l'anglais à ton niveau. Ils demandent une connexion ; les podcasts peuvent être téléchargés en Wi-Fi pour être écoutés hors ligne, en avion par exemple.</p>
+  ${LV.map(k=>`<h3 style="font-size:18px;margin:22px 0 4px;color:var(--sky)">${k} · ${LVINFO(k).name}</h3>${linkRows(RES[k])}`).join("")}
+  <h3 style="font-size:18px;margin:22px 0 4px;color:var(--sky)">Dictionnaires en ligne</h3>${linkRows(DICTLINKS)}
+  <div class="note"><b>Méthode conseillée</b>Écoute un épisode une première fois sans texte, une deuxième avec la transcription, puis répète 3 phrases à voix haute. Ajoute les mots nouveaux à ton carnet.</div></section>`;
+}
 /* ================= WRITE & SPEAK ================= */
 const PAST_IRR=[...new Set(VERBS.flatMap(v=>v[1].split("/")).filter(w=>w!=="read"&&w!=="did"))];
 function b1checks(low){
@@ -1804,7 +1903,7 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
   if(d.remset){lsSet("englishFlight.remDone","1");return;}
   if(d.say!==undefined){say(d.say,d.rate?+d.rate:undefined);return;}
-  if(d.tab){hist.length=0;if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
+  if(d.tab){hist.length=0;if(d.tool)TOOL=d.tool;if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="cards"&&!d.tool&&cur.view==="cards"&&TOOL!=="dict")TOOL="dict";if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
   if(d.course){if(cur.view==="course"){cur.arg=d.course;draw();}else go("course",d.course);return;}
   if(d.speak){cur.arg=d.speak;draw();return;}
   if(d.lesson){go("lesson",d.lesson);return;}
@@ -1812,6 +1911,10 @@ document.addEventListener("click",e=>{
   if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course");return;}
   if(d.read){S.read[d.read]=!S.read[d.read];save();draw();return;}
   if(d.setlv){S.level=d.setlv;save();if(d.start){T=null;hist.length=0;cur={view:"course",arg:d.setlv};}draw();toast("Niveau de travail : "+d.setlv);return;}
+  if(d.tick){tick(d.tick);draw();return;}
+  if(d.go){go(d.go);return;}
+  if(d.tool&&!d.tab){TOOL=d.tool;if(TOOL==="phr"&&C&&!C.end)C.started=false;draw();return;}
+  if(d.save!==undefined){const i=S.words.findIndex(w=>w.fr===d.save);if(i>=0){S.words.splice(i,1);toast("Retiré du carnet.");}else{S.words.push({id:"W:"+dnorm(d.save)+":"+Date.now().toString(36),fr:d.save,en:d.en});toast("Ajouté à ton carnet.");}save();if(TOOL==="mine")draw();else{t.classList.toggle("on");t.textContent=t.classList.contains("on")?"★":"☆";}return;}
   if(d.look){lsSet("englishFlight.look",d.look);applyLook();draw();return;}
   if(d.opt!==undefined){check(d.opt);return;}
   if(d.topt!==undefined){testAnswer(d.topt);return;}
@@ -1824,6 +1927,7 @@ document.addEventListener("click",e=>{
   else if(a==="redo"){const Q=cur.arg;startQuiz(shuffle(Q.res.filter(r=>r&&!r.ok).map(r=>r.id)),"Mes erreurs",Q.from);}
   else if(a==="tstart"||a==="tagain"){newTest();draw();}
   else if(a==="cstart"){C.started=true;draw();}
+  else if(a==="minerev"){C={ids:shuffle(S.words.map(w=>w.id)).slice(0,20),i:0,show:false,ok:0,end:false,started:true,title:"Mon carnet"};TOOL="phr";draw();}
   else if(a==="cshow"){C.show=true;draw();}
   else if(a==="cok"||a==="cko"){grade(C.ids[C.i],a==="cok");if(a==="cok")C.ok++;C.i++;C.show=false;draw();}
   else if(a==="timer"){if(tId){stopTimer();t.textContent="Reprendre";return;}if(tLeft<=0)tLeft=60;t.textContent="Pause";tId=setInterval(()=>{tLeft--;const el=$("#tm");if(!el){stopTimer();return;}el.textContent=Math.floor(tLeft/60)+":"+String(tLeft%60).padStart(2,"0");if(tLeft<=0){stopTimer();$("#tb").textContent="Recommencer";toast("60 secondes : c'est fini. Recommence sans regarder tes notes.");}},1000);}
