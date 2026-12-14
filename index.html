@@ -1347,6 +1347,66 @@ TESTBANK.C2.push("mc|«With all due respect» usually introduces…|a disagreeme
 
 [["urgent","J'ai besoin d'aide.","I need help."],["urgent","C'est une urgence.","It's an emergency."],["urgent","Appelez une ambulance, s'il vous plaît.","Please call an ambulance."],["urgent","Où est l'hôpital le plus proche ?","Where is the nearest hospital?"],["urgent","Où est la pharmacie la plus proche ?","Where is the nearest pharmacy?"],["urgent","Je ne me sens pas bien.","I don't feel well."],["urgent","Je suis allergique aux arachides.","I'm allergic to peanuts."],["urgent","J'ai perdu mon passeport.","I've lost my passport."],["urgent","On m'a volé mon sac.","My bag has been stolen."],["urgent","Pouvez-vous m'aider à retrouver mon hôtel ?","Could you help me find my hotel?"]].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
 
+/* v3 : phrases par thème (ids ajoutés à la suite) */
+[
+["conv","Qu'est-ce que tu fais dans la vie ?","What do you do for a living?"],
+["conv","D'où viens-tu ?","Where are you from?"],
+["conv","Ça fait longtemps que tu es ici ?","Have you been here long?"],
+["conv","Qu'est-ce que tu en penses ?","What do you think?"],
+["conv","Je vois ce que tu veux dire.","I see what you mean."],
+["conv","Je ne suis pas tout à fait d'accord.","I don't entirely agree."],
+["conv","C'est une bonne question.","That's a good question."],
+["conv","Pour être franc, je ne sais pas.","To be honest, I don't know."],
+["conv","Ça me rappelle quelque chose.","That reminds me of something."],
+["conv","Tu as des projets pour le week-end ?","Have you got any plans for the weekend?"],
+["conv","Je plaisantais !","I was joking!"],
+["conv","On reste en contact ?","Shall we keep in touch?"],
+["conv","Ravi d'avoir fait ta connaissance.","It was nice meeting you."],
+["conv","Désolé, je dois y aller.","Sorry, I have to go."],
+["work","Pouvons-nous fixer une réunion ?","Can we set up a meeting?"],
+["work","Je vous envoie le document par e-mail.","I'll email you the document."],
+["work","Pouvez-vous me tenir au courant ?","Could you keep me updated?"],
+["work","Quelle est la date limite ?","What's the deadline?"],
+["work","Je m'en occupe.","I'll take care of it."],
+["work","Je n'ai pas encore eu le temps.","I haven't had time yet."],
+["work","Pouvez-vous revenir sur le dernier point ?","Could you go over the last point again?"],
+["work","Je suis en réunion, je vous rappelle.","I'm in a meeting, I'll call you back."],
+["work","Merci pour votre retour.","Thanks for your feedback."],
+["work","Je vous mets en copie.","I'll copy you in."],
+["work","Pouvons-nous décaler la réunion ?","Can we move the meeting?"],
+["work","Qui est responsable de ce projet ?","Who's in charge of this project?"],
+["work","Je travaille à temps partiel.","I work part-time."],
+["work","Je suis disponible à partir de lundi.","I'm available from Monday."],
+["admin","J'aimerais ouvrir un compte bancaire.","I'd like to open a bank account."],
+["admin","Quels documents dois-je fournir ?","What documents do I need to provide?"],
+["admin","Où dois-je signer ?","Where do I need to sign?"],
+["admin","Pouvez-vous me l'expliquer simplement ?","Could you explain it in plain terms?"],
+["admin","Quel est le délai de préavis ?","What's the notice period?"],
+["admin","Est-il possible de résilier le contrat ?","Is it possible to cancel the contract?"],
+["admin","J'aimerais une copie du contrat.","I'd like a copy of the contract."],
+["admin","Pouvez-vous me le confirmer par écrit ?","Could you confirm that in writing?"],
+["admin","Quel est le numéro de dossier ?","What's the reference number?"],
+["admin","Ma demande est-elle en cours de traitement ?","Is my application being processed?"],
+["admin","J'ai besoin d'un justificatif de domicile.","I need proof of address."],
+["admin","Je conteste cette facture.","I'd like to dispute this bill."],
+["admin","Les charges sont-elles comprises dans le loyer ?","Are bills included in the rent?"],
+["admin","La caution est de deux mois de loyer.","The deposit is two months' rent."],
+["admin","J'aimerais déposer une réclamation.","I'd like to make a complaint."],
+["admin","J'ai le droit de consulter un avocat.","I have the right to consult a lawyer."],
+["daily","Avez-vous ceci dans une autre taille ?","Do you have this in another size?"],
+["daily","Puis-je l'essayer ?","Can I try it on?"],
+["daily","Je voudrais me faire rembourser.","I'd like a refund."],
+["daily","C'est en solde ?","Is it on sale?"],
+["daily","Je voudrais prendre rendez-vous.","I'd like to make an appointment."],
+["daily","À quelle heure fermez-vous ?","What time do you close?"],
+["daily","Ça ne marche pas.","It's not working."],
+["daily","Pouvez-vous le réparer ?","Can you fix it?"],
+["daily","Une table pour deux, s'il vous plaît.","A table for two, please."],
+["daily","Je suis végétarien.","I'm vegetarian."],
+["daily","Pouvez-vous me faire un paquet cadeau ?","Could you gift-wrap it?"],
+["daily","Je ne fais que regarder, merci.","I'm just looking, thanks."]
+].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
+
 const BC="https://learnenglish.britishcouncil.org/free-resources/";
 const RES={
 A2:[["LearnEnglish · Lecture A2","Textes courts avec exercices (British Council).",BC+"reading/a2"],["LearnEnglish · Écoute A2","Dialogues du quotidien avec transcription.",BC+"listening/a2"],["Vocabulaire A1–A2","Exercices de vocabulaire illustrés.",BC+"vocabulary/a1-a2"],["Story zone","Histoires courtes, section A2/B1.",BC+"general/story-zone"]],
@@ -1730,14 +1790,17 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["travel","Voyage"],["urgent","Urgences & santé"],["social","Social & travail"],["adv","Niveau avancé"]];
+const GROUPS=[["travel","✈️ Voyage"],["daily","🛍️ Services & quotidien"],["urgent","🚑 Urgences & santé"],["conv","☕ Conversation"],["social","🙋 Parler de soi"],["work","💼 Au travail"],["admin","📄 Démarches & juridique"],["adv","🎓 Niveau avancé"]];
+let PHG="travel";
 function vCards(m){
   if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases de voyage, d'urgence, de travail et de conversation avancée. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
+    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases classées par thème : voyage, quotidien, urgences, conversation, travail, démarches. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
     <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
-    <section class="sec"><h2>Guide de conversation</h2>${GROUPS.map(([g,n])=>`<h3 style="font-size:17px;margin:16px 0 6px;color:var(--sky)">${n}</h3>`+PH.filter(p=>p.g===g).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")).join("")}</section>`;
+    <section class="sec"><h2>Par thème</h2><div class="chips">${GROUPS.map(([g,n])=>`<button class="chip ${g===PHG?"on":""}" data-phg="${g}">${n}</button>`).join("")}</div>
+    ${PH.filter(p=>p.g===PHG).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")}
+    <div class="acts"><button class="btn sm" data-act="grprev">Réviser ce thème (${PH.filter(p=>p.g===PHG).length})</button></div></section>`;
     return;
   }
   if(C.i>=C.ids.length){C.end=true;if(C.ids.length>=5)tick("c",true);m.innerHTML=`<section class="sec"><div class="score">${C.ok}/${C.ids.length}</div><p>Phrases sues du premier coup. Les autres reviennent dès demain.</p><div class="acts"><button class="btn" data-tab="cards">Terminer</button></div></section>`;return;}
@@ -1943,6 +2006,7 @@ document.addEventListener("click",e=>{
   if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course");return;}
   if(d.read){S.read[d.read]=!S.read[d.read];save();draw();return;}
   if(d.setlv){S.level=d.setlv;save();if(d.start){T=null;hist.length=0;cur={view:"course",arg:d.setlv};}draw();toast("Niveau de travail : "+d.setlv);return;}
+  if(d.phg){PHG=d.phg;draw();return;}
   if(d.tick){tick(d.tick);draw();return;}
   if(d.go){go(d.go);return;}
   if(d.tool&&!d.tab){TOOL=d.tool;if(TOOL==="phr"&&C&&!C.end)C.started=false;draw();return;}
@@ -1959,6 +2023,7 @@ document.addEventListener("click",e=>{
   else if(a==="redo"){const Q=cur.arg;startQuiz(shuffle(Q.res.filter(r=>r&&!r.ok).map(r=>r.id)),"Mes erreurs",Q.from);}
   else if(a==="tstart"||a==="tagain"){newTest();draw();}
   else if(a==="cstart"){C.started=true;draw();}
+  else if(a==="grprev"){const g=GROUPS.find(x=>x[0]===PHG);C={ids:shuffle(PH.filter(p=>p.g===PHG).map(p=>p.id)),i:0,show:false,ok:0,end:false,started:true,title:g?g[1]:"Phrases"};TOOL="phr";draw();}
   else if(a==="minerev"){C={ids:shuffle(S.words.map(w=>w.id)).slice(0,20),i:0,show:false,ok:0,end:false,started:true,title:"Mon carnet"};TOOL="phr";draw();}
   else if(a==="cshow"){C.show=true;draw();}
   else if(a==="cok"||a==="cko"){grade(C.ids[C.i],a==="cok");if(a==="cok")C.ok++;C.i++;C.show=false;draw();}
