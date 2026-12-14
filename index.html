@@ -1473,7 +1473,7 @@ let cur={view:"home"};const hist=[];
 function go(view,arg){hist.push(cur);cur={view,arg};draw();}
 function draw(){
   const v=cur.view;
-  const tabOf={home:"home",course:"course",lesson:"course",quiz:cur.arg&&cur.arg.from||"course",method:"home",test:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
+  const tabOf={home:"home",course:"course",lesson:"course",quiz:cur.arg&&cur.arg.from||"course",method:"home",intro:"home",test:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tabOf));
   $("#back").hidden=!["lesson","quiz","settings","method"].includes(v);
   const w=$("#who");w.hidden=P.list.length<2;w.textContent=(P.list.find(p=>p.id===P.cur)||{}).name||"";
@@ -1481,7 +1481,7 @@ function draw(){
   stopTimer();
   const h=document.querySelector(".hero");if(h)h.remove();
   const m=$("#main");
-  ({home:vHome,course:vCourse,lesson:vLesson,quiz:vQuiz,test:vTest,cards:vTools,speak:vSpeak,settings:vSettings,method:vMethod}[v]||vHome)(m,cur.arg);
+  ({home:vHome,course:vCourse,lesson:vLesson,quiz:vQuiz,test:vTest,cards:vTools,speak:vSpeak,settings:vSettings,method:vMethod,intro:vIntro}[v]||vHome)(m,cur.arg);
   window.scrollTo(0,0);
 }
 function back(){cur=hist.pop()||{view:"home"};if(cur.view==="quiz")cur={view:"course"};draw();}
@@ -1528,6 +1528,14 @@ function vHome(m){
 }
 function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}"><span class="num ${ms===ids.length?"done":""}">${l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
+/* ================= INTRO ================= */
+const STEPS=[["Passe le test de niveau","10 minutes. L'appli choisit ton point de départ."],["Suis le plan du jour","30 minutes sur l'écran Vol : la session du jour, des phrases, un peu d'écoute, un peu d'oral."],["Reviens 5 jours par semaine","Tes erreurs reviennent au bon moment. La régularité fait le reste."],["Active le rappel","Roue dentée en haut à droite, puis « Rappel quotidien »."]];
+function vIntro(m){
+  m.innerHTML=`<section class="sec"><span class="kind">Bienvenue</span><h1 style="font-size:clamp(30px,8vw,40px);margin-bottom:8px">English Flight en 4 étapes</h1><p class="mute">L'anglais de A2 à C2, expliqué en français. Gratuit, sans compte, utilisable hors ligne.</p>
+  <div class="list">${STEPS.map(([t,d],i)=>`<div class="row"><span class="num done">${i+1}</span><span class="grow"><b>${t}</b><span class="tag">${d}</span></span></div>`).join("")}</div>
+  <p class="mute small" style="margin-top:14px"><b>Cours</b> : les leçons · <b>Test</b> : ton niveau · <b>Outils</b> : dictionnaire, phrases, ressources · <b>Écrire</b> : textes et oral.</p>
+  <div class="acts"><button class="btn acc" data-act="introdone" data-next="test">Passer le test</button><button class="btn ghost" data-act="introdone" data-next="home">Plus tard</button></div></section>`;
+}
 /* ================= DAILY PLAN & METHOD ================= */
 const TASKS=[["s","Session du jour","15 questions corrigées, révisions au bon moment",10],["c","Phrases ou carnet","12 cartes à dire à voix haute",5],["l","Écouter ou lire 10 min","Un podcast ou un texte de ton niveau (Outils → Ressources)",10],["p","Parler 5 min à voix haute","Répéter des exemples, te présenter, raconter ta journée",5]];
 function planToday(){if(!S.plan||S.plan.d!==today())S.plan={d:today(),t:{}};return S.plan;}
@@ -1541,7 +1549,7 @@ function planCard(){
   <p style="margin:12px 0 4px"><b>${wf}/5</b> journées complètes cette semaine <span class="mute">(3 tâches sur 4 cochées)</span></p><span class="bar"><i style="width:${Math.min(100,wf*20)}%"></i></span>
   <p class="mute small">Environ ${h} h ${String(mm).padStart(2,"0")} de pratique enregistrées. Repère Cambridge : environ 200 heures d'étude par niveau.</p>
   ${old?`<div class="note"><b>Ça fait plus de 6 semaines</b>Refais le test de niveau pour mesurer ta progression. <button class="btn sm" data-tab="test" style="margin-top:8px">Refaire le test</button></div>`:""}
-  <div class="acts"><button class="btn ghost sm" data-go="method">Comprendre la méthode</button></div></section>`;
+  <div class="acts"><button class="btn ghost sm" data-go="method">Comprendre la méthode</button><button class="btn ghost sm" data-go="intro">Guide de démarrage</button></div></section>`;
 }
 function vMethod(m){
   m.innerHTML=`<article class="lesson"><span class="kind">La méthode</span><h2>Ce qui fait vraiment progresser</h2>
@@ -1873,7 +1881,7 @@ function vSettings(m){
   loadVoices();
   const pre=S.set.acc.slice(0,2),vs=voices.filter(v=>vl(v).startsWith(pre));
   const lk=lsGet("englishFlight.look")||"blue";
-  m.innerHTML=`<section class="sec"><h2>Apparence</h2><div class="chips">${LOOKS.map(([k,n])=>`<button class="chip ${k===lk?"on":""}" data-look="${k}">${n}</button>`).join("")}</div><p class="mute small">Le fond blanc ou sombre est plus reposant pour les yeux. Ce réglage vaut pour tous les profils de cet appareil.</p></section>
+  m.innerHTML=`<div class="acts" style="margin:0 0 20px"><button class="btn ghost sm" data-go="intro">Revoir le guide de démarrage</button></div><section class="sec"><h2>Apparence</h2><div class="chips">${LOOKS.map(([k,n])=>`<button class="chip ${k===lk?"on":""}" data-look="${k}">${n}</button>`).join("")}</div><p class="mute small">Le fond blanc ou sombre est plus reposant pour les yeux. Ce réglage vaut pour tous les profils de cet appareil.</p></section>
   <section class="sec"><h2>Profils</h2><p class="mute small">Chaque profil a sa propre progression sur cet appareil. Pratique pour partager une tablette ; sur deux téléphones, chacun a déjà la sienne.</p>
   <div class="list">${P.list.map(p=>`<button class="row" data-prof="${p.id}"><span class="num ${p.id===P.cur?"done":""}">${esc(p.name.slice(0,2).toUpperCase())}</span><span class="grow"><b>${esc(p.name)}</b><span class="tag">${p.id===P.cur?"Profil actif":"Toucher pour changer"}</span></span></button>`).join("")}</div>
   <label class="f" for="pname">Nom du profil actif</label><input class="f" id="pname" value="${esc((P.list.find(p=>p.id===P.cur)||{}).name||"")}" maxlength="24">
@@ -1932,6 +1940,7 @@ document.addEventListener("click",e=>{
   else if(a==="cok"||a==="cko"){grade(C.ids[C.i],a==="cok");if(a==="cok")C.ok++;C.i++;C.show=false;draw();}
   else if(a==="timer"){if(tId){stopTimer();t.textContent="Reprendre";return;}if(tLeft<=0)tLeft=60;t.textContent="Pause";tId=setInterval(()=>{tLeft--;const el=$("#tm");if(!el){stopTimer();return;}el.textContent=Math.floor(tLeft/60)+":"+String(tLeft%60).padStart(2,"0");if(tLeft<=0){stopTimer();$("#tb").textContent="Recommencer";toast("60 secondes : c'est fini. Recommence sans regarder tes notes.");}},1000);}
   else if(a==="install"){if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;draw();});}}
+  else if(a==="introdone"){lsSet("englishFlight.seenIntro","1");hist.length=0;cur={view:d.next||"home"};draw();}
   else if(a==="hiderem"){lsSet("englishFlight.remDone","1");draw();}
   else if(a==="hideinst"){lsSet("englishFlight.hideInstall","1");draw();}
   else if(a==="export"){const s=JSON.stringify(S);if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast("Progression copiée."),()=>{$("#imp").value=s;toast("Copie refusée : le texte est dans le champ ci-dessous.");});else{$("#imp").value=s;toast("Copie le texte du champ ci-dessous.");}}
@@ -1949,6 +1958,7 @@ $("#back").onclick=back;
 $("#gear").onclick=()=>go("settings");
 $("#who").onclick=()=>go("settings");
 
+if(!lsGet("englishFlight.seenIntro"))cur={view:"intro"};
 window.__EF={forms,isRight,ITEMS,ORDER,BYLV,TB,LESSONS,sayText,shown};
 draw();
 
