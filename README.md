@@ -14,7 +14,7 @@ Le nom vient de l'idée de départ : **profiter des temps de transport**, en tra
 - Télécharger ses podcasts en Wi-Fi : les ressources externes demandent du réseau.
 
 Application web pour apprendre l'anglais de A1 à C2, utilisable hors ligne après installation :
-leçons expliquées en français, 472 exercices corrigés (52 leçons) en mode choix ou écrit, avec traduction et règle à chaque correction, test de niveau adaptatif, 351 phrases et 219 mots clés, en anglais standard ou décontracté, sujets d'écriture guidés, convertisseur de nombres et d'heures. Apparence bleue, blanche ou sombre. Dictionnaire français ↔ anglais hors ligne, carnet de mots, ressources par niveau, plan du jour, rappel quotidien et sauvegarde de la progression dans un fichier.
+leçons expliquées en français, 688 exercices corrigés (76 leçons) en mode choix ou écrit, avec traduction et règle à chaque correction, test de niveau adaptatif, 351 phrases et 219 mots clés, en anglais standard ou décontracté, sujets d'écriture guidés, convertisseur de nombres et d'heures. Apparence bleue, blanche ou sombre. Dictionnaire français ↔ anglais hors ligne, carnet de mots, ressources par niveau, plan du jour, rappel quotidien et sauvegarde de la progression dans un fichier.
 
 Ouvrir la version en ligne (GitHub Pages), puis :
 - **iPhone** : Safari → Partager → « Sur l'écran d'accueil »
