@@ -95,6 +95,9 @@ a.row{color:inherit;text-decoration:none}
 .chip.lv{border-color:color-mix(in srgb,var(--lv) 45%,var(--line));color:var(--lv)}
 .chip.lv.on{background:var(--lv);border-color:var(--lv);color:#fff}
 .chip small{display:block;font-weight:600;font-size:11px;opacity:.8;line-height:1}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tile{border:0;border-radius:16px;padding:12px 4px;background:color-mix(in srgb,var(--lv) 13%,var(--bg));color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:96px;text-align:center}
+.tile .e{font-size:28px;line-height:1.2}.tile b{font-size:13px;line-height:1.2}.tile small{font-size:11px;color:var(--lv);font-weight:700}
 .note{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}
 .note b{display:block;margin-bottom:4px}
 </style>
@@ -1612,12 +1615,18 @@ function vHome(m){
   setTimeout(bindReminder,0);
   const weak={};Object.entries(S.items).forEach(([id,v])=>{const it=ITEMS[id];if(it&&it.L&&v.ko&&v.last===0)weak[it.L]=(weak[it.L]||0)+v.ko;});
   const wl=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  m.innerHTML=`${installCard()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
+  m.innerHTML=`${installCard()}${toolsBox()}${(S.level||Object.keys(S.items).length)?reminderCard():""}${planCard()}
   <section class="sec"><h2><span style="color:${LVCOL[lv]}">Niveau ${lv}</span> · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${L.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn sm" data-practice="${lv}">Entraînement ${lv} (15 questions)</button><button class="btn ghost sm" data-course="${lv}">Tous les niveaux</button></div></section>
   ${wl.length?`<section class="sec"><h2>Zones de turbulence</h2><p class="mute small">Les leçons où tes dernières réponses étaient fausses.</p><div class="list">${wl.map(([l])=>lessonRow(LESSON(l))).join("")}</div></section>`:""}
   <section class="sec"><h2>Comment travailler</h2><p>Lis la règle, écoute les exemples et répète-les à voix haute. Fais une session de 15 questions par jour. Une question ratée revient le jour même ; une question réussie revient de plus en plus tard (1, 2, 4, 8, 16 jours).</p><div class="note"><b>Au-delà de l'appli</b>${LVINFO(lv).beyond}</div></section>`;
+}
+function toolsBox(){
+  const T4=[["dict","📖","Dictionnaire","hors ligne","#2f7cf6"],["phr","💬","Phrases",PH.length+" phrases","#12a37f"],["mine","⭐","Mon carnet",S.words.length+" mot"+(S.words.length>1?"s":""),"#f08a00"],["res","🎧","Ressources","par niveau","#7b5cff"]];
+  return `<section class="sec"><h2>Boîte à outils</h2>
+  <form id="hs" role="search"><input class="f" id="hsq" type="search" placeholder="🔎 Chercher un mot (FR ou EN)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher dans le dictionnaire"></form>
+  <div class="tgrid">${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
 }
 function lessonRow(l){const ids=l.items,ms=mastered(ids),seen=ids.filter(st).length;return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${ms===ids.length?"done":""}">${ICON[l.id]||l.id.slice(3)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${l.lv} · ${l.m} min · ${ids.length} questions${S.read[l.id]?" · lue":""}</span><span class="bar"><i style="width:${100*ms/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
@@ -1641,7 +1650,7 @@ const STEPS=[["Passe le test de niveau","10 minutes. L'appli choisit ton point d
 function vIntro(m){
   m.innerHTML=`<section class="sec"><span class="kind">Bienvenue ✈️</span><h1 style="font-size:clamp(30px,8vw,40px);margin-bottom:8px">English Flight en 4 étapes</h1><p class="mute">L'anglais de A2 à C2, expliqué en français. Un projet indépendant, gratuit et ouvert à toutes et à tous, utilisable hors ligne.</p>
   <div class="list">${STEPS.map(([t,d],i)=>`<div class="row"><span class="num ico" style="${lvs(LV[i])}">${["🧭","📅","🔁","⏰"][i]}</span><span class="grow"><b>${t}</b><span class="tag">${d}</span></span></div>`).join("")}</div>
-  <p class="mute small" style="margin-top:14px"><b>Cours</b> : les leçons · <b>Test</b> : ton niveau · <b>Outils</b> : dictionnaire, phrases, ressources · <b>Écrire</b> : textes et oral.</p>
+  <p class="mute small" style="margin-top:14px"><b>Cours</b> : les leçons · <b>Test</b> : ton niveau · <b>Outils</b> : dictionnaire hors ligne, ${PH.length} phrases par thème, ton carnet de mots et des ressources par niveau · <b>Écrire</b> : textes et oral.</p>
   <div class="acts"><button class="btn acc" data-act="introdone" data-next="test">Passer le test</button><button class="btn ghost" data-act="introdone" data-next="home">Plus tard</button></div></section>`;
 }
 /* ================= DAILY PLAN & METHOD ================= */
@@ -2062,7 +2071,7 @@ document.addEventListener("click",e=>{
   else if(a==="padd"){const id="p"+Date.now().toString(36);P.list.push({id,name:"Profil "+(P.list.length+1)});P.cur=id;saveP();loadState();C=null;T=null;draw();toast("Nouveau profil créé : renomme-le ci-dessous.");}
   else if(a==="pdel"){if(t.dataset.sure){try{localStorage.removeItem("englishFlight.p."+P.cur);}catch(e){}P.list=P.list.filter(p=>p.id!==P.cur);P.cur=P.list[0].id;saveP();loadState();C=null;T=null;draw();toast("Profil supprimé.");}else{t.dataset.sure="1";t.textContent="Confirmer la suppression";t.style.color="var(--ko)";}}
 });
-document.addEventListener("submit",e=>{if(e.target.id==="af"){e.preventDefault();check($("#ai").value);}});
+document.addEventListener("submit",e=>{if(e.target.id==="af"){e.preventDefault();check($("#ai").value);}if(e.target.id==="hs"){e.preventDefault();dq=$("#hsq").value;TOOL="dict";hist.length=0;cur={view:"cards"};draw();}});
 document.addEventListener("keydown",e=>{
   if(cur.view!=="quiz"||!cur.arg)return;
   if(e.key==="Enter"&&cur.arg.done){const n=$("#nx");if(n&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();n.click();}}
