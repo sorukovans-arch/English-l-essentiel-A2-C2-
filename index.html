@@ -14,7 +14,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d121c);--ink:light-dark(#13203a,#e7ecf5);--mute:light-dark(#5a6680,#9aa6bd);--line:light-dark(#dfe5ee,#253048);--card:light-dark(#f4f7fb,#151c2b);--sky:light-dark(#0a4fbf,#4d8eff);--acc:light-dark(#ff4f2b,#ff7657);--ok:light-dark(#11804f,#3ccf8e);--ko:light-dark(#c8264f,#ff6b8f);--okbg:light-dark(#e5f6ee,#10291f);--kobg:light-dark(#fde9ee,#2c1520)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d121c);--ink:light-dark(#13203a,#e7ecf5);--mute:light-dark(#5a6680,#9aa6bd);--line:light-dark(#dfe5ee,#253048);--card:light-dark(#f4f7fb,#151c2b);--sky:light-dark(#0a4fbf,#4d8eff);--acc:light-dark(#ff4f2b,#ff7657);--ok:light-dark(#11804f,#3ccf8e);--ko:light-dark(#c8264f,#ff6b8f);--okbg:light-dark(#e5f6ee,#10291f);--kobg:light-dark(#fde9ee,#2c1520);--hbg:var(--sky);--hink:#fff;--hsoft:rgba(255,255,255,.13);--hline:rgba(255,255,255,.45);--route:#fff}
+:root[data-look=flat]{--hbg:var(--bg);--hink:var(--ink);--hsoft:var(--card);--hline:var(--line);--route:var(--sky)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -29,13 +30,14 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--sky);color:#fff}
+.top{background:var(--hbg);color:var(--hink)}
+[data-look=flat] .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:8px;min-height:56px}
 .top b{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{background:transparent;border:0;color:inherit;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
 .ib[hidden]{display:none}
 .ib svg{width:24px;height:24px}
-.who{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:22px;min-height:36px;padding:4px 12px;font-size:14px;font-weight:650;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who{background:var(--hsoft);border:0;color:var(--hink);border-radius:22px;min-height:36px;padding:4px 12px;font-size:14px;font-weight:650;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who[hidden]{display:none}
 </style>
 <header class="top"><div class="wrap">
@@ -46,12 +48,12 @@ button{cursor:pointer}
 </div></header>
 
 <style>
-.hero{background:var(--sky);color:#fff;padding:2px 0 26px}
-.route{width:100%;height:auto;display:block;margin:2px 0 4px}
+.hero{background:var(--hbg);color:var(--hink);padding:2px 0 26px}
+.route{color:var(--route);width:100%;height:auto;display:block;margin:2px 0 4px}
 .hero h1{font-size:clamp(28px,7vw,44px);font-weight:800;letter-spacing:-.5px}
 .hero p{margin:8px 0 0;opacity:.9;max-width:58ch}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
-.kpis div{background:rgba(255,255,255,.13);border-radius:14px;padding:10px 12px}
+.kpis div{background:var(--hsoft);border-radius:14px;padding:10px 12px}
 .kpis b{display:block;font-size:24px;line-height:1.1}
 .kpis small{opacity:.88;font-size:13px}
 @media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -59,7 +61,9 @@ button{cursor:pointer}
 .btn{border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:700;background:var(--sky);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.acc{background:var(--acc)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .btn.ghost{color:var(--hink);border-color:var(--hline)}
+[data-look=flat] .hero{border-bottom:1px solid var(--line)}
+[data-look=flat] .kpis b{color:var(--sky)}
 .btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
 .btn:disabled{opacity:.45;cursor:default}
 main{padding:22px 0 10px}
@@ -144,6 +148,8 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .card .lab{font-size:13px;opacity:.85;font-weight:600;padding:0 18px}
 .card .fr{font-size:clamp(21px,5vw,26px);font-weight:700;padding:0 18px}
 .card .en{font-size:clamp(20px,5vw,24px);padding:14px 18px 0;border-top:2px dashed rgba(255,255,255,.4);display:flex;gap:10px;align-items:center}
+[data-look=flat] .card{background:var(--card);color:var(--ink);border:2px solid var(--sky)}
+[data-look=flat] .card .en{border-top-color:var(--line)}
 textarea{width:100%;min-height:200px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:12px 14px;font-size:16px;line-height:1.5}
 textarea:focus,input.f:focus{border-color:var(--sky);outline:none}
 input.f{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
@@ -1193,6 +1199,143 @@ model:"Dear Sir or Madam,\n\nI am writing to complain about the cancellation of 
 model:"It is tempting to blame mass tourism for everything that is wrong with the places we love: crowded old towns, soaring rents and the slow disappearance of local shops. Admittedly, these concerns are well founded. In cities such as Venice or Barcelona, the concentration of visitors in a few neighbourhoods has arguably transformed residential areas into open-air museums.\n\nThat said, what is often overlooked is the extent to which entire regions depend on tourism for their survival. In many rural or island communities, it provides employment, funds the preservation of heritage and justifies investment in infrastructure that residents themselves benefit from. Never has travel been so accessible, and this democratisation is, by and large, a positive development.\n\nThe problem, then, is less tourism itself than its mismanagement. Where authorities have introduced visitor caps, seasonal pricing or restrictions on short-term rentals, the pressure on residents tends to ease without a dramatic loss of revenue.\n\nIn conclusion, mass tourism does harm when it is left unregulated, but it would be simplistic to conclude that it does more harm than good. The real question is whether destinations have the political will to shape it rather than merely endure it."}
 ];
 
+/* Added content v2 — appended so existing ids stay stable */
+LESSONS.push(
+{id:"A2-8",lv:"A2",t:"Heures, dates & chiffres",s:"Dire l'heure, une date, un prix sans hésiter.",m:20,b:[
+"#L'heure",
+"=It's ten past seven. It's half past eight. It's quarter to nine.|7 h 10. 8 h 30. 8 h 45.",
+"=The train leaves at half past two in the afternoon.|Le train part à 14 h 30.",
+"*<b>past</b> = après l'heure (ten past seven) • <b>to</b> = avant l'heure (quarter to nine)",
+"!En anglais britannique familier, <b>half eight</b> = 8 h 30 (et pas 7 h 30 comme en allemand).",
+"#Les dates",
+"=My birthday is on the 3rd of May.|Mon anniversaire est le 3 mai (on dit : the third of May).",
+"*first, second, third, fourth, fifth… twentieth, twenty-first, thirty-first",
+"=in 1998 (nineteen ninety-eight) • in 2026 (twenty twenty-six)|Les années se lisent par paires.",
+"#Les nombres et les prix",
+"*13 thir<b>teen</b> / 30 <b>thir</b>ty : l'accent change tout",
+"*1,000 = one thousand (virgule pour les milliers) • 2.5 = two point five (point décimal)",
+"=It costs thirteen pounds fifty.|Ça coûte 13,50 £."],
+q:[
+"mc|What time is it? (8 h 45)|It's quarter to nine|Quarter to = moins le quart.|It's quarter to nine;It's quarter past nine;It's nine less quarter",
+"mc|What time is it? (7 h 30)|It's half past seven|Half past + heure pleine.|It's half past seven;It's half past eight;It's seven and half",
+"mc|My birthday is ___ 3 May.|on|On + date.|in;on;at",
+"mc|«2,500» se lit…|two thousand five hundred|La virgule sépare les milliers.|two point five;two thousand five hundred;two hundred fifty",
+"mc|«3.5 km» se lit…|three point five kilometres|Point décimal en anglais.|three comma five kilometres;three point five kilometres;three and five kilometres",
+"mc|Le 21 décembre : «the ___ of December»|twenty-first|Ordinal : first, second, third, …-first.|twenty-one;twenty-first;twentieth-first",
+"dict||The bus leaves at quarter past six.|Quarter past = et quart.",
+"dict||It costs thirteen pounds fifty.|Thirteen : accent sur -teen.",
+"tr|Je suis né en 1998.|I was born in 1998.|Born : I was born, au passé."]},
+
+{id:"B1-8",lv:"B1",t:"Donner son avis & comparer",s:"Dire ce qu'on pense, nuancer, comparer.",m:20,b:[
+"#Donner son avis",
+"=I think it's a good idea. I don't think it's a good idea.|La négation va sur think, pas sur la suite.",
+"=In my opinion, the north is more beautiful.|À mon avis…",
+"=As far as I'm concerned, it's too expensive.|En ce qui me concerne…",
+"=I agree with you. I don't agree. I'm not sure about that.|D'accord / pas d'accord / pas sûr.",
+"#Comparer",
+"=Bangkok is not as expensive as Zurich.|Bangkok est moins cher que Zurich.",
+"=This hotel is much better than the last one.|Bien meilleur (much / a bit + comparatif).",
+"=My phone is the same as yours.|Le même que le tien.",
+"=It's different from what I expected.|Différent de ce que j'attendais.",
+"!On ne dit pas <i>more better</i> ni <i>very better</i> : <b>much better</b>, <b>a bit better</b>."],
+q:[
+"mc|I ___ it's a good idea.|don't think|La négation va sur think.|think not;don't think;not think",
+"mc|___ my opinion, it's too expensive.|In|In my opinion.|In;On;For",
+"mc|Bangkok is not as expensive ___ Zurich.|as|Not as … as.|than;as;like",
+"mc|This hotel is ___ better than the last one.|much|Much + comparatif.|very;much;more",
+"mc|It's different ___ what I expected.|from|Different from.|of;from;that",
+"mc|My phone is the same ___ yours.|as|The same as.|than;like;as",
+"fix|I am agree with this idea.|I agree with this idea.|Agree est un verbe.",
+"tr|Je ne pense pas que ce soit une bonne idée.|I don't think it's a good idea.;I don't think that's a good idea.;I don't think this is a good idea.;I don't think that it's a good idea.|La négation passe sur think."]},
+
+{id:"B2-10",lv:"B2",t:"Question tags & réponses courtes",s:"…, isn't it? / Yes, I do.",m:20,b:[
+"Le question tag demande une confirmation. Il reprend l'<b>auxiliaire</b> de la phrase, à la forme inverse.",
+"=You're Swiss, aren't you?|Tu es suisse, non ?",
+"=She doesn't eat meat, does she?|Elle ne mange pas de viande, si ?",
+"=They went to Vietnam, didn't they?|Ils sont allés au Vietnam, n'est-ce pas ?",
+"#Les exceptions",
+"=I'm late, aren't I?|I am → aren't I.",
+"=Let's go, shall we?|Let's → shall we.",
+"=Close the door, will you?|Impératif → will you.",
+"!Intonation descendante : tu attends juste une confirmation. Montante : c'est une vraie question.",
+"#Réponses courtes",
+"=«Do you like spicy food?» «Yes, I do.» «Have you finished?» «No, I haven't.»|On répond avec l'auxiliaire, pas juste yes / no."],
+q:[
+"mc|You're Swiss, ___?|aren't you|Phrase positive → tag négatif.|aren't you;isn't it;don't you",
+"mc|She doesn't eat meat, ___?|does she|Phrase négative → tag positif.|doesn't she;does she;is she",
+"mc|They went to Vietnam, ___?|didn't they|Past simple → did.|weren't they;didn't they;haven't they",
+"mc|You've been here before, ___?|haven't you|Present perfect → have.|haven't you;didn't you;aren't you",
+"mc|I'm late, ___?|aren't I|Exception : I am → aren't I.|am not I;aren't I;isn't it",
+"mc|Let's go, ___?|shall we|Let's → shall we.|will we;shall we;don't we",
+"mc|«Do you like spicy food?» «Yes, I ___.»|do|Réponse courte avec l'auxiliaire.|like;do;am",
+"mc|«Have you finished?» «No, I ___.»|haven't|Même auxiliaire que la question.|didn't;haven't;don't"]},
+
+{id:"B2-11",lv:"B2",t:"Anglais britannique & américain",s:"Les mots qui changent de part et d'autre de l'Atlantique.",m:15,b:[
+"T:UK;US;Français","T:flat;apartment;appartement","T:lift;elevator;ascenseur","T:holiday;vacation;vacances","T:queue;line;file d'attente","T:motorway;highway;autoroute","T:petrol;gas;essence","T:mobile;cell phone;portable","T:the bill;the check;l'addition","T:chips;fries;frites","T:crisps;chips;chips","T:rubbish;trash;déchets","T:underground;subway;métro","T:trousers;pants;pantalon",
+"!Étages : aux États-Unis, le <b>first floor</b> est le rez-de-chaussée. Au Royaume-Uni, c'est le <b>ground floor</b>, et le first floor est le 1er étage.",
+"#Orthographe et grammaire",
+"*colour / color • centre / center • travelled / traveled • organise / organize",
+"*Have you got a car? (UK) • Do you have a car? (US, et partout)",
+"*at the weekend (UK) • on the weekend (US)"],
+q:[
+"mc|En anglais américain, « l'ascenseur » se dit…|elevator|UK : lift ; US : elevator.|lift;elevator;escalator",
+"mc|À Londres, on fait la queue : «Please wait in the ___.»|queue|UK : queue ; US : line.|queue;row;tail",
+"mc|Aux États-Unis, « l'addition » se dit…|the check|UK : the bill ; US : the check.|the bill;the check;the note",
+"mc|Un Américain au rez-de-chaussée dit qu'il est au…|first floor|US : first floor = rez-de-chaussée.|ground floor;first floor;zero floor",
+"mc|« Les frites » à New York ?|fries|US : fries ; UK : chips.|chips;fries;crisps",
+"mc|En Angleterre, « pants » désigne…|un sous-vêtement|UK : pants = slip ; trousers = pantalon.|un pantalon;un sous-vêtement;des chaussettes",
+"mc|Orthographe américaine :|color|US : color ; UK : colour.|colour;color;coulor",
+"mc|L'essence, aux États-Unis ?|gas|UK : petrol ; US : gas.|petrol;gas;fuel oil"]},
+
+{id:"C1-9",lv:"C1",t:"Prépositions dépendantes",s:"Responsible for, good at, rely on…",m:20,b:[
+"Certains adjectifs, verbes et noms imposent leur préposition. Elle ne se déduit pas du français : apprends-les en bloc.",
+"#Adjectif + préposition",
+"*interested <b>in</b> • good <b>at</b> • responsible <b>for</b> • afraid <b>of</b> • aware <b>of</b>",
+"*keen <b>on</b> • fed up <b>with</b> • similar <b>to</b> • different <b>from</b>",
+"#Verbe + préposition",
+"*depend <b>on</b> • rely <b>on</b> • focus <b>on</b> • insist <b>on</b> • succeed <b>in</b>",
+"*apologise <b>for</b> • apply <b>for</b> • complain <b>about</b> • consist <b>of</b>",
+"#Nom + préposition",
+"*a reason <b>for</b> • a solution <b>to</b> • an increase <b>in</b> • damage <b>to</b>",
+"=I'm responsible for a team of twelve volunteers.|Je suis responsable d'une équipe de douze bénévoles.",
+"!Après une préposition, le verbe prend -ing : <i>He apologised for being late.</i>"],
+q:[
+"mc|I'm responsible ___ the volunteers.|for|Responsible for.|of;for;about",
+"mc|She's very good ___ languages.|at|Good at.|in;at;on",
+"mc|You can rely ___ me.|on|Rely on.|on;in;at",
+"mc|He apologised ___ being late.|for|Apologise for + -ing.|for;of;about",
+"mc|I'm applying ___ a job in London.|for|Apply for a job.|to;for;at",
+"mc|There has been a sharp increase ___ prices.|in|An increase in.|of;in;at",
+"mc|We need a solution ___ this problem.|to|A solution to.|for;of;to",
+"mc|I'm fed up ___ waiting.|with|Fed up with.|of;with;about",
+"fix|It depends of the budget.|It depends on the budget.|Depend on."]},
+
+{id:"C2-7",lv:"C2",t:"Sous-entendus & euphémismes",s:"Ce que les Britanniques disent… et ce qu'ils veulent dire.",m:20,b:[
+"L'anglais britannique pratique l'<b>understatement</b> : on atténue tout. Comprendre le sous-entendu est une compétence C2.",
+"T:On dit…;On veut souvent dire…","T:Not bad at all.;C'est vraiment bien.","T:Quite good.;Moyen.","T:I'll bear it in mind.;Je n'en ferai probablement rien.","T:With all due respect…;Je ne suis pas du tout d'accord.","T:That's an interesting idea.;Je n'aime pas cette idée.","T:I hear what you say.;Je ne suis pas d'accord.","T:Perhaps you could take another look.;Refais-le.",
+"#Euphémismes courants",
+"*<b>to let someone go</b> : licencier • <b>to be between jobs</b> : être sans emploi",
+"*<b>to pass away</b> : mourir • <b>economical with the truth</b> : mentir par omission",
+"!Ces sens dépendent du ton et du contexte : apprends-les surtout pour comprendre, et utilise-les avec prudence."],
+q:[
+"mc|Un collègue britannique commence par «With all due respect…». En général, il va…|exprimer un désaccord|Formule polie qui annonce un désaccord net.|te faire un compliment;exprimer un désaccord;te remercier",
+"mc|«I'll bear it in mind», après ta proposition, signifie souvent…|qu'il n'en fera probablement rien|Refus poli.|qu'il va l'appliquer tout de suite;qu'il n'en fera probablement rien;qu'il la trouve géniale",
+"mc|«That's an interesting idea» (ton poli, britannique) peut vouloir dire…|que l'idée ne lui plaît pas|Understatement négatif.|que l'idée est brillante;que l'idée ne lui plaît pas;qu'il veut la breveter",
+"mc|«He was let go last month» signifie…|il a été licencié|Let go = euphémisme pour licencier.|il est parti en vacances;il a été licencié;il a été libéré",
+"mc|«She's between jobs» signifie…|elle est sans emploi|Euphémisme.|elle a deux emplois;elle est sans emploi;elle change de bureau",
+"mc|«Not bad at all!» signifie en général…|c'est vraiment bien|Litote positive.|c'est vraiment bien;c'est médiocre;c'est mauvais",
+"mc|«The politician was economical with the truth» signifie…|il a menti par omission|Euphémisme ironique.|il a dit la vérité sans détour;il a menti par omission;il a économisé de l'argent",
+"mc|«Perhaps you could take another look at this» (de ta cheffe) signifie…|il faut refaire ce travail|Suggestion polie = demande ferme.|c'est facultatif;il faut refaire ce travail;c'est parfait"]}
+);
+
+TESTBANK.A2.push("mc|How ___ is this bag? — It's 20 euros.|much|much;many;long","mc|She ___ to work by bus every day.|goes|go;goes;going","mc|What time is it? (7 h 30)|It's half past seven|It's half past seven;It's half past six;It's seven and half");
+TESTBANK.B1.push("mc|I don't think it ___ rain tomorrow.|will|will;won't;is","mc|While I ___ TV, the phone rang.|was watching|watched;was watching;am watching","mc|This is the ___ restaurant in town.|best|better;best;most good");
+TESTBANK.B2.push("mc|You're Swiss, ___?|aren't you|aren't you;don't you;isn't it","mc|He suggested ___ the earlier train.|taking|to take;taking;take","mc|My car is being ___ at the moment.|repaired|repair;repaired;repairing");
+TESTBANK.C1.push("mc|I'm not used to being told what to do, ___ I?|am|aren't;am;do","mc|She's responsible ___ the whole team.|for|of;for;about","mc|___ by the news, he didn't say a word.|Shocked|Shocking;Shocked;Having shocking");
+TESTBANK.C2.push("mc|«With all due respect» usually introduces…|a disagreement|a compliment;a disagreement;an apology","mc|The company had to ___ 200 workers.|let go|let go;let down;let off","mc|She has a real ___ for languages.|flair|flair;flare;flavour");
+
+[["urgent","J'ai besoin d'aide.","I need help."],["urgent","C'est une urgence.","It's an emergency."],["urgent","Appelez une ambulance, s'il vous plaît.","Please call an ambulance."],["urgent","Où est l'hôpital le plus proche ?","Where is the nearest hospital?"],["urgent","Où est la pharmacie la plus proche ?","Where is the nearest pharmacy?"],["urgent","Je ne me sens pas bien.","I don't feel well."],["urgent","Je suis allergique aux arachides.","I'm allergic to peanuts."],["urgent","J'ai perdu mon passeport.","I've lost my passport."],["urgent","On m'a volé mon sac.","My bag has been stolen."],["urgent","Pouvez-vous m'aider à retrouver mon hôtel ?","Could you help me find my hotel?"]].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
+
 /* ================= PARSE ================= */
 const LV=["A2","B1","B2","C1","C2"];
 const ITEMS={};const ORDER=[];const BYLV={A2:[],B1:[],B2:[],C1:[],C2:[]};
@@ -1244,6 +1387,16 @@ function accuracy(){let o=0,k=0;Object.values(S.items).forEach(v=>{o+=v.ok||0;k+
 const curLv=()=>S.level||"A2";
 const lastTest=()=>S.tests.length?S.tests[S.tests.length-1]:null;
 
+/* ================= LOOK ================= */
+const LOOKS=[["blue","Bleu","#0a4fbf"],["white","Blanc","#ffffff"],["dark","Sombre","#0d121c"]];
+let lookSetTheme=false;
+function applyLook(){
+  const l=lsGet("englishFlight.look")||"blue",R=document.documentElement;
+  if(l==="blue"){delete R.dataset.look;if(lookSetTheme){delete R.dataset.theme;lookSetTheme=false;}}
+  else{R.dataset.look="flat";R.dataset.theme=l==="white"?"light":"dark";lookSetTheme=true;}
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",(LOOKS.find(x=>x[0]===l)||LOOKS[0])[2]);
+}
+applyLook();
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1324,9 +1477,9 @@ function routeSvg(pos,lbl){
   const pt=t=>({x:16+t*(W-32),y:58-Math.sin(t*Math.PI)*40});
   let d="",dd="";for(let i=0;i<=60;i++){const t=i/60,p=pt(t);d+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);if(t<=pos)dd+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);}
   const pp=pt(Math.max(.005,Math.min(.995,pos))),pn=pt(Math.min(1,pos+.01)),pb=pt(Math.max(0,pos-.01)),ang=Math.atan2(pn.y-pb.y,pn.x-pb.x)*180/Math.PI;
-  return `<svg class="route" viewBox="0 0 ${W} 78" aria-label="${esc(lbl)}"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-dasharray="5 6"/>${dd?`<path d="${dd}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`:""}
-  ${stops.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="5" fill="${LV.indexOf(s.k)/(LV.length-1)<=pos?"#fff":"#0a4fbf"}" stroke="#fff" stroke-width="2.5"/><text x="${s.x}" y="${s.y+18}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">${s.k}</text>`).join("")}
-  <g transform="translate(${pp.x} ${pp.y-12}) rotate(${ang})"><path d="M-10 0 L10 0 M2 -7 L7 0 L2 7 M-8 -3.5 L-5.5 0 L-8 3.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  return `<svg class="route" viewBox="0 0 ${W} 78" aria-label="${esc(lbl)}"><path d="${d}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="5 6"/>${dd?`<path d="${dd}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`:""}
+  ${stops.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="5" style="fill:${LV.indexOf(s.k)/(LV.length-1)<=pos?"currentColor":"var(--hbg)"}" stroke="currentColor" stroke-width="2.5"/><text x="${s.x}" y="${s.y+18}" fill="currentColor" font-size="11" font-weight="700" text-anchor="middle">${s.k}</text>`).join("")}
+  <g transform="translate(${pp.x} ${pp.y-12}) rotate(${ang})"><path d="M-10 0 L10 0 M2 -7 L7 0 L2 7 M-8 -3.5 L-5.5 0 L-8 3.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 }
 function vHome(m){
   const lv=curLv(),li=LV.indexOf(lv),lvIds=BYLV[lv],frac=lvIds.length?mastered(lvIds)/lvIds.length:0;
@@ -1497,12 +1650,12 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["travel","Voyage"],["social","Social & travail"],["adv","Niveau avancé"]];
+const GROUPS=[["travel","Voyage"],["urgent","Urgences & santé"],["social","Social & travail"],["adv","Niveau avancé"]];
 function vCards(m){
   if(!C||C.end){const t=today();const d=PH.filter(p=>st(p.id)&&st(p.id).d<=t).map(p=>p.id),nw=PH.filter(p=>!st(p.id)).map(p=>p.id);C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases de voyage, de travail et de conversation avancée. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
+    m.innerHTML=`<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases de voyage, d'urgence, de travail et de conversation avancée. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
     <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
     <section class="sec"><h2>Guide de conversation</h2>${GROUPS.map(([g,n])=>`<h3 style="font-size:17px;margin:16px 0 6px;color:var(--sky)">${n}</h3>`+PH.filter(p=>p.g===g).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")).join("")}</section>`;
     return;
@@ -1600,7 +1753,9 @@ function installCard(){if(standalone()||!(deferred||hosted))return "";if(lsGet("
 function vSettings(m){
   loadVoices();
   const pre=S.set.acc.slice(0,2),vs=voices.filter(v=>vl(v).startsWith(pre));
-  m.innerHTML=`<section class="sec"><h2>Profils</h2><p class="mute small">Chaque profil a sa propre progression sur cet appareil. Pratique pour partager une tablette ; sur deux téléphones, chacun a déjà la sienne.</p>
+  const lk=lsGet("englishFlight.look")||"blue";
+  m.innerHTML=`<section class="sec"><h2>Apparence</h2><div class="chips">${LOOKS.map(([k,n])=>`<button class="chip ${k===lk?"on":""}" data-look="${k}">${n}</button>`).join("")}</div><p class="mute small">Le fond blanc ou sombre est plus reposant pour les yeux. Ce réglage vaut pour tous les profils de cet appareil.</p></section>
+  <section class="sec"><h2>Profils</h2><p class="mute small">Chaque profil a sa propre progression sur cet appareil. Pratique pour partager une tablette ; sur deux téléphones, chacun a déjà la sienne.</p>
   <div class="list">${P.list.map(p=>`<button class="row" data-prof="${p.id}"><span class="num ${p.id===P.cur?"done":""}">${esc(p.name.slice(0,2).toUpperCase())}</span><span class="grow"><b>${esc(p.name)}</b><span class="tag">${p.id===P.cur?"Profil actif":"Toucher pour changer"}</span></span></button>`).join("")}</div>
   <label class="f" for="pname">Nom du profil actif</label><input class="f" id="pname" value="${esc((P.list.find(p=>p.id===P.cur)||{}).name||"")}" maxlength="24">
   <div class="acts"><button class="btn ghost sm" data-act="padd">Ajouter un profil</button>${P.list.length>1?`<button class="btn ghost sm" data-act="pdel" id="pdel">Supprimer ce profil</button>`:""}</div></section>
@@ -1634,6 +1789,7 @@ document.addEventListener("click",e=>{
   if(d.rel){startQuiz(LESSON(d.rel).items,LESSON(d.rel).t,"course");return;}
   if(d.read){S.read[d.read]=!S.read[d.read];save();draw();return;}
   if(d.setlv){S.level=d.setlv;save();if(d.start){T=null;hist.length=0;cur={view:"course",arg:d.setlv};}draw();toast("Niveau de travail : "+d.setlv);return;}
+  if(d.look){lsSet("englishFlight.look",d.look);applyLook();draw();return;}
   if(d.opt!==undefined){check(d.opt);return;}
   if(d.topt!==undefined){testAnswer(d.topt);return;}
   if(d.prof){if(d.prof!==P.cur){P.cur=d.prof;saveP();loadState();C=null;T=null;toast("Profil : "+P.list.find(p=>p.id===P.cur).name);}draw();return;}
