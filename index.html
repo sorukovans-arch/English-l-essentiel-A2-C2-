@@ -1501,9 +1501,10 @@ function vHome(m){
   </div>`;
   document.querySelector("main").before(hero);
   const L=LESSONS.filter(l=>l.lv===lv);
+  setTimeout(bindReminder,0);
   const weak={};Object.entries(S.items).forEach(([id,v])=>{const it=ITEMS[id];if(it&&it.L&&v.ko&&v.last===0)weak[it.L]=(weak[it.L]||0)+v.ko;});
   const wl=Object.entries(weak).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  m.innerHTML=`${installCard()}
+  m.innerHTML=`${installCard()}${(S.level||Object.keys(S.items).length)?reminderCard():""}
   <section class="sec"><h2>Niveau ${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <div class="list">${L.map(lessonRow).join("")}</div>
   <div class="acts"><button class="btn sm" data-practice="${lv}">Entraînement ${lv} (15 questions)</button><button class="btn ghost sm" data-course="${lv}">Tous les niveaux</button></div></section>
@@ -1749,6 +1750,25 @@ function installHelp(){
 }
 function installCard(){if(standalone()||!(deferred||hosted))return "";if(lsGet("englishFlight.hideInstall"))return "";return `<div class="note"><b>Installer sur ton téléphone</b>${installHelp()}<button class="btn ghost sm" data-act="hideinst" style="margin-top:8px">Masquer</button></div>`;}
 
+/* ================= REMINDER ================= */
+const APPURL="https://sorukovans-arch.github.io/English-l-essentiel-A2-C2-/";
+const RTIMES=["0700","0800","1230","1800","1900","2000","2100","2200"];
+const fmtT=t=>t.slice(0,2)+" h "+t.slice(2);
+function gcalLink(t){
+  const d=new Date();d.setDate(d.getDate()+1);const ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const end=String(+t.slice(0,2)+(+t.slice(2)+15>=60?1:0)).padStart(2,"0")+String((+t.slice(2)+15)%60).padStart(2,"0");
+  const q=new URLSearchParams({action:"TEMPLATE",text:"English Flight – 15 min d'anglais",dates:`${ymd}T${t}00/${ymd}T${end}00`,recur:"RRULE:FREQ=DAILY",details:"Session du jour : ouvre English Flight. "+APPURL});
+  return "https://calendar.google.com/calendar/render?"+q.toString();
+}
+function reminderHtml(){
+  const t=lsGet("englishFlight.remTime")||"1900";const base=hosted?"":APPURL;
+  return `<p>L'appli ne peut pas envoyer de notifications seule : elle ajoute un rendez-vous quotidien de 15 minutes, avec alarme, dans le calendrier de ton téléphone. Le rappel fonctionne ensuite même sans réseau.</p>
+  <label class="f" for="rtime">Heure du rappel</label><select id="rtime">${RTIMES.map(x=>`<option value="${x}" ${x===t?"selected":""}>${fmtT(x)}</option>`).join("")}</select>
+  <div class="acts"><a class="btn sm" id="rics" href="${base}rappel/rappel-${t}.ics" target="_blank" rel="noopener" data-remset="1">iPhone : Calendrier</a><a class="btn ghost sm" id="rgcal" href="${esc(gcalLink(t))}" target="_blank" rel="noopener" data-remset="1">Android : Google Agenda</a></div>
+  <p class="mute small">iPhone : touche « Ajouter » puis « OK ». Android : choisis ton agenda, puis « Enregistrer ». Le fichier Calendrier fonctionne aussi avec Samsung Calendar. Pour arrêter, supprime l'événement « English Flight » dans ton agenda.</p>`;
+}
+function bindReminder(){const r=$("#rtime");if(!r)return;r.onchange=e=>{lsSet("englishFlight.remTime",e.target.value);const base=hosted?"":APPURL;$("#rics").href=base+"rappel/rappel-"+e.target.value+".ics";$("#rgcal").href=gcalLink(e.target.value);};}
+function reminderCard(){if(lsGet("englishFlight.remDone"))return "";return `<div class="note"><b>Rappel quotidien</b>${reminderHtml()}<button class="btn ghost sm" data-act="hiderem" style="margin-top:8px">Masquer</button></div>`;}
 /* ================= SETTINGS ================= */
 function vSettings(m){
   loadVoices();
@@ -1765,12 +1785,14 @@ function vSettings(m){
   <p class="mute small">${hasTTS?(voices.length?"Les voix marquées « en ligne » ne fonctionnent pas sans connexion.":"Aucune voix anglaise trouvée : installe-en une dans les réglages de synthèse vocale du téléphone."):"Ce navigateur ne propose pas de synthèse vocale."}</p>
   <label class="f" for="rt">Vitesse : <span id="rv">${S.set.rate}</span></label><input type="range" id="rt" min="0.6" max="1.2" step="0.05" value="${S.set.rate}">
   <div class="acts"><button class="btn ghost sm" data-say="I arrived in Bangkok yesterday and took a taxi to my hotel.">Tester la voix</button></div></section>
+  <section class="sec"><h2>Rappel quotidien</h2>${reminderHtml()}</section>
   <section class="sec"><h2>Installer</h2>${installHelp()}</section>
   <section class="sec"><h2>Sauvegarde</h2><p>La progression est stockée dans ce navigateur. Exporte-la pour la garder ou la transférer sur un autre appareil.</p>
   <div class="acts"><button class="btn sm" data-act="export">Copier ma progression</button>${framed?"":`<a class="btn ghost sm" id="dl" download="english-flight-progression.json">Télécharger</a>`}</div>
   <label class="f" for="imp">Importer (colle un export ici)</label><textarea id="imp" style="min-height:90px"></textarea>
   <div class="acts"><button class="btn ghost sm" data-act="import">Importer dans ce profil</button><button class="btn ghost sm" data-act="reset" id="rs">Réinitialiser ce profil</button></div></section>`;
   const dl=$("#dl");if(dl)try{dl.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));}catch(e){dl.remove();}
+  bindReminder();
   $("#acc").onchange=e=>{S.set.acc=e.target.value;S.set.voice="";save();draw();};
   $("#vc").onchange=e=>{S.set.voice=e.target.value;save();};
   $("#rt").oninput=e=>{S.set.rate=+e.target.value;$("#rv").textContent=S.set.rate;save();};
@@ -1780,6 +1802,7 @@ function vSettings(m){
 /* ================= EVENTS ================= */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+  if(d.remset){lsSet("englishFlight.remDone","1");return;}
   if(d.say!==undefined){say(d.say,d.rate?+d.rate:undefined);return;}
   if(d.tab){hist.length=0;if(d.tab==="cards"&&C&&!C.end)C.started=false;if(d.tab==="test"&&T&&T.done)T=null;cur={view:d.tab};draw();return;}
   if(d.course){if(cur.view==="course"){cur.arg=d.course;draw();}else go("course",d.course);return;}
@@ -1805,6 +1828,7 @@ document.addEventListener("click",e=>{
   else if(a==="cok"||a==="cko"){grade(C.ids[C.i],a==="cok");if(a==="cok")C.ok++;C.i++;C.show=false;draw();}
   else if(a==="timer"){if(tId){stopTimer();t.textContent="Reprendre";return;}if(tLeft<=0)tLeft=60;t.textContent="Pause";tId=setInterval(()=>{tLeft--;const el=$("#tm");if(!el){stopTimer();return;}el.textContent=Math.floor(tLeft/60)+":"+String(tLeft%60).padStart(2,"0");if(tLeft<=0){stopTimer();$("#tb").textContent="Recommencer";toast("60 secondes : c'est fini. Recommence sans regarder tes notes.");}},1000);}
   else if(a==="install"){if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;draw();});}}
+  else if(a==="hiderem"){lsSet("englishFlight.remDone","1");draw();}
   else if(a==="hideinst"){lsSet("englishFlight.hideInstall","1");draw();}
   else if(a==="export"){const s=JSON.stringify(S);if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>toast("Progression copiée."),()=>{$("#imp").value=s;toast("Copie refusée : le texte est dans le champ ci-dessous.");});else{$("#imp").value=s;toast("Copie le texte du champ ci-dessous.");}}
   else if(a==="import"){try{const o=JSON.parse($("#imp").value);if(!o||typeof o.items!=="object")throw 0;S=Object.assign(clone(DEF),o);S.set=Object.assign({},DEF.set,o.set||{});if(typeof S.prod!=="object"||!S.prod)S.prod={};save();toast("Progression importée.");draw();}catch(err){toast("Ce texte n'est pas un export valide.");}}

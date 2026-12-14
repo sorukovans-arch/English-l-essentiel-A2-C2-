@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//English Flight//Rappel//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:english-flight-rappel-2000@sorukovans-arch.github.io
+DTSTAMP:20261214T000000Z
+DTSTART:20261215T200000
+DTEND:20261215T201500
+RRULE:FREQ=DAILY
+SUMMARY:English Flight – 15 min d'anglais
+DESCRIPTION:Session du jour : ouvre English Flight. https://sorukovans-arch.github.io/English-l-essentiel-A2-C2-/
+URL:https://sorukovans-arch.github.io/English-l-essentiel-A2-C2-/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:C'est l'heure de ta session d'anglais
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
