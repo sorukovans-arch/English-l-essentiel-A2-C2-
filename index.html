@@ -1407,6 +1407,30 @@ TESTBANK.C2.push("mc|«With all due respect» usually introduces…|a disagreeme
 ["daily","Je ne fais que regarder, merci.","I'm just looking, thanks."]
 ].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
 
+/* v4 : business, vente & conseil */
+[
+["biz","Merci de prendre le temps de me recevoir.","Thank you for taking the time to meet me."],
+["biz","Pouvez-vous me présenter votre activité ?","Could you tell me about your business?"],
+["biz","Quel est votre principal besoin ?","What's your main need?"],
+["biz","Quel budget avez-vous prévu ?","What budget do you have in mind?"],
+["biz","Voici ce que je vous propose.","Here's what I suggest."],
+["biz","Cette solution vous fera gagner du temps.","This solution will save you time."],
+["biz","Je vous envoie un devis d'ici vendredi.","I'll send you a quote by Friday."],
+["biz","Le prix comprend l'installation.","The price includes installation."],
+["biz","Pouvez-vous faire un geste sur le prix ?","Is there any flexibility on the price?"],
+["biz","C'est notre meilleure offre.","That's our best offer."],
+["biz","Quelles sont les conditions de paiement ?","What are the payment terms?"],
+["biz","Nous pouvons commencer dès la semaine prochaine.","We can start as early as next week."],
+["biz","Qui prend la décision finale ?","Who makes the final decision?"],
+["biz","Je comprends votre hésitation.","I understand your hesitation."],
+["biz","Avez-vous d'autres questions ?","Do you have any other questions?"],
+["biz","Je vous recontacte la semaine prochaine.","I'll follow up with you next week."],
+["biz","Nous sommes d'accord sur les grandes lignes.","We agree on the main points."],
+["biz","Mettons-nous d'accord sur les prochaines étapes.","Let's agree on the next steps."],
+["biz","Je vous conseille de commencer petit.","I'd advise you to start small."],
+["biz","Ravi de faire affaire avec vous.","It's a pleasure doing business with you."]
+].forEach(p=>PH.push({id:"C"+(PH.length+1),g:p[0],fr:p[1],en:p[2]}));
+
 const BC="https://learnenglish.britishcouncil.org/free-resources/";
 const RES={
 A2:[["LearnEnglish · Lecture A2","Textes courts avec exercices (British Council).",BC+"reading/a2"],["LearnEnglish · Écoute A2","Dialogues du quotidien avec transcription.",BC+"listening/a2"],["Vocabulaire A1–A2","Exercices de vocabulaire illustrés.",BC+"vocabulary/a1-a2"],["Story zone","Histoires courtes, section A2/B1.",BC+"general/story-zone"]],
@@ -1790,13 +1814,13 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["travel","✈️ Voyage"],["daily","🛍️ Services & quotidien"],["urgent","🚑 Urgences & santé"],["conv","☕ Conversation"],["social","🙋 Parler de soi"],["work","💼 Au travail"],["admin","📄 Démarches & juridique"],["adv","🎓 Niveau avancé"]];
+const GROUPS=[["travel","✈️ Voyage"],["daily","🛍️ Services & quotidien"],["urgent","🚑 Urgences & santé"],["conv","☕ Conversation"],["social","🙋 Parler de soi"],["work","💼 Au travail"],["biz","🤝 Business, vente & conseil"],["admin","📄 Démarches & juridique"],["adv","🎓 Niveau avancé"]];
 let PHG="travel";
 function vCards(m){
   if(!C||C.end){const t=today();const all=PH.map(p=>p.id).concat(S.words.map(w=>w.id));const d=all.filter(id=>st(id)&&st(id).d<=t),nw=all.filter(id=>!st(id));C={ids:shuffle(d).concat(nw).slice(0,12),i:0,show:false,ok:0,end:false,started:false};}
   if(!C.started){
     const ms=mastered(PH.map(p=>p.id));
-    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases classées par thème : voyage, quotidien, urgences, conversation, travail, démarches. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
+    m.innerHTML=`${toolChips()}<section class="sec"><h2>Phrases utiles</h2><p>${PH.length} phrases classées par thème : voyage, quotidien, urgences, conversation, travail, business, démarches. Lis le français, dis la phrase en anglais à voix haute, puis vérifie.</p><p class="tag">${ms}/${PH.length} retenues · ${C.ids.length} prévues aujourd'hui</p>
     <div class="acts">${C.ids.length?`<button class="btn acc" data-act="cstart">Commencer (${C.ids.length})</button>`:`<span class="mute">Rien à revoir aujourd'hui.</span>`}</div></section>
     <section class="sec"><h2>Par thème</h2><div class="chips">${GROUPS.map(([g,n])=>`<button class="chip ${g===PHG?"on":""}" data-phg="${g}">${n}</button>`).join("")}</div>
     ${PH.filter(p=>p.g===PHG).map(p=>`<div class="ex"><div class="t"><div class="en">${esc(p.en)}</div><div class="fr">${esc(p.fr)}</div></div>${spk(p.en)}</div>`).join("")}
