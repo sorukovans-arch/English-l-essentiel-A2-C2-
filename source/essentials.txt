@@ -1,0 +1,136 @@
+l'aéroport|the airport
+le vol|the flight
+la carte d'embarquement|the boarding pass
+l'embarquement|boarding
+la porte d'embarquement|the gate
+l'enregistrement|check-in
+le bagage à main|hand luggage / carry-on
+le bagage en soute|checked luggage
+les bagages|luggage (indénombrable) / bags
+la valise|the suitcase
+l'escale|the layover / stopover
+la correspondance|the connecting flight / connection
+retardé|delayed
+annulé|cancelled
+le siège côté couloir|the aisle seat
+le siège côté hublot|the window seat
+le passeport|the passport
+le visa|the visa
+la douane|customs
+le contrôle de sécurité|security check
+l'atterrissage|landing
+le décollage|take-off
+atterrir|to land
+décoller|to take off
+la réservation|the booking / reservation
+réserver|to book
+l'hôtel|the hotel
+la chambre|the room
+la clé|the key
+le petit-déjeuner|breakfast
+la climatisation|air conditioning
+le matelas|the mattress
+l'oreiller|the pillow
+la serviette|the towel
+la réception|reception / the front desk
+le reçu|the receipt
+l'addition|the bill (UK) / the check (US)
+le pourboire|the tip
+la monnaie|change (pièces) / currency
+le distributeur|the cash machine / ATM
+payer par carte|to pay by card
+en espèces|in cash
+combien ça coûte ?|how much is it?
+cher|expensive
+bon marché|cheap
+la gare|the train station
+le quai|the platform
+l'arrêt de bus|the bus stop
+le billet|the ticket
+un aller simple|a one-way ticket (US) / a single (UK)
+un aller-retour|a return ticket (UK) / a round trip (US)
+louer|to rent / to hire
+la location de voiture|car hire / car rental
+le permis de conduire|the driving licence
+l'essence|petrol (UK) / gas (US)
+l'embouteillage|the traffic jam
+la plage|the beach
+la randonnée|the hike / hiking
+le coucher de soleil|the sunset
+le lever de soleil|the sunrise
+la carte SIM|the SIM card
+le chargeur|the charger
+la prise électrique|the plug / socket
+le mot de passe|the password
+le wifi|the Wi-Fi
+la pharmacie|the pharmacy / chemist's (UK)
+le médecin|the doctor
+l'hôpital|the hospital
+une ordonnance|a prescription
+j'ai mal à la tête|I have a headache
+la crème solaire|sunscreen
+la piqûre de moustique|the mosquito bite
+le travail|work / the job
+le poste|the position / the job
+l'entretien d'embauche|the job interview
+le CV|the CV (UK) / the résumé (US)
+la lettre de motivation|the cover letter
+le salaire|the salary
+l'employeur|the employer
+le collègue|the colleague
+le chef / la cheffe|the boss / the manager
+la réunion|the meeting
+l'équipe|the team
+le bénévole|the volunteer
+le délai|the deadline
+le planning|the schedule
+l'horaire|the timetable / working hours
+les heures supplémentaires|overtime
+le congé|leave / time off
+démissionner|to resign / to quit
+embaucher|to hire
+licencier|to dismiss / to lay off / to let go
+la formation|training
+l'expérience|experience (indénombrable)
+les compétences|skills
+gérer|to manage / to handle
+organiser|to organise
+coordonner|to coordinate
+la sécurité|safety (protection) / security (contre la malveillance)
+les secours|emergency services / first aid
+l'urgence|the emergency
+le premier secours|first aid
+la foule|the crowd
+l'événement|the event
+le festival|the festival
+la scène|the stage
+le site|the site / venue
+le montage|the set-up / build
+le démontage|the take-down / breakdown
+actuellement|currently / at the moment
+en fait|actually
+éventuellement|possibly
+finalement|eventually / in the end
+assister à|to attend
+attendre|to wait (for)
+rester|to stay
+se souvenir|to remember
+rappeler (téléphone)|to call back
+rappeler (à quelqu'un)|to remind
+la librairie|the bookshop (library = bibliothèque)
+sensible|sensitive (sensible = raisonnable)
+la monnaie (rendue)|the change
+prévoir|to plan / to expect
+profiter de|to enjoy / to make the most of
+avoir hâte|to look forward to (+ -ing)
+avoir l'habitude de|to be used to (+ -ing)
+d'accord|OK / I agree
+ça dépend|it depends
+peut-être|maybe / perhaps
+bien sûr|of course
+pas de souci|no worries / no problem
+désolé|sorry
+excusez-moi|excuse me
+s'il vous plaît|please
+merci beaucoup|thank you very much
+de rien|you're welcome

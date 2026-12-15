@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(165deg,#1366e8 0%,#0a4fbf 45%,#06327f 100%);color:#fff}
+.abs{position:absolute}
+#route{left:0;top:0;width:1080px;height:1920px}
+.cloud{position:absolute;background:rgba(255,255,255,.08);border-radius:999px}
+#icon{width:300px;height:300px;left:390px;top:640px;border-radius:68px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#title{left:0;width:1080px;top:1000px;text-align:center;font-size:118px;font-weight:800;letter-spacing:-3px}
+#tag{left:0;width:1080px;top:1150px;text-align:center;font-size:48px;font-weight:500;opacity:.92}
+#big{left:80px;width:920px;top:300px;font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-2.5px}
+#big em{font-style:normal;color:#ffd166}
+.card{left:90px;width:900px;height:190px;border-radius:40px;background:#fff;color:#13203a;display:flex;align-items:center;gap:36px;padding:0 48px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.card .e{font-size:84px;width:110px;text-align:center}
+.card b{display:block;font-size:52px;font-weight:800;letter-spacing:-1px}
+.card small{display:block;font-size:34px;color:#5a6680;margin-top:4px}
+#phone{left:220px;top:560px;width:640px;height:1338px;border-radius:84px;background:#0d121c;padding:20px;box-shadow:0 50px 120px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.18) inset}
+#screen{position:relative;width:600px;height:1298px;border-radius:66px;overflow:hidden;background:#fff}
+#screen img{position:absolute;left:0;top:0;width:600px;height:1298px}
+#notch{position:absolute;left:286px;top:10px;width:28px;height:28px;border-radius:50%;background:#0d121c;z-index:9}
+#cap{left:80px;width:920px;top:130px}
+#step{display:inline-flex;align-items:center;gap:18px;background:#ff4f2b;color:#fff;font-weight:800;font-size:38px;padding:14px 30px;border-radius:999px}
+#capt{font-size:84px;font-weight:800;letter-spacing:-2px;margin-top:26px;line-height:1.05}
+#caps{font-size:42px;font-weight:500;opacity:.9;margin-top:16px;line-height:1.25}
+#chips{left:80px;top:470px;display:flex;gap:14px}
+.chip{width:110px;height:66px;border-radius:999px;border:3px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px}
+#tap{width:120px;height:120px;border-radius:50%;border:8px solid #ff4f2b;opacity:0}
+#check{width:210px;height:210px;border-radius:50%;background:#11804f;color:#fff;font-size:130px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.wave{position:absolute;border:6px solid #ffd166;border-radius:50%;opacity:0}
+#badge{display:flex;align-items:center;justify-content:center;width:220px;height:220px;border-radius:50%;background:#ffd166;color:#13203a;text-align:center;font-weight:900;font-size:40px;line-height:1.05;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#outro{left:0;top:0;width:1080px;height:1920px}
+#oicon{left:420px;top:250px;width:240px;height:240px;border-radius:56px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#otitle{left:0;width:1080px;top:540px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-3px}
+#opills{left:0;width:1080px;top:700px;display:flex;justify-content:center;gap:18px}
+.pill{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:16px 30px;font-size:36px;font-weight:700}
+#octa{left:90px;width:900px;top:880px;border-radius:44px;background:#fff;color:#13203a;padding:52px 50px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#octa h3{font-size:58px;font-weight:800;letter-spacing:-1.5px}
+#octa .st{display:flex;gap:24px;align-items:center;margin-top:30px;font-size:40px;font-weight:600}
+#octa .n{flex:0 0 66px;height:66px;border-radius:50%;background:#0a4fbf;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:36px}
+#ourl{left:90px;width:900px;top:1500px;text-align:center;font-size:34px;font-weight:700;background:rgba(0,0,0,.22);border-radius:26px;padding:26px 20px;word-break:break-all;line-height:1.3}
+#ofoot{left:0;width:1080px;top:1700px;text-align:center;font-size:36px;opacity:.85}
+</style></head>
+<body><div id="v">
+<svg id="route" class="abs" viewBox="0 0 1080 1920"><path id="rp" d="M -60 1560 C 240 1380, 420 1500, 600 1300 S 900 980, 1160 860" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" stroke-dasharray="18 20" stroke-linecap="round"/></svg>
+<div class="cloud" id="c1" style="width:420px;height:120px;left:-60px;top:260px"></div>
+<div class="cloud" id="c2" style="width:320px;height:96px;left:760px;top:470px"></div>
+<div class="cloud" id="c3" style="width:520px;height:140px;left:600px;top:1680px"></div>
+
+<!-- intro -->
+<img id="icon" class="abs" src="icon-512.png">
+<div id="title" class="abs">English Flight</div>
+<div id="tag" class="abs">L'anglais, expliqué en français</div>
+
+<!-- promesses -->
+<div id="big" class="abs">Apprendre l'anglais…<br><em>même hors ligne</em> 📶</div>
+<div class="card abs" id="k1" style="top:760px"><span class="e">🎁</span><span><b>100 % gratuit</b><small>Sans pub, sans inscription</small></span></div>
+<div class="card abs" id="k2" style="top:990px"><span class="e">✈️</span><span><b>Fonctionne hors ligne</b><small>Train, bus, avion…</small></span></div>
+<div class="card abs" id="k3" style="top:1220px"><span class="e">🇫🇷</span><span><b>Pensée pour les francophones</b><small>De débutant (A1) à expert (C2)</small></span></div>
+
+<!-- démo -->
+<div id="cap" class="abs"><span id="step">1</span><div id="capt"></div><div id="caps"></div></div>
+<div id="chips" class="abs"><span class="chip">A1</span><span class="chip">A2</span><span class="chip">B1</span><span class="chip">B2</span><span class="chip">C1</span><span class="chip">C2</span></div>
+<div id="phone" class="abs"><div id="screen"><div id="notch"></div>
+<img id="s0" src="shots/home.jpg"><img id="s1" src="shots/lesson.jpg"><img id="s2" src="shots/quiz.jpg"><img id="s3" src="shots/read.jpg"><img id="s4" src="shots/tools.jpg">
+</div></div>
+<div id="tap" class="abs"></div>
+<div id="check" class="abs">✓</div>
+<div id="waves" class="abs" style="left:0;top:0"><div class="wave" id="w1"></div><div class="wave" id="w2"></div><div class="wave" id="w3"></div></div>
+<div id="badge" class="abs"></div>
+
+<!-- outro -->
+<div id="outro" class="abs">
+<img id="oicon" class="abs" src="icon-512.png">
+<div id="otitle" class="abs">English Flight</div>
+<div id="opills" class="abs"><span class="pill">Gratuit</span><span class="pill">Hors ligne</span><span class="pill">A1 → C2</span></div>
+<div id="octa" class="abs"><h3>Installe-la en 30 secondes</h3>
+<div class="st"><span class="n">1</span>Ouvre le lien sur ton téléphone</div>
+<div class="st"><span class="n">2</span>« Ajouter à l'écran d'accueil »</div>
+<div class="st"><span class="n">3</span>C'est parti, même sans réseau ✈️</div></div>
+<div id="ourl" class="abs">sorukovans-arch.github.io/<br>English-l-essentiel-A2-C2-</div>
+<div id="ofoot" class="abs">Une appli indépendante, faite avec soin 💙</div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);              // ease out
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const win=(t,a,b,fi=.4,fo=.4)=>Math.min(eo(lin(t,a,a+fi)),1-eio(lin(t,b-fo,b)));
+function S(id,o){const e=$(id);if(o.o!==undefined)e.style.opacity=o.o;e.style.transform=`translate(${o.x||0}px,${o.y||0}px) scale(${o.s===undefined?1:o.s}) rotate(${o.r||0}deg)`;if(o.v!==undefined)e.style.visibility=o.v?"visible":"hidden";}
+const P=$("rp"),PL=P.getTotalLength();
+const STEPS=[
+ [9.0,14.5,"1","Fais le test de niveau","10 minutes pour savoir où commencer, de A1 à C2."],
+ [14.5,19.5,"2","Des leçons claires","76 leçons expliquées simplement, avec un mémo à retenir."],
+ [19.5,24.5,"3","Entraîne-toi","688 exercices corrigés : touche la bonne réponse ou écris-la."],
+ [24.5,29.5,"4","Lis et écoute","24 textes et dialogues lus à voix haute, avec traduction."],
+ [29.5,33.6,"+","Et des outils","Dictionnaire hors ligne, phrases utiles, rappel quotidien."]];
+function render(t){
+  // background drift
+  S("c1",{x:(t*14)%1300-100});S("c2",{x:-(t*10)%1200});S("c3",{x:-(t*8)%1300});
+  const rd=eo(lin(t,0.2,3.2));P.style.strokeDashoffset=0;P.setAttribute("stroke-dasharray",`18 20`);
+  $("route").style.clipPath=`inset(0 ${100-rd*100}% 0 0)`;$("route").style.opacity=t<33.6?(t<9?1:0.5):0.8;
+  // ---- intro 0–4.6
+  const ii=lin(t,0,1.4);const along=P.getPointAtLength(PL*eo(lin(t,0,2.2))*0.62);
+  if(t<2.2){S("icon",{x:along.x-540,y:along.y-790,s:.35+.65*eo(ii),r:-12*(1-eo(ii)),o:cl(t/0.3)});}
+  else{const f=eo(lin(t,2.2,2.9));const p=P.getPointAtLength(PL*0.62);S("icon",{x:(p.x-540)*(1-f),y:(p.y-790)*(1-f),s:1,o:1-eio(lin(t,4.0,4.6))});}
+  S("title",{y:60*(1-eo(lin(t,2.5,3.2))),o:win(t,2.5,4.6,.6,.5)});
+  S("tag",{y:50*(1-eo(lin(t,2.9,3.6))),o:win(t,2.9,4.6,.6,.5)});
+  // ---- promesses 4.6–9.0
+  S("big",{y:70*(1-eo(lin(t,4.7,5.3))),o:win(t,4.7,9.0,.5,.45)});
+  [["k1",5.4],["k2",6.0],["k3",6.6]].forEach(([k,a])=>{const p=lin(t,a,a+.55);S(k,{x:-1100*(1-eo(p)),s:.9+.1*back(cl(p)),o:Math.min(cl(p*3),1-eio(lin(t,8.55,9.0)))});});
+  // ---- démo 9.0–33.6
+  const inD=t>=8.8&&t<34.4;
+  const ph=eo(lin(t,9.0,9.9)),out=eio(lin(t,33.5,34.3));
+  S("phone",{y:1500*(1-ph)+1600*out,o:inD?1:0,r:4*(1-ph)});
+  let si=-1;STEPS.forEach((s,i)=>{if(t>=s[0])si=i;});
+  const scr=["s0","s1","s2","s3","s4"];
+  scr.forEach((id,i)=>{const a=STEPS[i][0];const f=i===0?1:eo(lin(t,a-0.1,a+0.4));const sc=1+0.04*lin(t,a,STEPS[i][1]);S(id,{o:i<=si?f:0,s:sc,y:-20*lin(t,a,STEPS[i][1])});$(id).style.transformOrigin="50% 0";$(id).style.zIndex=i;});
+  if(si>=0&&inD){const s=STEPS[si];$("step").textContent=s[2]==="+"?"+ Bonus":"Étape "+s[2];$("capt").textContent=s[3];$("caps").textContent=s[4];
+    const a=s[0],p=eo(lin(t,a,a+.45));S("cap",{x:-60*(1-p),o:Math.min(cl(p*1.4),1-eio(lin(t,s[1]-.3,s[1])))});}
+  else S("cap",{o:0});
+  // chips (test)
+  const cp=win(t,9.6,14.4,.4,.3);S("chips",{o:cp,y:0});
+  document.querySelectorAll(".chip").forEach((c,i)=>{const on=t>10.6+i*.45&&t<14.5;c.style.background=on?["#0891b2","#12a37f","#2f7cf6","#7b5cff","#f08a00","#e0457b"][i]:"transparent";c.style.borderColor=on?"transparent":"rgba(255,255,255,.55)";c.style.transform=`scale(${on?1+.12*Math.max(0,1-(t-(10.6+i*.45))*4):1})`;});
+  // quiz: tap + check
+  const tp=lin(t,20.5,21.2);S("tap",{x:621,y:905,s:.4+tp*1.2,o:t>20.5&&t<21.3?1-tp:0});$("tap").style.left="0px";$("tap").style.top="0px";
+  const ck=lin(t,21.2,21.7);S("check",{x:770,y:1210,s:t>21.2&&t<24.4?back(ck):0,o:t>21.2&&t<24.4?1-eio(lin(t,24.0,24.4)):0});$("check").style.left="0px";$("check").style.top="0px";
+  // sound waves (reader)
+  ["w1","w2","w3"].forEach((w,i)=>{const e=$(w);const ph2=((t-25.2+i*.45)%1.35)/1.35;const on=t>25.2&&t<29.3;const r=60+ph2*190;e.style.left=(380-r)+"px";e.style.top=(975-r)+"px";e.style.width=e.style.height=2*r+"px";e.style.opacity=on&&ph2>=0?(1-ph2)*.9:0;});
+  // badges (lessons/exercises)
+  const bd=[[15.2,19.2,"76<br>leçons"],[20.0,24.2,"688<br>exercices"],[25.0,29.2,"24<br>textes"]];
+  let bshow=null;bd.forEach(b=>{if(t>=b[0]&&t<b[1])bshow=b;});
+  if(bshow){$("badge").innerHTML=bshow[2];const p=lin(t,bshow[0],bshow[0]+.5);S("badge",{x:60,y:1380,s:back(p),r:-8,o:1-eio(lin(t,bshow[1]-.3,bshow[1]))});$("badge").style.left="0px";$("badge").style.top="0px";}else S("badge",{o:0});
+  // ---- outro 33.8–39
+  const oo=t>=33.8;$("outro").style.opacity=oo?1:0;
+  S("oicon",{s:back(lin(t,33.9,34.5)),o:cl((t-33.9)*3)});
+  S("otitle",{y:50*(1-eo(lin(t,34.2,34.8))),o:eo(lin(t,34.2,34.8))});
+  S("opills",{y:40*(1-eo(lin(t,34.6,35.2))),o:eo(lin(t,34.6,35.2))});
+  S("octa",{y:120*(1-eo(lin(t,35.0,35.7))),o:eo(lin(t,35.0,35.7))});
+  document.querySelectorAll("#octa .st").forEach((e,i)=>{const p=eo(lin(t,35.5+i*.35,35.9+i*.35));e.style.opacity=p;e.style.transform=`translateX(${-40*(1-p)}px)`;});
+  S("ourl",{o:eo(lin(t,36.6,37.1)),s:1+.03*Math.sin(Math.max(0,t-37.2)*3)});
+  S("ofoot",{o:eo(lin(t,37.2,37.8))});
+  // fade to blue at very end
+  $("v").style.opacity=1-lin(t,39.3,40);document.body.style.background="#06327f";
+}
+window.render=render;render(0);
+</script></body></html>

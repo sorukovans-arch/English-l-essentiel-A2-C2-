@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+source/video/*.mp4
+source/video/*.wav
+source/video/list.txt
+.DS_Store
