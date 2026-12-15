@@ -28,7 +28,7 @@ const LVINFO=id=>LEVELS.find(l=>l.id===id);
 
 /* ================= PROFILES & STATE ================= */
 const PKEY="englishFlight.profiles";
-const DEF={items:{},days:[],best:{},read:{},level:null,tests:[],prod:{},oral:"",words:[],set:{acc:"en-GB",rate:0.95,voice:""}};
+const DEF={items:{},days:[],best:{},games:{},exams:[],read:{},level:null,tests:[],prod:{},oral:"",words:[],set:{acc:"en-GB",rate:0.95,voice:""}};
 let P,S,saveOk=true;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -199,7 +199,7 @@ function toolsBox(){
   const T4=[["dict","📖","Dictionnaire","Traduire un mot","#2f7cf6"],["phr","💬","Phrases & mots","Par situation","#12a37f"],["mine","⭐","Mon carnet",S.words.length?S.words.length+" mot"+(S.words.length>1?"s":"")+" à revoir":"Tes mots à revoir","#f08a00"],["num","🔢","Nombres & heures","Traduire un chiffre","#0891b2"],["res","🎧","Ressources","Liens (en ligne)","#7b5cff"]];
   return `<section class="sec"><h2>Boîte à outils</h2>
   <form id="hs" role="search"><input class="f" id="hsq" type="search" placeholder="🔎 Chercher un mot (FR ou EN)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher dans le dictionnaire"></form>
-  <div class="tgrid"><button class="tile" style="--lv:#e0457b" data-go="reads"><span class="e">📚</span><b>Lire & écouter</b><small>Textes hors ligne</small></button>${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
+  <div class="tgrid"><button class="tile" style="--lv:#e0457b" data-go="reads"><span class="e">📚</span><b>Lire & écouter</b><small>Textes hors ligne</small></button><button class="tile" style="--lv:#0d9488" data-tab="cards" data-tool="verbs"><span class="e">🔁</span><b>Verbes</b><small>Conjugueur</small></button><button class="tile" style="--lv:#db2777" data-tab="cards" data-tool="games"><span class="e">🎮</span><b>Jeux</b><small>Phrases, dictée</small></button>${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
 }
 function lessonRow(l){const ids=l.items,n=okCount(ids),done=lessonDone(l);return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${done?"done":""}">${done?"✓":icoOf(l)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${isRead(l)?(l.dk==="d"?"💬 Dialogue · ":"📄 Texte · "):""}${done?"✅ Terminé"+(isRead(l)?"":"e"):n?`${n}/${ids.length} réussies`:`${ids.length} questions`} · ${l.m} min</span><span class="bar"><i style="width:${100*n/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
@@ -475,6 +475,7 @@ function quizEnd(m,Q){
   if(Q.title==="Session du jour"||tot>=10)tick("s",true);
   const L=Q.lesson&&LESSON(Q.lesson),done=L&&lessonDone(L),nx=L&&nextOf(L),rd=isRead(L);
   m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div style="font-size:52px;line-height:1.1">${done?"✅":n===tot?"🏆":n/tot>=.7?"🎉":"💪"}</div><div class="score">${n}/${tot}</div>
+  ${Q.exam?examVerdict(Q,n,tot,wrong):""}
   ${L?`<p><b>${done?(rd?"Texte terminé ! Il est coché dans « Lire & écouter ».":"Leçon terminée ! Elle est cochée dans tes cours."):`${okCount(L.items)}/${L.items.length} questions réussies. Refais les erreurs pour ${rd?"terminer ce texte":"terminer la leçon"}.`}</b></p>`:""}
   <p>${rd&&n===tot?"Sans faute : tu as tout compris. Réécoute le texte demain sans le lire pour progresser encore.":n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour bien les ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
   ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it),fr=frOf(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div>${fr&&fr!==it.q?`<div class="fr">🇫🇷 ${esc(fr)}</div>`:""}</div>${s?spk(s):""}</div>`;}).join("")}`:""}
@@ -492,6 +493,7 @@ function vTest(m){
     <div class="note"><b>Avant de commencer</b>Entre 6 et 36 questions, 5 à 15 minutes. Mets le son pour les questions d'écoute. Si tu ne sais pas, touche « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste.</div>
     <div class="acts"><button class="btn acc" data-act="tstart">Commencer le test</button></div>
     <p class="mute small">C'est une estimation pour choisir ton point de départ, pas une certification CECR officielle. L'expression orale et écrite n'est pas évaluée ici.</p></section>
+    ${examBox()}
     ${hist2.length?`<section class="sec"><h2>Historique</h2><div class="list">${hist2.map(t=>`<div class="row"><span class="num done">${t.level}</span><span class="grow"><b>Niveau ${t.level}</b><span class="tag">${fmtDate(t.date)} · ${Object.entries(t.scores).map(([k,v])=>k+" "+v+"/"+PER).join(" · ")}</span></span></div>`).join("")}</div></section>`:""}`;
     return;
   }
@@ -531,7 +533,7 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["basics","🌱","Les bases","Mots du quotidien pour débuter (A1)","#0891b2","s"],["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
+const GROUPS=[["basics","🌱","Les bases","Mots du quotidien pour débuter (A1)","#0891b2","s"],["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["home","🏠","Logement & maison","Louer, réparer, déménager, voisins","#0f766e","s"],["food","🍳","Cuisine & courses","Supermarché, recettes, goûts","#ea580c","s"],["nature","🌦️","Météo & nature","Temps qu'il fait, paysages, randonnée","#0284c7","s"],["feel","😊","Émotions & caractère","Dire ce qu'on ressent, décrire quelqu'un","#c026d3","s"],["tech","💻","Numérique","Téléphone, ordinateur, internet","#4f46e5","s"],["sport","⚽","Sport & loisirs","Matchs, salle de sport, passe-temps","#16a34a","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
 let PHG=null;let REG=lsGet("englishFlight.reg")||"s";
 const sayEn=e=>e.split(" / ")[0].replace(/\s*\([^)]*\)/g,"").trim();
 function vCards(m){
@@ -568,9 +570,9 @@ function vCards(m){
 
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
-function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["num","🔢","Nombres"],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
+function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["verbs","🔁","Verbes"],["games","🎮","Jeux"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["num","🔢","Nombres"],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
 function howto(steps){return `<div class="how">${steps.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join("")}</div>`;}
-function vTools(m){if(TOOL==="num")return vNum(m);if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
+function vTools(m){if(TOOL==="verbs")return vVerbs(m);if(TOOL==="games")return vGames(m);if(TOOL==="num")return vNum(m);if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
 const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
 let DICT=null,dictErr=false,dq="",dqT=null;

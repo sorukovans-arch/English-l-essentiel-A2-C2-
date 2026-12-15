@@ -6,8 +6,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 src=HERE/'src'; dist=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else HERE.parent
 dist.mkdir(parents=True,exist_ok=True)
-data='\n'.join((src/f).read_text() for f in ['data_a2b1.js','data_b2.js','data_c.js','data_test.js','data_more.js','data_vocab.js','data_casual.js','data_res.js','data_a1.js','data_trans.js','data_extra.js','data_read.js'])
-app=(src/'app.js').read_text()
+data='\n'.join((src/f).read_text() for f in ['data_a2b1.js','data_b2.js','data_c.js','data_test.js','data_more.js','data_vocab.js','data_casual.js','data_res.js','data_a1.js','data_trans.js','data_extra.js','data_read.js','data_read2.js','data_verbs.js','data_vocab2.js'])
+app=(src/'app.js').read_text()+'\n'+(src/'tools.js').read_text()
 html=(src/'shell.html').read_text().replace('/*DATA*/',data).replace('/*APP*/',app)
 (dist/'index.html').write_text(html)
 ver=time.strftime('%Y%m%d%H%M')
@@ -24,7 +24,7 @@ self.addEventListener("fetch",e=>{
 });
 """ % ver)
 (dist/'manifest.webmanifest').write_text(json.dumps({
- "name":"English Flight","short_name":"English Flight","description":"Apprendre l'anglais de A2 à C2, hors ligne, avec test de niveau.",
+ "name":"English Flight","short_name":"English Flight","description":"Apprendre l'anglais de A1 à C2 à partir du français, hors ligne : leçons, exercices, textes à écouter, verbes et jeux.",
  "lang":"fr","start_url":"./","scope":"./","display":"standalone","orientation":"portrait",
  "background_color":"#0a4fbf","theme_color":"#0a4fbf",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))

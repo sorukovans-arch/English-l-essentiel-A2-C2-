@@ -131,7 +131,30 @@ a.row{color:inherit;text-decoration:none}
 .opts.one{grid-template-columns:minmax(0,1fr)}.opts.one .opt{text-align:left;font-size:16px}
 .starters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.starters .chip{font-weight:600;font-size:14px;min-height:40px}
 .wcard{border-left:5px solid var(--lv);background:color-mix(in srgb,var(--lv) 8%,var(--bg));border-radius:0 16px 16px 0;padding:12px 14px;margin-top:14px}
-.tgrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.vhead,.vrow{display:grid;grid-template-columns:1.5fr 1fr 1fr 44px;gap:8px;align-items:center}
+.vhead{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding:0 4px 6px;border-bottom:1px solid var(--line)}
+.vrow{padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.vrow .vb{border:0;background:none;text-align:left;padding:0;color:var(--ink);font:inherit;cursor:pointer}
+.vrow .vb b{display:block;font-size:16px;color:var(--sky)}.vrow .vb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.25}
+.conj{background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 0}
+.conj .ch{display:flex;align-items:center;gap:8px}.conj .ch b{font-size:17px}.conj .ch .tag{flex:1}
+.conj ul{margin:6px 0 6px 18px}.conj li{font-size:16px;margin:2px 0}.conj p{margin:4px 0}
+.vgtop{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin:6px 0}
+.vgq{text-align:center;margin:26px 0 18px}.vgq b{display:block;font-size:44px;color:var(--sky);letter-spacing:-1px}.vgq span{color:var(--mute);font-size:16px}
+.opt.good{background:var(--okbg)!important;border-color:var(--ok)!important}.opt.bad{background:var(--kobg)!important;border-color:var(--ko)!important}
+.tokz{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:10px;border-radius:16px;background:var(--card);margin:10px 0;align-items:center}
+.tokz.built{background:transparent;border:2px dashed var(--line)}.tokz.built.ok{border:2px solid var(--ok)}.tokz.built.ko{border:2px solid var(--ko)}
+.tok{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:17px;font-weight:600;cursor:pointer}
+.tok:disabled{opacity:.8;cursor:default}.tokend{font-size:18px;font-weight:700}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs>div{display:flex;flex-direction:column;gap:8px}
+.pbtn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 10px;min-height:56px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .1s}
+.pbtn.sel{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--bg))}
+.pbtn.done{border-color:var(--ok);background:var(--okbg);opacity:.55}
+.pbtn.bad{border-color:var(--ko);background:var(--kobg);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tsub{margin-top:4px}
+textarea#gd{min-height:84px;margin-top:12px}
 .reader{margin-top:14px}
 .reader .rl{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--card);margin:7px 0;border:2px solid transparent;transition:border-color .2s,background .2s}
 .reader .rl .t{flex:1;min-width:0}
@@ -144,8 +167,8 @@ a.row{color:inherit;text-decoration:none}
 .reader.dlg .rl.s1 .who{color:var(--acc)}
 .reader .rl.on{border-color:var(--lv)}
 .rdctl .btn{flex:0 0 auto}
-@media(max-width:430px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-.tseg{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:430px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}.tgrid .tile{min-height:88px;padding:10px 2px}.tgrid .tile b{font-size:12px}.tgrid .tile small{font-size:10px}}
+.tseg{grid-template-columns:repeat(4,minmax(0,1fr))}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 14px}
 .how div{background:var(--card);border-radius:12px;padding:8px 9px;font-size:13px;line-height:1.3}
 .how b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:12px;margin-bottom:4px}
@@ -2803,6 +2826,513 @@ READS.forEach(r=>{
   LESSONS.push({id:r.id,lv:r.lv,kind:"read",dk:r.k,ico:r.ico,t:r.t,s:r.s,m:r.m,x:r.x,b:[],q:r.q});
 });
 
+/* Lire & écouter, série 2 : 24 textes et dialogues (L5 à L8 par niveau). Même format que data_read.js. */
+const READS2=[
+/* ---------- A1 ---------- */
+{id:"A1-L5",lv:"A1",k:"t",ico:"👨‍👩‍👧",t:"Ma famille",s:"Présenter sa famille simplement.",m:5,x:[
+"This is my family.|Voici ma famille.",
+"My name is Ana. I'm thirty-two and I live in Porto.|Je m'appelle Ana. J'ai trente-deux ans et j'habite à Porto.",
+"My husband is called Pedro. He's a bus driver.|Mon mari s'appelle Pedro. Il est chauffeur de bus.",
+"We have two children: a son and a daughter.|Nous avons deux enfants : un fils et une fille.",
+"Our son is seven and our daughter is four.|Notre fils a sept ans et notre fille en a quatre.",
+"My parents live in the same street. They help us a lot.|Mes parents habitent dans la même rue. Ils nous aident beaucoup.",
+"We also have a dog. His name is Max and he loves the beach.|Nous avons aussi un chien. Il s'appelle Max et il adore la plage."],
+q:["mc|Où habite Ana ?|à Porto|« I live in Porto ».|à Lisbonne;à Porto;à Paris",
+"mc|Quel est le métier de Pedro ?|chauffeur de bus|« He's a bus driver. »|chauffeur de taxi;chauffeur de bus;cuisinier",
+"mc|Combien d'enfants ont-ils ?|deux|« two children ».|un;deux;trois",
+"mc|Quel âge a leur fille ?|4 ans|« our daughter is four ».|4 ans;7 ans;14 ans",
+"mc|Où habitent les parents d'Ana ?|dans la même rue|« in the same street ».|dans la même rue;au Canada;dans la même maison",
+"mc|Qu'est-ce que Max adore ?|la plage|« he loves the beach ».|le parc;la plage;la neige",
+"dict||We have two children: a son and a daughter.|Son = fils, daughter = fille.§Nous avons deux enfants : un fils et une fille."]},
+
+{id:"A1-L6",lv:"A1",k:"d",ico:"🍎",t:"Au marché",s:"Demander, compter, payer.",m:5,x:[
+"Seller: Good morning! Can I help you?|Vendeur : Bonjour ! Je peux vous aider ?",
+"Tom: Yes, please. How much are the apples?|Tom : Oui, s'il vous plaît. Combien coûtent les pommes ?",
+"Seller: They're two pounds a kilo.|Vendeur : Elles sont à deux livres le kilo.",
+"Tom: I'd like two kilos, please. And six eggs.|Tom : J'en voudrais deux kilos, s'il vous plaît. Et six œufs.",
+"Seller: Anything else?|Vendeur : Autre chose ?",
+"Tom: Do you have any strawberries?|Tom : Vous avez des fraises ?",
+"Seller: Sorry, not today. We have some nice cherries.|Vendeur : Désolé, pas aujourd'hui. Nous avons de belles cerises.",
+"Tom: No, thanks. That's all.|Tom : Non, merci. Ce sera tout.",
+"Seller: That's six pounds fifty, please.|Vendeur : Ça fait six livres cinquante, s'il vous plaît."],
+q:["mc|Combien coûtent les pommes ?|2 £ le kilo|« two pounds a kilo ».|1 £ le kilo;2 £ le kilo;6 £ le kilo",
+"mc|Combien de kilos de pommes achète Tom ?|deux|« I'd like two kilos ».|un;deux;six",
+"mc|Combien d'œufs achète-t-il ?|six|« And six eggs. »|deux;six;douze",
+"mc|Pourquoi n'achète-t-il pas de fraises ?|Il n'y en a pas aujourd'hui.|« Sorry, not today. »|Elles sont trop chères.;Il n'y en a pas aujourd'hui.;Il n'aime pas ça.",
+"mc|Combien paie-t-il ?|6,50 £|« six pounds fifty ».|5,60 £;6,15 £;6,50 £",
+"mc|«That's all» veut dire…|Ce sera tout.|On le dit pour terminer ses achats.|C'est trop.;Ce sera tout.;C'est tout le monde.",
+"dict||How much are the apples?|How much = combien (prix).§Combien coûtent les pommes ?"]},
+
+{id:"A1-L7",lv:"A1",k:"t",ico:"🌤️",t:"Le week-end de Ben",s:"Activités et jours de la semaine.",m:5,x:[
+"Ben works from Monday to Friday in an office.|Ben travaille du lundi au vendredi dans un bureau.",
+"On Saturday morning, he goes swimming.|Le samedi matin, il va nager.",
+"In the afternoon, he cleans his flat and goes shopping.|L'après-midi, il nettoie son appartement et fait les courses.",
+"On Saturday evening, he often meets his friends in a restaurant.|Le samedi soir, il retrouve souvent ses amis au restaurant.",
+"On Sunday, he gets up late.|Le dimanche, il se lève tard.",
+"He reads the news and calls his mother.|Il lit les nouvelles et appelle sa mère.",
+"Then he watches a film and goes to bed early.|Ensuite, il regarde un film et se couche tôt."],
+q:["mc|Quand Ben travaille-t-il ?|du lundi au vendredi|« from Monday to Friday ».|du lundi au vendredi;le week-end;tous les jours",
+"mc|Que fait-il le samedi matin ?|Il nage.|« he goes swimming ».|Il court.;Il nage.;Il dort.",
+"mc|Avec qui va-t-il au restaurant ?|avec ses amis|« he often meets his friends ».|avec sa mère;avec ses collègues;avec ses amis",
+"mc|Que fait-il le dimanche matin ?|Il se lève tard.|« he gets up late ».|Il se lève tôt.;Il se lève tard.;Il travaille.",
+"mc|Qui appelle-t-il le dimanche ?|sa mère|« calls his mother ».|sa sœur;sa mère;son patron",
+"mc|Vrai ou faux : il se couche tard le dimanche.|Faux|« goes to bed early » = se couche tôt.|Vrai;Faux",
+"dict||On Sunday, he gets up late.|Get up = se lever.§Le dimanche, il se lève tard."]},
+
+{id:"A1-L8",lv:"A1",k:"d",ico:"🚌",t:"Dans le bus",s:"Acheter un billet et demander l'arrêt.",m:5,x:[
+"Passenger: Hello. Does this bus go to the airport?|Passagère : Bonjour. Ce bus va à l'aéroport ?",
+"Driver: Yes, it does.|Chauffeur : Oui.",
+"Passenger: A single ticket, please. How much is it?|Passagère : Un aller simple, s'il vous plaît. C'est combien ?",
+"Driver: Three euros. You can pay by card.|Chauffeur : Trois euros. Vous pouvez payer par carte.",
+"Passenger: Great. How long does it take?|Passagère : Super. Combien de temps faut-il ?",
+"Driver: About forty minutes. The airport is the last stop.|Chauffeur : Environ quarante minutes. L'aéroport est le dernier arrêt.",
+"Passenger: Thank you. Can I put my suitcase here?|Passagère : Merci. Je peux mettre ma valise ici ?",
+"Driver: Of course. Have a good flight!|Chauffeur : Bien sûr. Bon vol !"],
+q:["mc|Où va la passagère ?|à l'aéroport|« Does this bus go to the airport? »|à la gare;à l'aéroport;au centre-ville",
+"mc|Quel billet achète-t-elle ?|un aller simple|« A single ticket » = un aller simple.|un aller simple;un aller-retour;un abonnement",
+"mc|Combien coûte le billet ?|3 €|« Three euros. »|3 €;4 €;13 €",
+"mc|Comment peut-elle payer ?|par carte|« You can pay by card. »|seulement en espèces;par carte;par téléphone",
+"mc|Combien de temps dure le trajet ?|environ 40 minutes|« About forty minutes. »|environ 14 minutes;environ 40 minutes;environ 4 heures",
+"mc|Où descendre ?|au dernier arrêt|« the last stop ».|au premier arrêt;au dernier arrêt;au troisième arrêt",
+"dict||The airport is the last stop.|Stop = arrêt.§L'aéroport est le dernier arrêt."]},
+
+/* ---------- A2 ---------- */
+{id:"A2-L5",lv:"A2",k:"d",ico:"🚆",t:"Au guichet de la gare",s:"Horaires, quai, aller-retour.",m:6,x:[
+"Clerk: Good afternoon. Where are you travelling to?|Guichetier : Bonjour. Où allez-vous ?",
+"Traveller: To Oxford, please. A return ticket.|Voyageur : À Oxford, s'il vous plaît. Un aller-retour.",
+"Clerk: When are you coming back?|Guichetier : Quand revenez-vous ?",
+"Traveller: On Sunday evening.|Voyageur : Dimanche soir.",
+"Clerk: That's forty-two pounds. The next train leaves at 10:15 from platform 4.|Guichetier : Ça fait quarante-deux livres. Le prochain train part à 10 h 15, quai 4.",
+"Traveller: Is it a direct train?|Voyageur : C'est un train direct ?",
+"Clerk: No, you have to change at Reading.|Guichetier : Non, il faut changer à Reading.",
+"Traveller: OK. And is there a café on the train?|Voyageur : D'accord. Et il y a un café dans le train ?",
+"Clerk: There's a trolley with drinks and snacks.|Guichetier : Il y a un chariot avec des boissons et des en-cas.",
+"Traveller: Perfect. Thanks for your help.|Voyageur : Parfait. Merci pour votre aide."],
+q:["mc|Quel billet achète le voyageur ?|un aller-retour|« A return ticket » = un aller-retour.|un aller simple;un aller-retour;un abonnement",
+"mc|Quand revient-il ?|dimanche soir|« On Sunday evening. »|samedi matin;dimanche soir;lundi",
+"mc|Combien coûte le billet ?|42 £|« forty-two pounds ».|24 £;42 £;52 £",
+"mc|De quel quai part le train ?|le quai 4|« from platform 4 ».|le quai 4;le quai 10;le quai 15",
+"mc|Le train est-il direct ?|Non, il faut changer.|« you have to change at Reading ».|Oui.;Non, il faut changer.;Le guichetier ne sait pas.",
+"mc|Que peut-on acheter dans le train ?|des boissons et des en-cas|« a trolley with drinks and snacks ».|des repas chauds;des boissons et des en-cas;rien",
+"dict||The next train leaves from platform four.|Platform = quai.§Le prochain train part du quai quatre."]},
+
+{id:"A2-L6",lv:"A2",k:"t",ico:"🏠",t:"Ma nouvelle colocation",s:"Décrire un logement et des habitudes.",m:6,x:[
+"Last month, I moved into a shared flat in the city centre.|Le mois dernier, j'ai emménagé dans une colocation au centre-ville.",
+"I live with two other people: Sam, a nurse, and Lea, a student.|J'habite avec deux autres personnes : Sam, infirmier, et Lea, étudiante.",
+"My room is small, but it's bright and quiet.|Ma chambre est petite, mais elle est lumineuse et calme.",
+"We share the kitchen, the bathroom and a little balcony.|Nous partageons la cuisine, la salle de bain et un petit balcon.",
+"Every week, we write a list of jobs: cleaning, shopping and taking out the bins.|Chaque semaine, nous écrivons une liste de tâches : le ménage, les courses et sortir les poubelles.",
+"Sam works at night, so we try to be quiet in the morning.|Sam travaille la nuit, alors nous essayons d'être silencieux le matin.",
+"On Fridays, we often cook together and watch a series.|Le vendredi, nous cuisinons souvent ensemble et regardons une série.",
+"It's cheaper than living alone, and I'm never bored.|C'est moins cher que de vivre seul, et je ne m'ennuie jamais."],
+q:["mc|Quand a-t-il emménagé ?|le mois dernier|« Last month ».|la semaine dernière;le mois dernier;l'année dernière",
+"mc|Avec combien de personnes vit-il ?|deux|« two other people ».|une;deux;trois",
+"mc|Comment est sa chambre ?|petite mais lumineuse|« small, but it's bright and quiet ».|grande et sombre;petite mais lumineuse;bruyante",
+"mc|Pourquoi font-ils silence le matin ?|Sam travaille la nuit.|« Sam works at night ».|Lea étudie.;Sam travaille la nuit.;Les voisins se plaignent.",
+"mc|Que font-ils le vendredi ?|Ils cuisinent et regardent une série.|« we often cook together and watch a series ».|Ils sortent en ville.;Ils cuisinent et regardent une série.;Ils font le ménage.",
+"mc|Quel avantage cite-t-il ?|C'est moins cher.|« It's cheaper than living alone ».|C'est plus grand.;C'est moins cher.;C'est près du travail.",
+"dict||We share the kitchen and the bathroom.|Share = partager.§Nous partageons la cuisine et la salle de bain."]},
+
+{id:"A2-L7",lv:"A2",k:"d",ico:"🍽️",t:"Réserver une table",s:"Un appel au restaurant.",m:5,x:[
+"Restaurant: Hello, The Blue Door. How can I help?|Restaurant : Bonjour, The Blue Door. Que puis-je faire pour vous ?",
+"Customer: Hi, I'd like to book a table for Friday evening, please.|Client : Bonjour, je voudrais réserver une table pour vendredi soir, s'il vous plaît.",
+"Restaurant: Of course. For how many people?|Restaurant : Bien sûr. Pour combien de personnes ?",
+"Customer: For four. At eight o'clock, if possible.|Client : Pour quatre. À vingt heures, si possible.",
+"Restaurant: I'm sorry, we're full at eight. Is half past eight OK?|Restaurant : Désolé, nous sommes complets à vingt heures. Vingt heures trente, ça vous va ?",
+"Customer: Yes, that's fine. Could we have a table on the terrace?|Client : Oui, ça va. Pourrions-nous avoir une table en terrasse ?",
+"Restaurant: I'll write it down, but it depends on the weather. Can I have your name?|Restaurant : Je le note, mais ça dépend de la météo. Votre nom, s'il vous plaît ?",
+"Customer: It's Dubois. D-U-B-O-I-S.|Client : C'est Dubois. D-U-B-O-I-S.",
+"Restaurant: Thank you, Mr Dubois. See you on Friday.|Restaurant : Merci, Monsieur Dubois. À vendredi."],
+q:["mc|Pour quel jour est la réservation ?|vendredi soir|« for Friday evening ».|jeudi soir;vendredi soir;samedi midi",
+"mc|Pour combien de personnes ?|quatre|« For four. »|deux;quatre;huit",
+"mc|À quelle heure mangeront-ils ?|20 h 30|« half past eight ».|20 h;20 h 30;21 h",
+"mc|Pourquoi pas à 20 h ?|Le restaurant est complet.|« we're full at eight ».|Le restaurant est fermé.;Le restaurant est complet.;Le client préfère plus tard.",
+"mc|De quoi dépend la table en terrasse ?|de la météo|« it depends on the weather ».|du prix;de la météo;du nombre de personnes",
+"mc|Pourquoi le client épelle-t-il son nom ?|pour que le restaurant l'écrive correctement|Épeler = dire les lettres une par une.|pour plaisanter;pour que le restaurant l'écrive correctement;parce qu'il est anglais",
+"dict||I'd like to book a table for Friday evening.|Book = réserver.§Je voudrais réserver une table pour vendredi soir."]},
+
+{id:"A2-L8",lv:"A2",k:"t",ico:"🏞️",t:"Un parc national",s:"Un texte de voyage, avec des conseils.",m:6,x:[
+"The Lake District is a national park in the north-west of England.|Le Lake District est un parc national dans le nord-ouest de l'Angleterre.",
+"It's famous for its lakes, green hills and small stone villages.|Il est célèbre pour ses lacs, ses collines vertes et ses petits villages en pierre.",
+"Every year, millions of visitors come to walk, cycle and take boat trips.|Chaque année, des millions de visiteurs viennent marcher, faire du vélo et des promenades en bateau.",
+"The weather changes quickly, so always take a raincoat, even in summer.|La météo change vite, alors prends toujours un imperméable, même en été.",
+"The best time to visit is in spring or autumn, when there are fewer tourists.|La meilleure période pour visiter est le printemps ou l'automne, quand il y a moins de touristes.",
+"You can stay in a hotel, a youth hostel or a farm.|On peut dormir à l'hôtel, en auberge de jeunesse ou dans une ferme.",
+"Don't forget to try a cream tea: tea with scones, jam and cream.|N'oublie pas de goûter un « cream tea » : du thé avec des scones, de la confiture et de la crème."],
+q:["mc|Où se trouve le Lake District ?|dans le nord-ouest de l'Angleterre|« in the north-west of England ».|dans le sud de l'Angleterre;dans le nord-ouest de l'Angleterre;en Écosse",
+"mc|Pour quoi est-il célèbre ?|ses lacs, ses collines et ses villages|« lakes, green hills and small stone villages ».|ses plages;ses lacs, ses collines et ses villages;ses grandes villes",
+"mc|Pourquoi prendre un imperméable ?|La météo change vite.|« The weather changes quickly ».|Il pleut tous les jours.;La météo change vite.;C'est obligatoire.",
+"mc|Quand faut-il y aller pour éviter la foule ?|au printemps ou en automne|« when there are fewer tourists ».|en été;au printemps ou en automne;à Noël",
+"mc|Qu'est-ce qu'un « cream tea » ?|du thé avec des scones, de la confiture et de la crème|Spécialité anglaise de l'après-midi.|un thé au lait;du thé avec des scones, de la confiture et de la crème;une glace",
+"mc|«fewer tourists» veut dire…|moins de touristes|Fewer = moins de (avec un nom au pluriel).|plus de touristes;moins de touristes;pas de touristes",
+"dict||The weather changes quickly.|Quickly = vite.§La météo change vite."]},
+
+/* ---------- B1 ---------- */
+{id:"B1-L5",lv:"B1",k:"d",ico:"🔊",t:"Un voisin bruyant",s:"Se plaindre poliment et trouver un compromis.",m:6,x:[
+"Claire: Hi, sorry to bother you. I live in the flat below.|Claire : Bonjour, désolée de vous déranger. J'habite l'appartement du dessous.",
+"Josh: Oh, hi. Is everything OK?|Josh : Ah, bonjour. Tout va bien ?",
+"Claire: Well, the music was quite loud last night, until about two in the morning.|Claire : Eh bien, la musique était assez forte hier soir, jusqu'à environ deux heures du matin.",
+"Josh: I'm really sorry. It was my birthday and I didn't realise it was so late.|Josh : Je suis vraiment désolé. C'était mon anniversaire et je ne me suis pas rendu compte qu'il était si tard.",
+"Claire: Happy birthday! I don't mind a party now and then, but I start work at six.|Claire : Joyeux anniversaire ! Ça ne me dérange pas une fête de temps en temps, mais je commence le travail à six heures.",
+"Josh: That makes sense. Next time, I'll let you know in advance and keep it down after eleven.|Josh : Je comprends. La prochaine fois, je vous préviendrai à l'avance et je baisserai le son après vingt-trois heures.",
+"Claire: That would be great. Thanks for understanding.|Claire : Ce serait super. Merci de votre compréhension.",
+"Josh: No problem. And sorry again!|Josh : Pas de souci. Et encore désolé !"],
+q:["mc|Why does Claire knock on Josh's door?|The music was too loud last night.|« the music was quite loud last night ».|She wants to borrow something.;The music was too loud last night.;There is a leak.§Pourquoi Claire frappe-t-elle chez Josh ? — La musique était trop forte hier soir.",
+"mc|Why was there a party?|It was Josh's birthday.|« It was my birthday ».|Josh was moving out.;It was Josh's birthday.;It was New Year.§Pourquoi y avait-il une fête ? — C'était l'anniversaire de Josh.",
+"mc|Why is the noise a problem for Claire?|She starts work very early.|« I start work at six ».|She has a baby.;She starts work very early.;She is ill.§Pourquoi le bruit est-il un problème pour Claire ? — Elle commence le travail très tôt.",
+"mc|What does Josh promise?|to warn her and turn the music down after 11|« let you know in advance and keep it down after eleven ».|to stop having parties;to warn her and turn the music down after 11;to move out§Que promet Josh ? — De la prévenir et de baisser la musique après 23 h.",
+"mc|«now and then» veut dire…|de temps en temps|Now and then = occasionally.|maintenant;de temps en temps;jamais",
+"mc|«keep it down» veut dire…|faire moins de bruit|Keep it down = baisser le volume, être plus calme.|garder quelque chose;faire moins de bruit;descendre",
+"dict||Sorry to bother you.|Bother = déranger.§Désolée de vous déranger."]},
+
+{id:"B1-L6",lv:"B1",k:"t",ico:"🧑‍🎓",t:"Apprendre une langue à 40 ans",s:"Un témoignage, avec du présent perfect.",m:6,x:[
+"I started learning Italian when I was forty-one, and people often ask me if it's too late.|J'ai commencé l'italien à quarante et un ans, et on me demande souvent si ce n'est pas trop tard.",
+"My answer is simple: it's different, not too late.|Ma réponse est simple : c'est différent, pas trop tard.",
+"Children pick up pronunciation easily, but adults have other advantages.|Les enfants attrapent facilement la prononciation, mais les adultes ont d'autres avantages.",
+"We know how we learn best, we can organise our time, and we understand grammar rules quickly.|Nous savons comment nous apprenons le mieux, nous savons organiser notre temps et nous comprenons vite les règles de grammaire.",
+"I've studied for twenty minutes almost every day for two years.|J'étudie vingt minutes presque tous les jours depuis deux ans.",
+"I've also made a lot of mistakes, and I've learned to laugh about them.|J'ai aussi fait beaucoup d'erreurs, et j'ai appris à en rire.",
+"Last summer, I spent two weeks in Bologna and managed to have real conversations.|L'été dernier, j'ai passé deux semaines à Bologne et j'ai réussi à avoir de vraies conversations.",
+"My accent isn't perfect, but people understand me, and that's what matters.|Mon accent n'est pas parfait, mais les gens me comprennent, et c'est ce qui compte."],
+q:["mc|How old was the writer when she started Italian?|41|« when I was forty-one ».|14;31;41§Quel âge avait l'auteure quand elle a commencé l'italien ? — 41 ans.",
+"mc|What is easier for children, according to the text?|pronunciation|« Children pick up pronunciation easily ».|grammar;pronunciation;vocabulary§Qu'est-ce qui est plus facile pour les enfants, selon le texte ? — La prononciation.",
+"mc|Which is an advantage of adults?|They understand grammar rules quickly.|« we understand grammar rules quickly ».|They have no accent.;They understand grammar rules quickly.;They have more free time.§Quel est un avantage des adultes ? — Ils comprennent vite les règles de grammaire.",
+"mc|How does she study?|about twenty minutes almost every day|« twenty minutes almost every day ».|two hours every weekend;about twenty minutes almost every day;only on holiday§Comment étudie-t-elle ? — Environ vingt minutes presque tous les jours.",
+"mc|What happened in Bologna?|She had real conversations.|« managed to have real conversations ».|She took an exam.;She had real conversations.;She lost her accent.§Que s'est-il passé à Bologne ? — Elle a eu de vraies conversations.",
+"mc|«pick up» signifie ici…|apprendre sans effort|Pick up a language = l'attraper, l'apprendre naturellement.|ramasser;apprendre sans effort;aller chercher",
+"dict||My accent isn't perfect, but people understand me.|Accent = accent.§Mon accent n'est pas parfait, mais les gens me comprennent."]},
+
+{id:"B1-L7",lv:"B1",k:"d",ico:"🎂",t:"Préparer une fête surprise",s:"S'organiser, proposer, répartir les tâches.",m:6,x:[
+"Mia: So, Dan's birthday is on Saturday. Shall we organise a surprise party?|Mia : Alors, l'anniversaire de Dan, c'est samedi. On organise une fête surprise ?",
+"Leo: Great idea! Where could we have it?|Leo : Super idée ! Où pourrait-on la faire ?",
+"Mia: My flat is too small. What about the room above the café on Park Road?|Mia : Mon appart est trop petit. Et la salle au-dessus du café sur Park Road ?",
+"Leo: I'll call them tomorrow and ask if it's free.|Leo : Je les appelle demain pour demander si elle est libre.",
+"Mia: Perfect. I can make a cake, and you could make a playlist.|Mia : Parfait. Je peux faire un gâteau, et toi tu pourrais faire une playlist.",
+"Leo: Deal. But how do we get Dan there without him guessing?|Leo : Marché conclu. Mais comment on l'emmène là-bas sans qu'il devine ?",
+"Mia: His sister can invite him for a quiet drink at seven.|Mia : Sa sœur peut l'inviter à boire un verre tranquille à dix-neuf heures.",
+"Leo: Brilliant. Let's create a group chat, but make sure Dan isn't in it!|Leo : Génial. Créons un groupe de discussion, mais vérifie que Dan n'est pas dedans !"],
+q:["mc|When is Dan's birthday?|on Saturday|« Dan's birthday is on Saturday ».|on Friday;on Saturday;on Sunday§Quand est l'anniversaire de Dan ? — Samedi.",
+"mc|Why not have the party at Mia's?|Her flat is too small.|« My flat is too small. »|Her neighbours complain.;Her flat is too small.;She's moving.§Pourquoi pas chez Mia ? — Son appartement est trop petit.",
+"mc|What will Leo do tomorrow?|call the café|« I'll call them tomorrow ».|buy a cake;call the café;send invitations§Que fera Leo demain ? — Appeler le café.",
+"mc|Who will make the cake?|Mia|« I can make a cake ».|Mia;Leo;Dan's sister§Qui fera le gâteau ? — Mia.",
+"mc|How will Dan arrive without guessing?|His sister will invite him for a drink.|« His sister can invite him for a quiet drink ».|Leo will pick him up.;His sister will invite him for a drink.;They will tell him the truth.§Comment Dan viendra-t-il sans se douter de rien ? — Sa sœur l'invitera à boire un verre.",
+"mc|«Deal.» veut dire…|Marché conclu.|On accepte une proposition.|Pas question.;Marché conclu.;On verra.",
+"dict||Shall we organise a surprise party?|Shall we… ? = proposer.§On organise une fête surprise ?"]},
+
+{id:"B1-L8",lv:"B1",k:"t",ico:"♻️",t:"Moins de déchets à la maison",s:"Un article pratique : conseils et conséquences.",m:6,x:[
+"Reducing waste at home is easier than most people think.|Réduire ses déchets à la maison est plus facile qu'on ne le pense.",
+"The first step is to look at what you throw away most often.|La première étape consiste à regarder ce qu'on jette le plus souvent.",
+"For many families, it's food: vegetables that go off, bread that goes stale, leftovers that nobody eats.|Pour beaucoup de familles, c'est de la nourriture : des légumes qui s'abîment, du pain qui rassit, des restes que personne ne mange.",
+"Planning meals for the week and making a shopping list can cut food waste a lot.|Planifier les repas de la semaine et faire une liste de courses peut beaucoup réduire le gaspillage.",
+"Packaging is the second big problem. Buying loose fruit and using your own bags helps.|Les emballages sont le deuxième gros problème. Acheter des fruits en vrac et utiliser ses propres sacs aide.",
+"If you have a garden, you can turn vegetable peelings into compost.|Si vous avez un jardin, vous pouvez transformer les épluchures en compost.",
+"Small changes may seem unimportant, but over a year they make a real difference, both for the planet and for your budget.|Ces petits changements peuvent sembler sans importance, mais sur un an, ils font une vraie différence, pour la planète comme pour le budget."],
+q:["mc|What is the first step, according to the article?|look at what you throw away most|« look at what you throw away most often ».|buy a compost bin;look at what you throw away most;stop shopping§Quelle est la première étape ? — Regarder ce qu'on jette le plus.",
+"mc|What do many families waste most?|food|« For many families, it's food ».|paper;food;clothes§Que gaspillent surtout beaucoup de familles ? — De la nourriture.",
+"mc|How can you reduce food waste?|plan meals and make a shopping list|« Planning meals… and making a shopping list ».|eat less;plan meals and make a shopping list;buy more bread§Comment réduire le gaspillage alimentaire ? — Planifier les repas et faire une liste.",
+"mc|What is the second big problem?|packaging|« Packaging is the second big problem. »|plastic bottles;packaging;old furniture§Quel est le deuxième gros problème ? — Les emballages.",
+"mc|«bread goes stale» veut dire…|le pain rassit|Stale = rassis, plus frais.|le pain brûle;le pain rassit;le pain coûte cher",
+"mc|What does the conclusion say?|Small changes make a real difference.|« over a year they make a real difference ».|Only big changes matter.;Small changes make a real difference.;It's too expensive.§Que dit la conclusion ? — Les petits changements font une vraie différence.",
+"dict||Small changes make a real difference.|Difference = différence.§Les petits changements font une vraie différence."]},
+
+/* ---------- B2 ---------- */
+{id:"B2-L5",lv:"B2",k:"d",ico:"🚗",t:"Une voiture d'occasion",s:"Négocier un prix, poser les bonnes questions.",m:7,x:[
+"Seller: So, what do you think of her? She's in great condition for her age.|Vendeur : Alors, qu'en pensez-vous ? Elle est en très bon état pour son âge.",
+"Buyer: She looks good. Has she ever been in an accident?|Acheteuse : Elle a l'air bien. A-t-elle déjà eu un accident ?",
+"Seller: Never. And she's had a full service every year. I've got all the receipts.|Vendeur : Jamais. Et elle a été entretenue chaque année. J'ai toutes les factures.",
+"Buyer: I noticed the tyres are quite worn, though. They'll need replacing soon.|Acheteuse : J'ai remarqué que les pneus sont assez usés, par contre. Il faudra bientôt les changer.",
+"Seller: That's true, but the price already takes that into account.|Vendeur : C'est vrai, mais le prix en tient déjà compte.",
+"Buyer: You're asking six thousand. Similar cars online are going for around five and a half.|Acheteuse : Vous en demandez six mille. Des voitures similaires se vendent environ cinq mille cinq cents en ligne.",
+"Seller: Those probably have higher mileage. But I could go down to five thousand eight hundred.|Vendeur : Elles ont sans doute plus de kilomètres. Mais je pourrais descendre à cinq mille huit cents.",
+"Buyer: If you can do five thousand six hundred, I'll pay today.|Acheteuse : Si vous faites cinq mille six cents, je paie aujourd'hui.",
+"Seller: Five seven, and you've got a deal.|Vendeur : Cinq mille sept, et c'est d'accord.",
+"Buyer: Fine. Five seven it is.|Acheteuse : Bon. Va pour cinq mille sept."],
+q:["mc|Has the car had an accident?|No, never.|« Never. »|Yes, a small one.;No, never.;The seller doesn't know.§La voiture a-t-elle eu un accident ? — Non, jamais.",
+"mc|What problem does the buyer notice?|The tyres are worn.|« the tyres are quite worn ».|The brakes are old.;The tyres are worn.;The paint is damaged.§Quel problème l'acheteuse remarque-t-elle ? — Les pneus sont usés.",
+"mc|What argument does the buyer use to negotiate?|Similar cars are cheaper online.|« Similar cars online are going for around five and a half ».|She has no money.;Similar cars are cheaper online.;The car is too old.§Quel argument utilise l'acheteuse ? — Des voitures similaires sont moins chères en ligne.",
+"mc|What is the final price?|£5,700|« Five seven, and you've got a deal. »|£5,500;£5,700;£6,000§Quel est le prix final ? — 5 700 £.",
+"mc|«mileage» signifie…|le kilométrage|Mileage = la distance parcourue (en miles).|le prix;le kilométrage;la consommation",
+"mc|Pourquoi le vendeur dit-il «she» ?|Les Britanniques parlent parfois d'une voiture au féminin.|Usage familier et affectueux, comme pour un bateau.|C'est une faute.;Les Britanniques parlent parfois d'une voiture au féminin.;La voiture appartient à une femme.",
+"dict||The price already takes that into account.|Take into account = tenir compte de.§Le prix en tient déjà compte."]},
+
+{id:"B2-L6",lv:"B2",k:"t",ico:"📱",t:"Notre attention en miettes ?",s:"Un texte argumenté sur les écrans.",m:7,x:[
+"Most of us check our phones dozens of times a day, often without even noticing.|La plupart d'entre nous consultent leur téléphone des dizaines de fois par jour, souvent sans même s'en rendre compte.",
+"Notifications are designed to grab our attention, and each one interrupts whatever we were doing.|Les notifications sont conçues pour capter notre attention, et chacune interrompt ce que nous étions en train de faire.",
+"Getting back into a complex task after an interruption can take several minutes.|Se replonger dans une tâche complexe après une interruption peut prendre plusieurs minutes.",
+"Some people argue that we are simply adapting to a faster world and becoming better at multitasking.|Certains soutiennent que nous nous adaptons simplement à un monde plus rapide et que nous devenons meilleurs pour faire plusieurs choses à la fois.",
+"However, many researchers believe that what we call multitasking is really switching quickly from one task to another, at a cost.|Cependant, de nombreux chercheurs pensent que ce que nous appelons faire plusieurs choses à la fois revient en réalité à passer rapidement d'une tâche à l'autre, ce qui a un coût.",
+"The solution is not necessarily to give up technology, but to use it more deliberately.|La solution n'est pas forcément de renoncer à la technologie, mais de l'utiliser plus délibérément.",
+"Turning off non-essential notifications or keeping the phone in another room while working are small steps that many people find surprisingly effective.|Désactiver les notifications non essentielles ou laisser le téléphone dans une autre pièce pendant le travail sont de petits gestes que beaucoup trouvent étonnamment efficaces."],
+q:["mc|What are notifications designed to do?|grab our attention|« designed to grab our attention ».|save time;grab our attention;protect our data§À quoi servent les notifications ? — À capter notre attention.",
+"mc|What happens after an interruption?|It can take minutes to refocus.|« can take several minutes ».|We forget everything.;It can take minutes to refocus.;We work faster.§Que se passe-t-il après une interruption ? — Il faut parfois plusieurs minutes pour se reconcentrer.",
+"mc|According to many researchers, multitasking is really…|switching quickly between tasks|« switching quickly from one task to another, at a cost ».|a natural skill;switching quickly between tasks;impossible to learn§Selon beaucoup de chercheurs, le multitâche est en réalité… — Passer rapidement d'une tâche à l'autre.",
+"mc|What solution does the author suggest?|using technology more deliberately|« use it more deliberately ».|giving up phones completely;using technology more deliberately;buying new apps§Quelle solution l'auteur propose-t-il ? — Utiliser la technologie de façon plus réfléchie.",
+"mc|Which tip is mentioned?|keeping the phone in another room|« keeping the phone in another room while working ».|working at night;keeping the phone in another room;using two phones§Quel conseil est cité ? — Laisser le téléphone dans une autre pièce.",
+"mc|«to give up» signifie ici…|renoncer à|Give up = abandonner, renoncer à.|donner;renoncer à;monter",
+"dict||Each notification interrupts what we were doing.|Interrupt = interrompre.§Chaque notification interrompt ce que nous étions en train de faire."]},
+
+{id:"B2-L7",lv:"B2",k:"t",ico:"✉️",t:"Une réclamation par e-mail",s:"Un courrier formel, ferme et poli.",m:6,x:[
+"Dear Customer Service team,|Madame, Monsieur,",
+"I am writing to complain about order number 58213, which I placed on 2 May.|Je vous écris pour me plaindre de la commande numéro 58213, passée le 2 mai.",
+"I was told that the desk would be delivered within five working days. Three weeks later, it has still not arrived.|On m'avait indiqué que le bureau serait livré sous cinq jours ouvrés. Trois semaines plus tard, il n'est toujours pas arrivé.",
+"I have contacted you twice by phone, and on both occasions I was promised that someone would call me back. Nobody did.|Je vous ai contactés deux fois par téléphone, et les deux fois on m'a promis qu'on me rappellerait. Personne ne l'a fait.",
+"I would therefore be grateful if you could either deliver the desk by Friday or refund the full amount.|Je vous serais donc reconnaissante soit de livrer le bureau d'ici vendredi, soit de me rembourser l'intégralité du montant.",
+"I look forward to your prompt reply.|Dans l'attente d'une réponse rapide,",
+"Yours faithfully, Sarah Klein|Veuillez agréer mes salutations distinguées, Sarah Klein"],
+q:["mc|What is Sarah complaining about?|A desk hasn't been delivered.|« it has still not arrived ».|A desk arrived damaged.;A desk hasn't been delivered.;She was charged twice.§De quoi Sarah se plaint-elle ? — Un bureau n'a pas été livré.",
+"mc|How long did they promise for delivery?|five working days|« within five working days ».|two days;five working days;three weeks§Quel délai de livraison avait été promis ? — Cinq jours ouvrés.",
+"mc|What happened when she phoned?|Nobody called her back.|« Nobody did. »|They refunded her.;Nobody called her back.;They sent a new desk.§Que s'est-il passé quand elle a téléphoné ? — Personne ne l'a rappelée.",
+"mc|What does she ask for?|delivery by Friday or a full refund|« either deliver the desk by Friday or refund the full amount ».|a discount;delivery by Friday or a full refund;a different desk§Que demande-t-elle ? — Une livraison d'ici vendredi ou un remboursement complet.",
+"mc|Why does she end with «Yours faithfully»?|The e-mail starts without a person's name.|Dear Sir or Madam / Dear team → Yours faithfully.|She knows the person well.;The e-mail starts without a person's name.;It's more friendly.§Pourquoi termine-t-elle par « Yours faithfully » ? — L'e-mail ne commence pas par le nom d'une personne.",
+"mc|«prompt» signifie ici…|rapide|A prompt reply = une réponse rapide.|polie;rapide;longue",
+"dict||I am writing to complain about my order.|Complain about = se plaindre de.§Je vous écris pour me plaindre de ma commande."]},
+
+{id:"B2-L8",lv:"B2",k:"t",ico:"🌅",t:"Le premier jour",s:"Un récit : stress, imprévu, et chute heureuse.",m:7,x:[
+"Nina had been preparing for her first day at the new job for weeks.|Nina se préparait à son premier jour dans son nouveau travail depuis des semaines.",
+"She had chosen her clothes the night before and set two alarms.|Elle avait choisi ses vêtements la veille et réglé deux réveils.",
+"Despite all that, the train was cancelled and she arrived twenty minutes late, out of breath.|Malgré tout cela, le train a été annulé et elle est arrivée avec vingt minutes de retard, à bout de souffle.",
+"At reception, a man in jeans was waiting with two coffees.|À l'accueil, un homme en jean attendait avec deux cafés.",
+"\"You must be Nina,\" he said. \"Don't worry, half the team was late today because of the trains.\"|« Vous devez être Nina », a-t-il dit. « Ne vous inquiétez pas, la moitié de l'équipe était en retard aujourd'hui à cause des trains. »",
+"It turned out he was her new manager.|Il s'est avéré que c'était son nouveau responsable.",
+"By the end of the day, Nina had met everyone, set up her computer and even laughed at a meeting.|À la fin de la journée, Nina avait rencontré tout le monde, configuré son ordinateur et même ri pendant une réunion.",
+"On the way home, she realised she had been worrying about all the wrong things.|Sur le chemin du retour, elle s'est rendu compte qu'elle s'était inquiétée pour de mauvaises raisons."],
+q:["mc|How had Nina prepared?|She chose her clothes and set two alarms.|« chosen her clothes the night before and set two alarms ».|She visited the office.;She chose her clothes and set two alarms.;She didn't prepare.§Comment Nina s'était-elle préparée ? — Elle avait choisi ses vêtements et réglé deux réveils.",
+"mc|Why was she late?|Her train was cancelled.|« the train was cancelled ».|She overslept.;Her train was cancelled.;She got lost.§Pourquoi était-elle en retard ? — Son train a été annulé.",
+"mc|Who was waiting at reception?|her new manager|« It turned out he was her new manager. »|a receptionist;her new manager;a client§Qui attendait à l'accueil ? — Son nouveau responsable.",
+"mc|Why did the man tell her not to worry?|Many colleagues were also late.|« half the team was late today ».|The meeting was cancelled.;Many colleagues were also late.;He was late too.§Pourquoi l'homme lui dit-il de ne pas s'inquiéter ? — Beaucoup de collègues étaient aussi en retard.",
+"mc|«It turned out» signifie…|il s'est avéré que|Turn out = se révéler, s'avérer.|il est sorti;il s'est avéré que;il a tourné",
+"mc|What does Nina realise at the end?|She had worried about the wrong things.|« worrying about all the wrong things ».|She doesn't like the job.;She had worried about the wrong things.;She needs a car.§Que comprend Nina à la fin ? — Elle s'était inquiétée pour de mauvaises raisons.",
+"dict||Half the team was late because of the trains.|Because of + nom = à cause de.§La moitié de l'équipe était en retard à cause des trains."]},
+
+/* ---------- C1 ---------- */
+{id:"C1-L5",lv:"C1",k:"t",ico:"🌳",t:"Des arbres contre la chaleur",s:"Un article : causes, effets et limites.",m:7,x:[
+"On a hot summer afternoon, a city centre can be several degrees warmer than the surrounding countryside.|Par un après-midi d'été, un centre-ville peut être plus chaud de plusieurs degrés que la campagne environnante.",
+"This phenomenon, known as the urban heat island effect, is largely caused by concrete and asphalt, which absorb heat during the day and release it at night.|Ce phénomène, appelé îlot de chaleur urbain, est en grande partie causé par le béton et l'asphalte, qui absorbent la chaleur le jour et la restituent la nuit.",
+"Trees are one of the simplest ways of counteracting it.|Les arbres sont l'un des moyens les plus simples de le contrer.",
+"Not only do they provide shade, but they also cool the air by releasing water through their leaves.|Non seulement ils font de l'ombre, mais ils rafraîchissent aussi l'air en libérant de l'eau par leurs feuilles.",
+"Planting them is not without its challenges, however.|Les planter n'est cependant pas sans difficultés.",
+"Young trees need regular watering, underground pipes leave little room for roots, and the benefits only become noticeable after several years.|Les jeunes arbres doivent être arrosés régulièrement, les canalisations souterraines laissent peu de place aux racines, et les bénéfices ne se font sentir qu'au bout de plusieurs années.",
+"Even so, a growing number of cities regard tree planting as a long-term investment rather than a mere decoration.|Malgré tout, de plus en plus de villes considèrent la plantation d'arbres comme un investissement à long terme plutôt que comme une simple décoration."],
+q:["mc|What is the «urban heat island effect»?|cities being hotter than the countryside|« a city centre can be several degrees warmer ».|islands getting hotter;cities being hotter than the countryside;hot weather on the coast§Qu'est-ce que l'« îlot de chaleur urbain » ? — Les villes plus chaudes que la campagne.",
+"mc|What mainly causes it?|concrete and asphalt|« largely caused by concrete and asphalt ».|cars;concrete and asphalt;air conditioning§Qu'est-ce qui le cause surtout ? — Le béton et l'asphalte.",
+"mc|How do trees cool the air?|shade and releasing water through their leaves|« provide shade… releasing water through their leaves ».|by absorbing heat at night;shade and releasing water through their leaves;by blocking the wind§Comment les arbres rafraîchissent-ils l'air ? — Par l'ombre et l'eau libérée par les feuilles.",
+"mc|Which difficulty is NOT mentioned?|the cost of buying trees|Le texte cite l'arrosage, les canalisations et le temps.|regular watering;underground pipes;the cost of buying trees§Quelle difficulté n'est PAS citée ? — Le coût d'achat des arbres.",
+"mc|How do many cities now see tree planting?|as a long-term investment|« a long-term investment rather than a mere decoration ».|as decoration;as a long-term investment;as too expensive§Comment beaucoup de villes voient-elles aujourd'hui la plantation d'arbres ? — Comme un investissement à long terme.",
+"mc|«to counteract» signifie…|contrer, compenser|Counteract = agir contre un effet.|compter;contrer, compenser;contracter",
+"dict||Trees are one of the simplest ways of counteracting it.|One of the + superlatif + pluriel.§Les arbres sont l'un des moyens les plus simples de le contrer."]},
+
+{id:"C1-L6",lv:"C1",k:"d",ico:"🎙️",t:"Entretien avec une entrepreneuse",s:"Parcours, échecs et conseils.",m:7,x:[
+"Host: Your company now employs forty people. Did you ever imagine it would grow this big?|Animateur : Votre entreprise emploie aujourd'hui quarante personnes. Imaginiez-vous qu'elle grandirait autant ?",
+"Lena: Honestly, no. When I started, I was making soap in my kitchen and selling it at weekend markets.|Lena : Franchement, non. Au début, je fabriquais du savon dans ma cuisine et je le vendais sur les marchés du week-end.",
+"Host: What was the turning point?|Animateur : Quel a été le tournant ?",
+"Lena: A shop owner asked if she could stock our products. That forced us to think about packaging, prices and deliveries.|Lena : Une commerçante m'a demandé si elle pouvait vendre nos produits. Ça nous a obligés à réfléchir aux emballages, aux prix et aux livraisons.",
+"Host: Were there moments when you nearly gave up?|Animateur : Y a-t-il eu des moments où vous avez failli abandonner ?",
+"Lena: Plenty. Our first big order was cancelled at the last minute, and we were left with two thousand bars of soap.|Lena : Plein. Notre première grosse commande a été annulée à la dernière minute, et il nous est resté deux mille savons sur les bras.",
+"Host: What did you do with them?|Animateur : Qu'en avez-vous fait ?",
+"Lena: We gave them away to local shelters and posted about it. Ironically, that brought us more customers than any advert.|Lena : Nous les avons donnés à des foyers d'accueil locaux et nous en avons parlé en ligne. Ironie du sort, ça nous a apporté plus de clients que n'importe quelle publicité.",
+"Host: Any advice for people starting out?|Animateur : Un conseil pour ceux qui se lancent ?",
+"Lena: Start small, sell before you scale, and keep a close eye on your cash.|Lena : Commencez petit, vendez avant de grandir, et surveillez de près votre trésorerie."],
+q:["mc|How did Lena start?|making soap at home and selling it at markets|« making soap in my kitchen and selling it at weekend markets ».|in a factory;making soap at home and selling it at markets;online only§Comment Lena a-t-elle commencé ? — En fabriquant du savon chez elle et en le vendant sur les marchés.",
+"mc|What was the turning point?|A shop wanted to sell her products.|« A shop owner asked if she could stock our products. »|She won a prize.;A shop wanted to sell her products.;She found an investor.§Quel a été le tournant ? — Une boutique a voulu vendre ses produits.",
+"mc|What went wrong with the first big order?|It was cancelled at the last minute.|« cancelled at the last minute ».|It was delivered late.;It was cancelled at the last minute.;It was too small.§Qu'est-il arrivé à la première grosse commande ? — Elle a été annulée à la dernière minute.",
+"mc|What was the unexpected result of giving the soap away?|It brought more customers.|« that brought us more customers than any advert ».|They lost money.;It brought more customers.;They closed the shop.§Quel a été le résultat inattendu du don ? — Plus de clients.",
+"mc|«sell before you scale» signifie…|vendre avant de grandir|Scale (up) = grandir, passer à une plus grande échelle.|vendre avant de peser;vendre avant de grandir;vendre en gros",
+"mc|«keep a close eye on your cash» signifie…|surveillez de près votre trésorerie|Keep an eye on = surveiller.|cachez votre argent;surveillez de près votre trésorerie;dépensez moins",
+"dict||Start small and keep a close eye on your cash.|Keep an eye on = surveiller.§Commencez petit et surveillez de près votre trésorerie."]},
+
+{id:"C1-L7",lv:"C1",k:"t",ico:"📄",t:"Une lettre de motivation",s:"Se mettre en valeur sans exagérer.",m:7,x:[
+"Dear Ms Taylor,|Madame Taylor,",
+"I am writing to apply for the position of Events Coordinator advertised on your website.|Je vous écris pour postuler au poste de coordinatrice d'événements publié sur votre site.",
+"Over the past six years, I have organised conferences, trade fairs and outdoor festivals, some of them attracting more than ten thousand visitors.|Au cours des six dernières années, j'ai organisé des conférences, des salons professionnels et des festivals en plein air, dont certains ont attiré plus de dix mille visiteurs.",
+"In my current role, I coordinate a team of twelve and liaise daily with suppliers, local authorities and security staff.|Dans mon poste actuel, je coordonne une équipe de douze personnes et je suis chaque jour en lien avec les fournisseurs, les autorités locales et le personnel de sécurité.",
+"What attracts me to your organisation is its commitment to sustainable events, an area in which I have recently completed a training course.|Ce qui m'attire dans votre organisation, c'est son engagement pour des événements durables, un domaine dans lequel j'ai récemment suivi une formation.",
+"I am confident that my experience, combined with my ability to stay calm under pressure, would allow me to contribute effectively to your team.|Je suis convaincue que mon expérience, alliée à ma capacité à rester calme sous pression, me permettrait de contribuer efficacement à votre équipe.",
+"I would welcome the opportunity to discuss my application further.|Je serais ravie d'avoir l'occasion d'échanger sur ma candidature.",
+"Yours sincerely, Julia Moreau|Je vous prie d'agréer mes salutations distinguées, Julia Moreau"],
+q:["mc|Which job is Julia applying for?|Events Coordinator|« the position of Events Coordinator ».|Security Manager;Events Coordinator;Marketing Assistant§À quel poste Julia postule-t-elle ? — Coordinatrice d'événements.",
+"mc|How much experience does she have?|six years|« Over the past six years ».|two years;six years;twelve years§Combien d'années d'expérience a-t-elle ? — Six ans.",
+"mc|What does «liaise with» mean?|travailler en lien avec|Liaise = assurer la liaison, coordonner avec.|se disputer avec;travailler en lien avec;remplacer§Que signifie « liaise with » ? — Travailler en lien avec.",
+"mc|What attracts her to the organisation?|its commitment to sustainable events|« its commitment to sustainable events ».|the salary;its commitment to sustainable events;the location§Qu'est-ce qui l'attire dans l'organisation ? — Son engagement pour des événements durables.",
+"mc|Why «Yours sincerely» and not «Yours faithfully»?|She knows the recipient's name.|Dear Ms Taylor → Yours sincerely.|It's more friendly.;She knows the recipient's name.;It's American English.§Pourquoi « Yours sincerely » ? — Elle connaît le nom de la destinataire.",
+"mc|Quel est le ton de la lettre ?|confiant mais mesuré|Elle donne des faits et des chiffres, sans superlatifs exagérés.|arrogant;confiant mais mesuré;très familier",
+"dict||I am writing to apply for the position advertised on your website.|Apply for = postuler à.§Je vous écris pour postuler au poste publié sur votre site."]},
+
+{id:"C1-L8",lv:"C1",k:"d",ico:"🛎️",t:"Gérer un client mécontent",s:"Désamorcer, s'excuser, proposer une solution.",m:7,x:[
+"Guest: I've been waiting for twenty minutes, and frankly this is unacceptable. My room still isn't ready.|Client : J'attends depuis vingt minutes, et franchement, c'est inacceptable. Ma chambre n'est toujours pas prête.",
+"Manager: I completely understand your frustration, and I'm very sorry for the wait.|Directrice : Je comprends tout à fait votre agacement, et je suis vraiment désolée pour l'attente.",
+"Guest: I've got an important call in half an hour. I need somewhere quiet.|Client : J'ai un appel important dans une demi-heure. J'ai besoin d'un endroit calme.",
+"Manager: In that case, let me offer you our meeting room on the first floor in the meantime. It's private and there's coffee.|Directrice : Dans ce cas, permettez-moi de vous proposer notre salle de réunion au premier étage en attendant. Elle est privée et il y a du café.",
+"Guest: That would help, I suppose.|Client : Ça aiderait, j'imagine.",
+"Manager: I'll make sure your room is ready by the end of your call, and as an apology, we'll upgrade you to a suite at no extra charge.|Directrice : Je veillerai à ce que votre chambre soit prête à la fin de votre appel, et pour nous excuser, nous vous surclassons dans une suite sans supplément.",
+"Guest: Well, that's very generous. Thank you.|Client : Eh bien, c'est très généreux. Merci.",
+"Manager: Not at all. If there's anything else you need during your stay, please ask for me directly.|Directrice : Je vous en prie. Si vous avez besoin de quoi que ce soit pendant votre séjour, demandez-moi directement."],
+q:["mc|Why is the guest angry?|His room isn't ready after a long wait.|« My room still isn't ready. »|His room is dirty.;His room isn't ready after a long wait.;He was charged twice.§Pourquoi le client est-il en colère ? — Sa chambre n'est pas prête après une longue attente.",
+"mc|What does the manager do first?|acknowledge his frustration and apologise|« I completely understand your frustration, and I'm very sorry ».|explain the hotel rules;acknowledge his frustration and apologise;call security§Que fait d'abord la directrice ? — Reconnaître son agacement et s'excuser.",
+"mc|Why does he need a quiet place?|He has an important call.|« an important call in half an hour ».|He wants to sleep.;He has an important call.;He's waiting for a friend.§Pourquoi a-t-il besoin d'un endroit calme ? — Il a un appel important.",
+"mc|What does the manager offer as an apology?|a free upgrade to a suite|« upgrade you to a suite at no extra charge ».|a free dinner;a free upgrade to a suite;a discount on the room§Que propose la directrice pour s'excuser ? — Un surclassement gratuit dans une suite.",
+"mc|«at no extra charge» signifie…|sans supplément|Charge = frais, montant facturé.|sans charge électrique;sans supplément;sans réservation",
+"mc|Quelle technique utilise la directrice ?|reconnaître, s'excuser, proposer une solution concrète|C'est la méthode classique pour désamorcer un conflit.|nier le problème;reconnaître, s'excuser, proposer une solution concrète;rejeter la faute sur l'équipe",
+"dict||I completely understand your frustration.|Frustration = agacement.§Je comprends tout à fait votre agacement."]},
+
+/* ---------- C2 ---------- */
+{id:"C2-L5",lv:"C2",k:"t",ico:"🪑",t:"Éloge de l'ennui",s:"Un éditorial : thèse, nuances, style.",m:8,x:[
+"There was a time when boredom was simply part of life: waiting rooms, long train journeys, rainy Sunday afternoons.|Il fut un temps où l'ennui faisait simplement partie de la vie : salles d'attente, longs trajets en train, dimanches après-midi pluvieux.",
+"Today, it has all but disappeared, swallowed up by the endless scroll of our screens.|Aujourd'hui, il a quasiment disparu, englouti par le défilement sans fin de nos écrans.",
+"We tend to regard this as progress. After all, who would willingly choose to be bored?|Nous avons tendance à y voir un progrès. Après tout, qui choisirait volontairement de s'ennuyer ?",
+"And yet, it is precisely in those empty moments that the mind starts to wander, and wandering minds are often where ideas are born.|Et pourtant, c'est précisément dans ces moments vides que l'esprit se met à vagabonder, et c'est souvent dans l'esprit vagabond que naissent les idées.",
+"None of this is to romanticise idleness, nor to pretend that every quiet moment yields a masterpiece.|Il ne s'agit ni d'idéaliser l'oisiveté, ni de prétendre que chaque moment de calme accouche d'un chef-d'œuvre.",
+"The point is rather that a life without any unstructured time may be busier, but it is not necessarily richer.|L'idée est plutôt qu'une vie sans aucun temps libre de toute contrainte est peut-être plus remplie, mais pas forcément plus riche.",
+"Perhaps, then, the next time we reach for our phones in a queue, we might leave them where they are, and see what happens.|Alors peut-être, la prochaine fois que nous attraperons notre téléphone dans une file d'attente, pourrions-nous le laisser où il est, et voir ce qui se passe."],
+q:["mc|What does the author say has happened to boredom?|It has almost disappeared because of screens.|« all but disappeared, swallowed up by… our screens ».|It has increased.;It has almost disappeared because of screens.;It has always been rare.§Qu'est-il arrivé à l'ennui, selon l'auteur ? — Il a presque disparu à cause des écrans.",
+"mc|«all but disappeared» signifie…|presque complètement disparu|All but = presque, quasiment (faux ami fréquent !).|tout sauf disparu;presque complètement disparu;disparu pour tous",
+"mc|Why can boredom be useful, according to the text?|The mind wanders and ideas appear.|« wandering minds are often where ideas are born ».|It helps us sleep.;The mind wanders and ideas appear.;It makes us work harder.§Pourquoi l'ennui peut-il être utile ? — L'esprit vagabonde et les idées naissent.",
+"mc|Which statement does the author reject?|Every quiet moment produces a masterpiece.|« nor to pretend that every quiet moment yields a masterpiece ».|Boredom can be useful.;Every quiet moment produces a masterpiece.;Screens fill our free time.§Quelle idée l'auteur rejette-t-il ? — Chaque moment de calme produit un chef-d'œuvre.",
+"mc|What is the tone of the conclusion?|a gentle suggestion|« Perhaps… we might… and see what happens. »|an order;a gentle suggestion;a warning§Quel est le ton de la conclusion ? — Une suggestion douce.",
+"mc|«to romanticise» signifie…|idéaliser|Présenter quelque chose de manière trop positive.|écrire un roman;idéaliser;critiquer",
+"dict||A busier life is not necessarily a richer one.|Necessarily = forcément.§Une vie plus remplie n'est pas forcément plus riche."]},
+
+{id:"C2-L6",lv:"C2",k:"d",ico:"🕊️",t:"Une négociation diplomatique",s:"Dire non sans le dire : l'art de la nuance.",m:8,x:[
+"Ms Hart: We appreciate your proposal, and there is a great deal in it that we find encouraging.|Mme Hart : Nous apprécions votre proposition, et beaucoup d'éléments nous paraissent encourageants.",
+"Mr Okafor: I sense a «but» coming.|M. Okafor : Je sens venir un « mais ».",
+"Ms Hart: Not a «but» so much as a question of timing. Our members would find a two-year deadline rather ambitious.|Mme Hart : Pas tant un « mais » qu'une question de calendrier. Nos membres trouveraient un délai de deux ans plutôt ambitieux.",
+"Mr Okafor: «Rather ambitious» meaning unrealistic?|M. Okafor : « Plutôt ambitieux », c'est-à-dire irréaliste ?",
+"Ms Hart: Meaning that we would want to explore a phased approach, with a review after the first year.|Mme Hart : C'est-à-dire que nous aimerions envisager une approche par étapes, avec un bilan après la première année.",
+"Mr Okafor: That could work, provided the review doesn't become an excuse for delay.|M. Okafor : Cela pourrait fonctionner, à condition que le bilan ne devienne pas un prétexte pour retarder les choses.",
+"Ms Hart: That is entirely fair. Perhaps we could set out clear criteria in advance?|Mme Hart : C'est tout à fait juste. Peut-être pourrions-nous définir des critères clairs à l'avance ?",
+"Mr Okafor: I think we may have the beginnings of an agreement.|M. Okafor : Je crois que nous tenons le début d'un accord."],
+q:["mc|What is Ms Hart's real concern?|The deadline is too short.|« a two-year deadline rather ambitious ».|The price is too high.;The deadline is too short.;She rejects the whole proposal.§Quelle est la vraie inquiétude de Mme Hart ? — Le délai est trop court.",
+"mc|«rather ambitious» est ici…|une manière polie de dire « irréaliste »|Understatement diplomatique : on adoucit un refus.|un compliment;une manière polie de dire « irréaliste »;une question",
+"mc|What does Ms Hart propose?|a phased approach with a review after a year|« a phased approach, with a review after the first year ».|cancelling the project;a phased approach with a review after a year;a shorter deadline§Que propose Mme Hart ? — Une approche par étapes avec un bilan après un an.",
+"mc|What is Mr Okafor's condition?|The review must not become an excuse for delay.|« provided the review doesn't become an excuse for delay ».|The price must go down.;The review must not become an excuse for delay.;Ms Hart must sign today.§Quelle est la condition de M. Okafor ? — Le bilan ne doit pas servir de prétexte pour retarder.",
+"mc|«I sense a but coming» montre que M. Okafor…|devine qu'une objection arrive|Il lit entre les lignes du compliment.|est en colère;devine qu'une objection arrive;ne comprend pas",
+"mc|How does the conversation end?|They are close to an agreement.|« the beginnings of an agreement ».|They break off talks.;They are close to an agreement.;They sign a contract.§Comment la conversation se termine-t-elle ? — Ils sont proches d'un accord.",
+"dict||Not a but so much as a question of timing.|Not … so much as = moins … que.§Pas tant un mais qu'une question de calendrier."]},
+
+{id:"C2-L7",lv:"C2",k:"t",ico:"🚉",t:"Le dernier train",s:"Une nouvelle : atmosphère et non-dit.",m:7,x:[
+"The last train out of the valley left at eleven, and Tom arrived on the platform at eleven-oh-two.|Le dernier train de la vallée partait à vingt-trois heures, et Tom arriva sur le quai à vingt-trois heures deux.",
+"For a moment he simply stood there, watching the red lights shrink into the dark, as if staring might persuade them to come back.|Un instant, il resta simplement là, à regarder les feux rouges rapetisser dans l'obscurité, comme si les fixer pouvait les convaincre de revenir.",
+"The station was empty except for an elderly woman knitting on a bench, apparently in no hurry to be anywhere.|La gare était déserte, à l'exception d'une vieille dame qui tricotait sur un banc, apparemment pressée d'aller nulle part.",
+"\"Missed it?\" she asked, without looking up.|« Raté ? » demanda-t-elle, sans lever les yeux.",
+"\"By two minutes,\" he said, more bitterly than he intended.|« De deux minutes », dit-il, avec plus d'amertume qu'il ne l'aurait voulu.",
+"\"Two minutes or two hours,\" she replied, \"it comes to the same thing in the end.\"|« Deux minutes ou deux heures », répondit-elle, « au bout du compte, ça revient au même. »",
+"He sat down beside her. Somewhere far off, a dog barked, and for the first time that day, nothing at all was urgent.|Il s'assit à côté d'elle. Quelque part au loin, un chien aboya, et pour la première fois de la journée, plus rien n'était urgent."],
+q:["mc|By how much did Tom miss the train?|two minutes|« eleven-oh-two » : 23 h 02.|two seconds;two minutes;two hours§De combien Tom a-t-il raté le train ? — Deux minutes.",
+"mc|«as if staring might persuade them to come back» exprime…|un espoir absurde|Comparaison ironique : regarder ne fera pas revenir le train.|une certitude;un espoir absurde;une colère",
+"mc|Who was in the station?|an elderly woman knitting|« an elderly woman knitting on a bench ».|a guard;an elderly woman knitting;a group of students§Qui était dans la gare ? — Une vieille dame qui tricotait.",
+"mc|«more bitterly than he intended» signifie…|avec plus d'amertume qu'il ne l'aurait voulu|Intend = avoir l'intention.|plus fort que nécessaire;avec plus d'amertume qu'il ne l'aurait voulu;en riant",
+"mc|What does the woman suggest?|Missing it by a little or a lot makes no difference.|« it comes to the same thing in the end ».|He should run.;Missing it by a little or a lot makes no difference.;Another train is coming.§Que suggère la vieille dame ? — Rater de peu ou de beaucoup ne change rien.",
+"mc|How does Tom feel at the end?|calmer, free from urgency|« for the first time that day, nothing at all was urgent ».|angrier;calmer, free from urgency;lost§Comment Tom se sent-il à la fin ? — Plus calme, libéré de l'urgence.",
+"dict||It comes to the same thing in the end.|Come to the same thing = revenir au même.§Au bout du compte, ça revient au même."]},
+
+{id:"C2-L8",lv:"C2",k:"t",ico:"🔤",t:"L'art de traduire",s:"Une conférence : pourquoi traduire, c'est choisir.",m:8,x:[
+"Every translator eventually discovers that there is no such thing as a perfect translation, only a series of informed compromises.|Tout traducteur finit par découvrir que la traduction parfaite n'existe pas : il n'y a qu'une série de compromis éclairés.",
+"Take a phrase as ordinary as «bon appétit». English has no exact equivalent, and «enjoy your meal» sounds faintly like a waiter.|Prenez une expression aussi banale que « bon appétit ». L'anglais n'a pas d'équivalent exact, et « enjoy your meal » sonne un peu comme un serveur.",
+"Humour is harder still, since a joke that relies on wordplay rarely survives the journey intact.|L'humour est encore plus difficile, car une blague fondée sur un jeu de mots survit rarement au voyage intacte.",
+"The translator must then decide what matters most: the literal meaning, the tone, or the effect on the reader.|Le traducteur doit alors décider ce qui compte le plus : le sens littéral, le ton, ou l'effet sur le lecteur.",
+"For learners, this is oddly reassuring.|Pour ceux qui apprennent une langue, c'est étrangement rassurant.",
+"It means that the goal is not to find the one correct word, but to understand what the speaker is trying to do, and to do the same thing in the other language.|Cela signifie que le but n'est pas de trouver le seul mot correct, mais de comprendre ce que la personne cherche à faire, et de faire la même chose dans l'autre langue.",
+"Fluency, in that sense, is less about knowing every word than about knowing when a word-for-word translation will let you down.|En ce sens, parler couramment, c'est moins connaître tous les mots que savoir quand une traduction mot à mot vous trahira."],
+q:["mc|According to the speaker, what is translation?|a series of informed compromises|« only a series of informed compromises ».|a science with one answer;a series of informed compromises;a simple skill§Selon l'orateur, qu'est-ce que la traduction ? — Une série de compromis éclairés.",
+"mc|Why is «bon appétit» a good example?|English has no exact equivalent.|« English has no exact equivalent ».|It is impolite in English.;English has no exact equivalent.;It is the same in both languages.§Pourquoi « bon appétit » est-il un bon exemple ? — L'anglais n'a pas d'équivalent exact.",
+"mc|Why is humour especially hard to translate?|Wordplay rarely survives translation.|« a joke that relies on wordplay rarely survives ».|Jokes are too long.;Wordplay rarely survives translation.;English has no jokes.§Pourquoi l'humour est-il difficile à traduire ? — Les jeux de mots survivent rarement à la traduction.",
+"mc|Why is this reassuring for learners?|The aim is to understand intention, not find one perfect word.|« not to find the one correct word, but to understand what the speaker is trying to do ».|They can use a dictionary.;The aim is to understand intention, not find one perfect word.;Translation is easy.§Pourquoi est-ce rassurant pour les apprenants ? — Le but est de comprendre l'intention, pas de trouver le mot parfait.",
+"mc|«faintly» signifie ici…|légèrement|Faintly = un peu, vaguement.|fortement;légèrement;jamais",
+"mc|«let you down» signifie…|vous trahir, vous décevoir|Let someone down = décevoir, laisser tomber.|vous faire descendre;vous trahir, vous décevoir;vous laisser partir",
+"dict||There is no such thing as a perfect translation.|There's no such thing as = ça n'existe pas.§La traduction parfaite n'existe pas."]}
+];
+READS2.forEach(r=>{
+  r.q=r.q.map((s,i)=>{const k=s.indexOf("§");if(k<0)return s;TRANS[r.id+"-"+(i+1)]=s.slice(k+1);return s.slice(0,k);});
+  LESSONS.push({id:r.id,lv:r.lv,kind:"read",dk:r.k,ico:r.ico,t:r.t,s:r.s,m:r.m,x:r.x,b:[],q:r.q});
+});
+
+/* Verbes : liste des verbes irréguliers (page Verbes, conjugueur, Verbes éclair).
+   [base, prétérit, participe passé, traduction, fréquence 1 = essentiel, 2 = courant, 3 = avancé]
+   Plusieurs formes possibles : séparées par « / » (la 1re est la plus courante en anglais britannique). */
+const VERBS2=[
+["be","was/were","been","être",1],["become","became","become","devenir",1],["begin","began","begun","commencer",1],
+["break","broke","broken","casser",1],["bring","brought","brought","apporter",1],["build","built","built","construire",1],
+["buy","bought","bought","acheter",1],["catch","caught","caught","attraper",1],["choose","chose","chosen","choisir",1],
+["come","came","come","venir",1],["cost","cost","cost","coûter",1],["cut","cut","cut","couper",1],
+["do","did","done","faire",1],["drink","drank","drunk","boire",1],["drive","drove","driven","conduire",1],
+["eat","ate","eaten","manger",1],["fall","fell","fallen","tomber",1],["feel","felt","felt","(se) sentir, ressentir",1],
+["find","found","found","trouver",1],["fly","flew","flown","voler (en avion)",1],["forget","forgot","forgotten","oublier",1],
+["get","got","got/gotten","obtenir, recevoir, devenir",1],["give","gave","given","donner",1],["go","went","gone","aller",1],
+["have","had","had","avoir",1],["hear","heard","heard","entendre",1],["keep","kept","kept","garder",1],
+["know","knew","known","savoir, connaître",1],["leave","left","left","partir, laisser",1],["lose","lost","lost","perdre",1],
+["make","made","made","faire, fabriquer",1],["mean","meant","meant","signifier, vouloir dire",1],["meet","met","met","rencontrer",1],
+["pay","paid","paid","payer",1],["put","put","put","mettre, poser",1],["read","read","read","lire",1],
+["run","ran","run","courir",1],["say","said","said","dire",1],["see","saw","seen","voir",1],
+["sell","sold","sold","vendre",1],["send","sent","sent","envoyer",1],["sit","sat","sat","s'asseoir, être assis",1],
+["sleep","slept","slept","dormir",1],["speak","spoke","spoken","parler",1],["spend","spent","spent","dépenser, passer (du temps)",1],
+["stand","stood","stood","être debout, se tenir",1],["take","took","taken","prendre",1],["teach","taught","taught","enseigner",1],
+["tell","told","told","dire, raconter",1],["think","thought","thought","penser",1],["understand","understood","understood","comprendre",1],
+["wake","woke","woken","(se) réveiller",1],["wear","wore","worn","porter (un vêtement)",1],["win","won","won","gagner",1],
+["write","wrote","written","écrire",1],
+["beat","beat","beaten","battre",2],["bend","bent","bent","plier, se pencher",2],["bet","bet","bet","parier",2],
+["bite","bit","bitten","mordre",2],["blow","blew","blown","souffler",2],["burn","burnt/burned","burnt/burned","brûler",2],
+["deal","dealt","dealt","traiter, gérer",2],["dig","dug","dug","creuser",2],["draw","drew","drawn","dessiner, tirer",2],
+["dream","dreamt/dreamed","dreamt/dreamed","rêver",2],["feed","fed","fed","nourrir",2],["fight","fought","fought","se battre",2],
+["forgive","forgave","forgiven","pardonner",2],["freeze","froze","frozen","geler, congeler",2],["grow","grew","grown","grandir, pousser, cultiver",2],
+["hang","hung","hung","accrocher, suspendre",2],["hide","hid","hidden","cacher",2],["hit","hit","hit","frapper, heurter",2],
+["hold","held","held","tenir",2],["hurt","hurt","hurt","blesser, faire mal",2],["lay","laid","laid","poser, mettre (la table)",2],
+["lead","led","led","mener, diriger",2],["learn","learnt/learned","learnt/learned","apprendre",2],["lend","lent","lent","prêter",2],
+["let","let","let","laisser, permettre",2],["lie","lay","lain","être allongé (mentir = lie, lied, lied)",2],["light","lit","lit","allumer",2],
+["quit","quit","quit","quitter, arrêter",2],["ride","rode","ridden","aller (à vélo, à cheval)",2],["ring","rang","rung","sonner",2],
+["rise","rose","risen","se lever, augmenter",2],["set","set","set","fixer, régler",2],["shake","shook","shaken","secouer",2],
+["shine","shone","shone","briller",2],["shoot","shot","shot","tirer, tourner (un film)",2],["show","showed","shown","montrer",2],
+["shut","shut","shut","fermer",2],["sing","sang","sung","chanter",2],["sink","sank","sunk","couler",2],
+["smell","smelt/smelled","smelt/smelled","sentir (une odeur)",2],["spell","spelt/spelled","spelt/spelled","épeler",2],["split","split","split","diviser, partager",2],
+["spread","spread","spread","étaler, répandre",2],["steal","stole","stolen","voler (dérober)",2],["stick","stuck","stuck","coller",2],
+["swear","swore","sworn","jurer",2],["sweep","swept","swept","balayer",2],["swim","swam","swum","nager",2],
+["tear","tore","torn","déchirer",2],["throw","threw","thrown","lancer, jeter",2],["upset","upset","upset","contrarier",2],
+["arise","arose","arisen","survenir",3],["awake","awoke","awoken","s'éveiller",3],["bear","bore","borne","supporter",3],
+["bind","bound","bound","lier, relier",3],["bleed","bled","bled","saigner",3],["breed","bred","bred","élever (des animaux)",3],
+["broadcast","broadcast","broadcast","diffuser",3],["burst","burst","burst","éclater",3],["cast","cast","cast","jeter, distribuer (les rôles)",3],
+["cling","clung","clung","s'accrocher",3],["creep","crept","crept","ramper, se glisser",3],["dive","dived/dove","dived","plonger (dove : américain)",3],
+["flee","fled","fled","fuir",3],["fling","flung","flung","lancer violemment",3],["forbid","forbade","forbidden","interdire",3],
+["forecast","forecast","forecast","prévoir (la météo)",3],["foresee","foresaw","foreseen","prévoir",3],["grind","ground","ground","moudre",3],
+["kneel","knelt/kneeled","knelt/kneeled","s'agenouiller",3],["lean","leant/leaned","leant/leaned","s'appuyer, se pencher",3],["leap","leapt/leaped","leapt/leaped","bondir",3],
+["mislead","misled","misled","induire en erreur",3],["mistake","mistook","mistaken","confondre",3],["overcome","overcame","overcome","surmonter",3],
+["oversleep","overslept","overslept","ne pas se réveiller à temps",3],["overtake","overtook","overtaken","dépasser, doubler",3],["prove","proved","proved/proven","prouver",3],
+["rewrite","rewrote","rewritten","réécrire",3],["seek","sought","sought","chercher",3],["sew","sewed","sewn/sewed","coudre",3],
+["shed","shed","shed","perdre (feuilles, poils), verser",3],["shrink","shrank","shrunk","rétrécir",3],["slide","slid","slid","glisser",3],
+["sow","sowed","sown/sowed","semer",3],["spill","spilt/spilled","spilt/spilled","renverser (un liquide)",3],["spin","spun","spun","tourner, filer",3],
+["spit","spat","spat","cracher",3],["sting","stung","stung","piquer",3],["stink","stank","stunk","puer",3],
+["strike","struck","struck","frapper, faire grève",3],["strive","strove","striven","s'efforcer",3],["swell","swelled","swollen","gonfler, enfler",3],
+["swing","swung","swung","se balancer",3],["tread","trod","trodden","marcher sur",3],["undertake","undertook","undertaken","entreprendre",3],
+["weave","wove","woven","tisser",3],["weep","wept","wept","pleurer",3],["wind","wound","wound","remonter, serpenter",3],
+["withdraw","withdrew","withdrawn","retirer",3],["wring","wrung","wrung","essorer, tordre",3]
+];
+/* Verbes réguliers courants, pour le conjugueur (suggestions) */
+const VREG=[["work","travailler"],["play","jouer"],["live","habiter, vivre"],["like","aimer"],["love","adorer, aimer"],["want","vouloir"],
+["need","avoir besoin de"],["help","aider"],["ask","demander"],["answer","répondre"],["call","appeler"],["start","commencer"],["finish","finir"],
+["stop","arrêter"],["plan","prévoir, planifier"],["travel","voyager"],["study","étudier"],["try","essayer"],["cry","pleurer"],["enjoy","apprécier"],
+["stay","rester"],["wait","attendre"],["watch","regarder"],["listen","écouter"],["look","regarder"],["open","ouvrir"],["close","fermer"],
+["use","utiliser"],["visit","visiter, rendre visite"],["cook","cuisiner"],["clean","nettoyer"],["walk","marcher"],["talk","parler"],
+["change","changer"],["move","bouger, déménager"],["arrive","arriver"],["decide","décider"],["prefer","préférer"],["happen","se produire"],
+["carry","porter"],["worry","s'inquiéter"],["agree","être d'accord"],["book","réserver"],["check","vérifier"],["remember","se souvenir"],
+["explain","expliquer"],["learn","apprendre"],["hope","espérer"],["miss","rater, manquer"],["order","commander"],["relax","se détendre"]];
+/* Doublement de la consonne finale pour les verbes de plusieurs syllabes (anglais britannique) */
+const VDOUBLE=new Set(["begin","forget","prefer","refer","occur","admit","permit","regret","commit","control","upset","travel","cancel","quarrel","label","model","equip","patrol","compel","expel","propel","submit","transmit","omit","rebel"]);
+
+/* Vocabulaire v4 : 6 nouveaux thèmes (phrases p + mots clés w), format "français|anglais".
+   Les groupes correspondants sont déclarés dans GROUPS (app.js). Ajout en fin de PH : les identifiants existants ne bougent pas. */
+const VOCAB2={
+home:{p:["Je cherche un appartement à louer.|I'm looking for a flat to rent.","Combien coûte le loyer par mois ?|How much is the rent per month?","Les charges sont-elles comprises ?|Are the bills included?","Le chauffage ne marche pas.|The heating isn't working.","Il y a une fuite dans la salle de bain.|There's a leak in the bathroom.","Pouvez-vous envoyer quelqu'un pour le réparer ?|Could you send someone to fix it?","Je déménage le mois prochain.|I'm moving out next month.","Où dois-je mettre les poubelles ?|Where should I put the bins?","Les voisins font beaucoup de bruit.|The neighbours are very noisy.","Est-ce que les animaux sont acceptés ?|Are pets allowed?","Je dois donner un préavis de trois mois.|I have to give three months' notice.","La caution est d'un mois de loyer.|The deposit is one month's rent."],
+w:["le loyer|the rent","le propriétaire|the landlord","le locataire|the tenant","la caution|the deposit","le bail|the lease","l'immeuble|the block of flats","l'étage|the floor","l'ascenseur|the lift (US: elevator)","l'escalier|the stairs","le balcon|the balcony","le grenier|the attic","la cave|the cellar","le chauffage|the heating","la machine à laver|the washing machine","le lave-vaisselle|the dishwasher","le frigo|the fridge","le canapé|the sofa","le placard|the cupboard","la poubelle|the bin (US: trash can)","déménager|to move house"]},
+food:{p:["Il nous faut du lait et des œufs.|We need some milk and eggs.","Où se trouve le rayon fruits et légumes ?|Where's the fruit and vegetable section?","C'est en promotion cette semaine.|It's on offer this week.","Je voudrais un kilo de pommes, s'il vous plaît.|I'd like a kilo of apples, please.","Est-ce que c'est végétarien ?|Is it vegetarian?","Qu'est-ce que vous me conseillez ?|What would you recommend?","Ça sent très bon !|It smells delicious!","Fais cuire les pâtes dix minutes.|Cook the pasta for ten minutes.","Coupe les oignons en petits morceaux.|Chop the onions into small pieces.","Tu peux mettre la table ?|Can you set the table?","C'est un peu trop salé.|It's a bit too salty.","Il reste de la soupe d'hier soir.|There's some soup left from last night."],
+w:["les courses|the shopping (US: groceries)","le supermarché|the supermarket","le panier|the basket","le chariot|the trolley (US: cart)","la caisse|the checkout","le ticket de caisse|the receipt","une recette|a recipe","une casserole|a saucepan","une poêle|a frying pan","le four|the oven","cuire au four|to bake","faire bouillir|to boil","faire frire|to fry","épicé|spicy","sucré|sweet","salé|salty","amer|bitter","les restes|the leftovers","le petit-déjeuner|breakfast","le dîner|dinner"]},
+nature:{p:["Quel temps fait-il aujourd'hui ?|What's the weather like today?","Il pleut des cordes.|It's pouring with rain.","Il va faire beau ce week-end.|It's going to be sunny this weekend.","Il fait un froid glacial ce matin.|It's freezing this morning.","Il y a beaucoup de vent sur la côte.|It's very windy on the coast.","On annonce de l'orage pour ce soir.|Storms are forecast for this evening.","Prends un parapluie, au cas où.|Take an umbrella, just in case.","La vue sur les montagnes est magnifique.|The view of the mountains is stunning.","On fait une randonnée en forêt ?|Shall we go for a hike in the forest?","Le lac est trop froid pour nager.|The lake is too cold for swimming.","Il a neigé toute la nuit.|It snowed all night.","Il fait lourd aujourd'hui.|It's really muggy today."],
+w:["la météo|the weather forecast","le soleil|the sun","la pluie|the rain","la neige|the snow","le vent|the wind","le nuage|the cloud","l'orage|the storm","le brouillard|the fog","la chaleur|the heat","la température|the temperature","la montagne|the mountain","le lac|the lake","la forêt|the forest","la rivière|the river","la plage|the beach","la colline|the hill","le champ|the field","la vallée|the valley","le sentier|the path, the trail","le coucher de soleil|the sunset"]},
+feel:{p:["Je suis vraiment content pour toi.|I'm really happy for you.","Je suis un peu stressé en ce moment.|I'm a bit stressed at the moment.","Ça m'énerve !|It gets on my nerves!","Ne t'inquiète pas, ça va aller.|Don't worry, it'll be fine.","J'ai hâte de te voir.|I can't wait to see you.","Il est très timide au début.|He's very shy at first.","Elle est toujours de bonne humeur.|She's always in a good mood.","Je suis déçu du résultat.|I'm disappointed with the result.","Ça m'a vraiment fait plaisir.|I really appreciated it.","Je suis fier de toi.|I'm proud of you.","J'en ai marre.|I'm fed up.","Il a beaucoup de patience.|He's very patient."],
+w:["heureux|happy","triste|sad","en colère|angry","inquiet|worried","fatigué|tired","fier|proud","jaloux|jealous","gêné|embarrassed","surpris|surprised","soulagé|relieved","déçu|disappointed","timide|shy","drôle|funny","gentil|kind","honnête|honest","paresseux|lazy","travailleur|hard-working","têtu|stubborn","patient|patient","sûr de soi|confident"]},
+tech:{p:["Je n'ai plus de batterie.|My phone's out of battery.","Quel est le mot de passe du Wi-Fi ?|What's the Wi-Fi password?","Je n'ai pas de réseau ici.|I've got no signal here.","Je t'envoie le lien par message.|I'll send you the link by message.","Tu peux m'envoyer le fichier par e-mail ?|Can you email me the file?","L'ordinateur a planté.|The computer crashed.","Il faut mettre à jour l'application.|You need to update the app.","J'ai oublié mon mot de passe.|I've forgotten my password.","Clique sur ce bouton, puis enregistre.|Click on this button, then save.","Mon écran est fissuré.|My screen is cracked.","Je vais faire une capture d'écran.|I'll take a screenshot.","Tu peux le rebrancher ?|Can you plug it back in?"],
+w:["le chargeur|the charger","la batterie|the battery","l'écran|the screen","le clavier|the keyboard","la souris|the mouse","l'imprimante|the printer","le fichier|the file","le dossier|the folder","le mot de passe|the password","le lien|the link","la pièce jointe|the attachment","télécharger|to download","mettre en ligne|to upload","enregistrer|to save","supprimer|to delete","se connecter|to log in","se déconnecter|to log out","la mise à jour|the update","un réseau social|a social network","l'appareil|the device"]},
+sport:{p:["Tu fais du sport ?|Do you do any sport?","Je vais à la salle trois fois par semaine.|I go to the gym three times a week.","On fait un match de foot dimanche ?|Shall we play football on Sunday?","Qui a gagné le match ?|Who won the match?","C'était un match nul.|It was a draw.","Je cours un semi-marathon au printemps.|I'm running a half marathon in the spring.","Je me suis fait mal au genou.|I've hurt my knee.","J'adore skier en hiver.|I love skiing in winter.","Ça te dit d'aller au cinéma ?|Do you fancy going to the cinema?","Mon passe-temps préféré, c'est la photo.|My favourite hobby is photography.","Je joue de la guitare depuis dix ans.|I've been playing the guitar for ten years.","On peut louer des vélos ici ?|Can we hire bikes here?"],
+w:["l'équipe|the team","le joueur|the player","l'entraîneur|the coach","l'entraînement|training","le terrain|the pitch, the field","le score|the score","gagner|to win","perdre|to lose","un match nul|a draw","la course à pied|running","la natation|swimming","le cyclisme|cycling","la randonnée|hiking","l'escalade|climbing","le spectateur|the spectator","le billet|the ticket","un passe-temps|a hobby","les loisirs|leisure activities","le jeu de société|the board game","jouer d'un instrument|to play an instrument"]}
+};
+Object.entries(VOCAB2).forEach(([g,o])=>{o.p.forEach(x=>{const [fr,en]=x.split("|");PH.push({id:"C"+(PH.length+1),g,fr,en});});o.w.forEach(x=>{const [fr,en]=x.split("|");PH.push({id:"C"+(PH.length+1),g,fr,en,w:1});});});
+
 /* ================= PARSE ================= */
 const LV=["A1","A2","B1","B2","C1","C2"];
 const ITEMS={};const ORDER=[];const READIDS=new Set();const BYLV={};LV.forEach(k=>BYLV[k]=[]);
@@ -2833,7 +3363,7 @@ const LVINFO=id=>LEVELS.find(l=>l.id===id);
 
 /* ================= PROFILES & STATE ================= */
 const PKEY="englishFlight.profiles";
-const DEF={items:{},days:[],best:{},read:{},level:null,tests:[],prod:{},oral:"",words:[],set:{acc:"en-GB",rate:0.95,voice:""}};
+const DEF={items:{},days:[],best:{},games:{},exams:[],read:{},level:null,tests:[],prod:{},oral:"",words:[],set:{acc:"en-GB",rate:0.95,voice:""}};
 let P,S,saveOk=true;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3004,7 +3534,7 @@ function toolsBox(){
   const T4=[["dict","📖","Dictionnaire","Traduire un mot","#2f7cf6"],["phr","💬","Phrases & mots","Par situation","#12a37f"],["mine","⭐","Mon carnet",S.words.length?S.words.length+" mot"+(S.words.length>1?"s":"")+" à revoir":"Tes mots à revoir","#f08a00"],["num","🔢","Nombres & heures","Traduire un chiffre","#0891b2"],["res","🎧","Ressources","Liens (en ligne)","#7b5cff"]];
   return `<section class="sec"><h2>Boîte à outils</h2>
   <form id="hs" role="search"><input class="f" id="hsq" type="search" placeholder="🔎 Chercher un mot (FR ou EN)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Chercher dans le dictionnaire"></form>
-  <div class="tgrid"><button class="tile" style="--lv:#e0457b" data-go="reads"><span class="e">📚</span><b>Lire & écouter</b><small>Textes hors ligne</small></button>${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
+  <div class="tgrid"><button class="tile" style="--lv:#e0457b" data-go="reads"><span class="e">📚</span><b>Lire & écouter</b><small>Textes hors ligne</small></button><button class="tile" style="--lv:#0d9488" data-tab="cards" data-tool="verbs"><span class="e">🔁</span><b>Verbes</b><small>Conjugueur</small></button><button class="tile" style="--lv:#db2777" data-tab="cards" data-tool="games"><span class="e">🎮</span><b>Jeux</b><small>Phrases, dictée</small></button>${T4.map(([k,e,t,d,c])=>`<button class="tile" style="--lv:${c}" data-tab="cards" data-tool="${k}"><span class="e">${e}</span><b>${t}</b><small>${d}</small></button>`).join("")}</div></section>`;
 }
 function lessonRow(l){const ids=l.items,n=okCount(ids),done=lessonDone(l);return `<button class="row" data-lesson="${l.id}" style="${lvs(l.lv)}"><span class="num ico ${done?"done":""}">${done?"✓":icoOf(l)}</span><span class="grow"><b>${esc(l.t)}</b><span class="tag">${isRead(l)?(l.dk==="d"?"💬 Dialogue · ":"📄 Texte · "):""}${done?"✅ Terminé"+(isRead(l)?"":"e"):n?`${n}/${ids.length} réussies`:`${ids.length} questions`} · ${l.m} min</span><span class="bar"><i style="width:${100*n/ids.length}%"></i></span></span><span class="chev">›</span></button>`;}
 
@@ -3280,6 +3810,7 @@ function quizEnd(m,Q){
   if(Q.title==="Session du jour"||tot>=10)tick("s",true);
   const L=Q.lesson&&LESSON(Q.lesson),done=L&&lessonDone(L),nx=L&&nextOf(L),rd=isRead(L);
   m.innerHTML=`<section class="sec"><span class="kind">${esc(Q.title)}</span><div style="font-size:52px;line-height:1.1">${done?"✅":n===tot?"🏆":n/tot>=.7?"🎉":"💪"}</div><div class="score">${n}/${tot}</div>
+  ${Q.exam?examVerdict(Q,n,tot,wrong):""}
   ${L?`<p><b>${done?(rd?"Texte terminé ! Il est coché dans « Lire & écouter ».":"Leçon terminée ! Elle est cochée dans tes cours."):`${okCount(L.items)}/${L.items.length} questions réussies. Refais les erreurs pour ${rd?"terminer ce texte":"terminer la leçon"}.`}</b></p>`:""}
   <p>${rd&&n===tot?"Sans faute : tu as tout compris. Réécoute le texte demain sans le lire pour progresser encore.":n===tot?"Sans faute. Ces questions reviendront dans quelques jours pour bien les ancrer.":n/tot>=.7?"Bon vol. Les erreurs reviendront dans ta prochaine session.":"Turbulences : relis les règles ci-dessous, puis refais les erreurs."}</p>
   ${wrong.length?`<h2 style="font-size:20px;margin:20px 0 8px">À retenir</h2>${wrong.map(r=>{const it=ITEMS[r.id],s=sayText(it),fr=frOf(it);return `<div class="ex"><div class="t"><div class="fr">${esc(it.t==="dict"?"Dictée":it.q)}</div><div class="en">${esc(shown(it))}</div>${fr&&fr!==it.q?`<div class="fr">🇫🇷 ${esc(fr)}</div>`:""}</div>${s?spk(s):""}</div>`;}).join("")}`:""}
@@ -3297,6 +3828,7 @@ function vTest(m){
     <div class="note"><b>Avant de commencer</b>Entre 6 et 36 questions, 5 à 15 minutes. Mets le son pour les questions d'écoute. Si tu ne sais pas, touche « Je ne sais pas » plutôt que de deviner : le résultat sera plus juste.</div>
     <div class="acts"><button class="btn acc" data-act="tstart">Commencer le test</button></div>
     <p class="mute small">C'est une estimation pour choisir ton point de départ, pas une certification CECR officielle. L'expression orale et écrite n'est pas évaluée ici.</p></section>
+    ${examBox()}
     ${hist2.length?`<section class="sec"><h2>Historique</h2><div class="list">${hist2.map(t=>`<div class="row"><span class="num done">${t.level}</span><span class="grow"><b>Niveau ${t.level}</b><span class="tag">${fmtDate(t.date)} · ${Object.entries(t.scores).map(([k,v])=>k+" "+v+"/"+PER).join(" · ")}</span></span></div>`).join("")}</div></section>`:""}`;
     return;
   }
@@ -3336,7 +3868,7 @@ function testResult(m){
 
 /* ================= PHRASE CARDS ================= */
 let C=null;
-const GROUPS=[["basics","🌱","Les bases","Mots du quotidien pour débuter (A1)","#0891b2","s"],["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
+const GROUPS=[["basics","🌱","Les bases","Mots du quotidien pour débuter (A1)","#0891b2","s"],["travel","✈️","Voyage","Aéroport, hôtel, transports, restaurant","#2f7cf6","s"],["daily","🛍️","Quotidien","Magasins, rendez-vous, réparations","#12a37f","s"],["urgent","🚑","Urgences & santé","Aide, médecin, objets perdus","#e5484d","s"],["conv","☕","Conversation","Faire connaissance, donner son avis","#f08a00","s"],["social","🙋","Parler de soi","Se présenter, son parcours, ses projets","#0e9fb5","s"],["work","💼","Au travail","Réunions, e-mails, téléphone","#7b5cff","s"],["biz","🤝","Business & vente","Client, devis, négociation, conseil","#b45309","s"],["admin","📄","Démarches & juridique","Banque, contrats, logement, droits","#475569","s"],["adv","🎓","Niveau avancé","Nuancer, débattre, s'organiser (B2+)","#be185d","s"],["home","🏠","Logement & maison","Louer, réparer, déménager, voisins","#0f766e","s"],["food","🍳","Cuisine & courses","Supermarché, recettes, goûts","#ea580c","s"],["nature","🌦️","Météo & nature","Temps qu'il fait, paysages, randonnée","#0284c7","s"],["feel","😊","Émotions & caractère","Dire ce qu'on ressent, décrire quelqu'un","#c026d3","s"],["tech","💻","Numérique","Téléphone, ordinateur, internet","#4f46e5","s"],["sport","⚽","Sport & loisirs","Matchs, salle de sport, passe-temps","#16a34a","s"],["mates","😎","Entre potes","Dire bonjour, réagir, se donner des nouvelles","#0ea5e9","c"],["night","🎉","Sorties & soirées","Se retrouver, boire un verre, faire la fête","#d946ef","c"],["texts","📱","Messages & réseaux","Textos, abréviations, réseaux sociaux","#22c55e","c"],["react","😮","Réactions","Surprise, joie, agacement, émotions","#f59e0b","c"],["slang","🗯️","Argot du quotidien","Les mots familiers qu'on entend partout","#ef4444","c"]];
 let PHG=null;let REG=lsGet("englishFlight.reg")||"s";
 const sayEn=e=>e.split(" / ")[0].replace(/\s*\([^)]*\)/g,"").trim();
 function vCards(m){
@@ -3373,9 +3905,9 @@ function vCards(m){
 
 /* ================= TOOLS: DICTIONARY, NOTEBOOK, RESOURCES ================= */
 let TOOL="dict";
-function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["num","🔢","Nombres"],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
+function toolChips(){return `<div class="tseg">${[["dict","📖","Dico"],["verbs","🔁","Verbes"],["games","🎮","Jeux"],["phr","💬","Phrases"],["mine","⭐","Carnet"+(S.words.length?" ("+S.words.length+")":"")],["num","🔢","Nombres"],["res","🎧","Ressources"]].map(([k,e,n])=>`<button class="${k===TOOL?"on":""}" data-tool="${k}" aria-pressed="${k===TOOL}"><span>${e}</span>${n}</button>`).join("")}</div>`;}
 function howto(steps){return `<div class="how">${steps.map((x,i)=>`<div><b>${i+1}</b>${x}</div>`).join("")}</div>`;}
-function vTools(m){if(TOOL==="num")return vNum(m);if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
+function vTools(m){if(TOOL==="verbs")return vVerbs(m);if(TOOL==="games")return vGames(m);if(TOOL==="num")return vNum(m);if(TOOL==="phr")return vCards(m);if(TOOL==="mine")return vMine(m);if(TOOL==="res")return vRes(m);return vDict(m);}
 function cardItem(id){if(id.startsWith("W:")){const w=S.words.find(x=>x.id===id);return w?{fr:w.fr,en:w.en}:null;}return ITEMS[id];}
 const dnorm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’]/g,"'").replace(/^(le |la |les |l'|un |une |the |a |an |to )/,"").trim();
 let DICT=null,dictErr=false,dq="",dqT=null;
@@ -3634,6 +4166,309 @@ $("#who").onclick=()=>go("settings");
 if(!lsGet("englishFlight.seenIntro"))cur={view:"intro"};
 window.__EF={TRANS,typoOf,easyOpts,morph,numConv,timeConv,okCount,lessonDone,forms,isRight,ITEMS,ORDER,BYLV,TB,LESSONS,sayText,shown};
 draw();
+
+/* ================= OUTILS INTERACTIFS : VERBES, JEUX, EXAMEN BLANC =================
+   Chargé après app.js (voir build.py). Utilise : S, save, esc, spk, say, toast, shuffle, LV, BYLV, ITEMS,
+   LESSON, lessonRow, lvGrid, lvs, LVCOL, frOf, shown, isRight, typoOf, forms, splitLine, LESSONS, isRead, startQuiz, cur, draw, $. */
+
+/* ---------- moteur de conjugaison ---------- */
+const VMAP=new Map();[...VERBS2,...VERBS.map(v=>[...v,1])].forEach(v=>{if(!VMAP.has(v[0]))VMAP.set(v[0],v);});
+const VRMAP=new Map(VREG);
+const VDBL_EXTRA=new Set(["quit","forbid","overrun","outrun"]);
+const first=s=>s.split("/")[0];
+function vDouble(b){return VDOUBLE.has(b)||VDBL_EXTRA.has(b)||/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b);}
+function vIng(b){
+  if(b==="be")return "being";if(/ie$/.test(b))return b.slice(0,-2)+"ying";
+  if(/(ee|ye|oe)$/.test(b))return b+"ing";if(/[^e]e$/.test(b)&&b.length>2)return b.slice(0,-1)+"ing";
+  if(/ic$/.test(b))return b+"king";if(vDouble(b))return b+b.slice(-1)+"ing";return b+"ing";
+}
+function vS3(b){
+  const irr={be:"is",have:"has",do:"does",go:"goes"};if(irr[b])return irr[b];
+  if(/(s|x|z|ch|sh|o)$/.test(b))return b+"es";if(/[^aeiou]y$/.test(b))return b.slice(0,-1)+"ies";return b+"s";
+}
+function vRegPast(b){
+  if(/e$/.test(b))return b+"d";if(/[^aeiou]y$/.test(b))return b.slice(0,-1)+"ied";
+  if(/ic$/.test(b))return b+"ked";if(vDouble(b))return b+b.slice(-1)+"ed";return b+"ed";
+}
+function vInfo(b){
+  const v=VMAP.get(b);
+  if(v)return {b,irr:true,past:v[1],pp:v[2],fr:v[3],f:v[4]||1};
+  const r=vRegPast(b);return {b,irr:false,past:r,pp:r,fr:VRMAP.get(b)||"",known:VRMAP.has(b)};
+}
+const alt=s=>s.replace(/\//g," / ");
+function conjCards(b){
+  const I=vInfo(b),p=first(I.past),pp=first(I.pp),ing=vIng(b),s3=vS3(b),be=b==="be";
+  const C=[];
+  C.push({t:"Présent simple",e:"present simple",w:"Habitudes, vérités générales, goûts.",
+    l:be?["I am","you are","he / she / it is","we / they are"]:["I / you / we / they "+b,"he / she / it "+s3],
+    n:be?"I'm not · he isn't · they aren't":`I don't ${b} · he doesn't ${b}`,q:be?"Are you…? · Is he…?":`Do you ${b}? · Does she ${b}?`});
+  C.push({t:"Présent continu",e:"present continuous",w:"Ce qui se passe en ce moment, ou un projet déjà organisé.",
+    l:["I am "+ing,"you / we / they are "+ing,"he / she / it is "+ing],n:`I'm not ${ing} · he isn't ${ing}`,q:`Are you ${ing}?`});
+  C.push({t:"Prétérit (past simple)",e:"past simple",w:"Action terminée, à un moment précis du passé (yesterday, in 2019, ago).",
+    l:be?["I / he / she / it was","you / we / they were"]:["I / you / he / she / we / they "+alt(I.past)],
+    n:be?"I wasn't · they weren't":`I didn't ${b}`,q:be?"Were you…? · Was he…?":`Did you ${b}?`});
+  C.push({t:"Passé continu",e:"past continuous",w:"Action en cours à un moment du passé (souvent interrompue).",
+    l:["I / he / she / it was "+ing,"you / we / they were "+ing],n:`I wasn't ${ing}`,q:`Were you ${ing}?`});
+  C.push({t:"Present perfect",e:"present perfect",w:"Expérience, résultat présent, action commencée et pas finie (for, since, ever, already).",
+    l:["I / you / we / they have "+alt(I.pp),"he / she / it has "+alt(I.pp)],n:`I haven't ${pp} · he hasn't ${pp}`,q:`Have you ever ${pp}?`});
+  C.push({t:"Plus-que-parfait",e:"past perfect",w:"Une action passée avant une autre action passée.",
+    l:["I / you / he / she / we / they had "+alt(I.pp)],n:`I hadn't ${pp}`,q:`Had you ${pp}?`});
+  C.push({t:"Futur",e:"will",w:"Décision sur le moment, promesse, prédiction.",
+    l:["I / you / he / she / we / they will "+b],n:`I won't ${b}`,q:`Will you ${b}?`});
+  C.push({t:"Futur proche",e:"going to",w:"Intention déjà décidée, ou ce qu'on voit venir.",
+    l:["I am going to "+b,"you / we / they are going to "+b,"he / she / it is going to "+b],n:`I'm not going to ${b}`,q:`Are you going to ${b}?`});
+  C.push({t:"Conditionnel",e:"would",w:"Situation imaginaire, demande polie. Passé : would have + participe.",
+    l:["I / you / he / she / we / they would "+b,"… would have "+alt(I.pp)],n:`I wouldn't ${b}`,q:`Would you ${b}?`});
+  C.push({t:"Impératif",e:"imperative",w:"Donner un ordre ou un conseil, proposer.",
+    l:be?["Be careful!","Let's be honest."]:[b.charAt(0).toUpperCase()+b.slice(1)+"!","Let's "+b+"!"],n:be?"Don't be late!":`Don't ${b}!`,q:""});
+  return {I,C};
+}
+
+/* ---------- page Verbes ---------- */
+let VSUB="list",VF=1,VQ="",VCONJ="go",VG=null,VGT=null;
+const VPOOLS=[[1,"Essentiels"],[2,"+ courants"],[3,"Tous"]];
+function vVerbs(m){
+  const seg=`<div class="tseg tsub" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["list","📋","Liste"],["conj","🔄","Conjugueur"],["flash","⚡","Verbes éclair"]].map(([k,e,n])=>`<button class="${k===VSUB?"on":""}" data-vsub="${k}" aria-pressed="${k===VSUB}"><span>${e}</span>${n}</button>`).join("")}</div>`;
+  let body="";
+  if(VSUB==="list")body=verbList();
+  else if(VSUB==="conj")body=`<div id="conjbox">${conjHtml()}</div>`;
+  else body=flashHtml();
+  m.innerHTML=`<section class="sec">${toolChips()}<h2>🔁 Verbes</h2><p class="mute">${VERBS2.length} verbes irréguliers, un conjugueur pour tous les temps et un jeu chronométré. Tout fonctionne hors ligne.</p>${seg}${body}</section>`;
+  if(VSUB==="list"){const q=$("#vq");if(q){q.oninput=e=>{VQ=e.target.value;$("#vlist").innerHTML=verbRows();};}}
+  if(VSUB==="flash"&&VG&&VG.running){if(Date.now()-VG.t0>=60000){VG.running=false;vgFinish();return;}vgTimer();}
+  if(VSUB==="conj"){const q=$("#cq");if(q){q.oninput=e=>{const v=e.target.value.trim().toLowerCase().replace(/^to\s+/,"");if(/^[a-z]+$/.test(v)){VCONJ=v;$("#conjres").innerHTML=conjBody(v);}};}}
+}
+function verbRows(){
+  const q=VQ.trim().toLowerCase(),qf=q.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const list=VERBS2.filter(v=>(q?(v[0].startsWith(q)||v[1].includes(q)||v[2].includes(q)||v[3].normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().includes(qf)):(VF===3||v[4]<=VF)));
+  if(!list.length)return `<p class="mute">Aucun verbe irrégulier trouvé. Essaie le conjugueur : il calcule aussi les verbes réguliers.</p>`;
+  return list.map(v=>`<div class="vrow"><button class="vb" data-conj="${v[0]}"><b>${v[0]}</b><small>${esc(v[3])}</small></button><span>${alt(v[1])}</span><span>${alt(v[2])}</span>${spk(v[0]+", "+v[1].replace(/\//g," or ")+", "+v[2].replace(/\//g," or "))}</div>`).join("");
+}
+function verbList(){
+  return `<input id="vq" class="f" type="search" placeholder="🔎 Chercher : go, went, aller…" value="${esc(VQ)}" autocomplete="off" autocapitalize="off">
+  <div class="chips" style="margin:10px 0">${VPOOLS.map(([k,n])=>`<button class="chip ${k===VF?"on":""}" data-vf="${k}">${n} (${VERBS2.filter(v=>k===3||v[4]<=k).length})</button>`).join("")}</div>
+  <div class="vhead"><span>Base</span><span>Prétérit</span><span>Participe</span><span></span></div>
+  <div id="vlist">${verbRows()}</div>
+  <p class="mute small" style="margin-top:12px">Touche un verbe pour voir sa conjugaison complète. Les deux formes (burnt / burned) sont correctes : la première est plus britannique, la seconde plus américaine.</p>`;
+}
+function conjBody(b){
+  const {I,C}=conjCards(b);
+  const head=I.irr?`<b>${esc(b)}</b>${I.fr?" = "+esc(I.fr):""} · <span class="tag" style="display:inline">irrégulier : ${alt(I.past)}, ${alt(I.pp)}</span>`
+    :`<b>${esc(b)}</b>${I.fr?" = "+esc(I.fr):""} · <span class="tag" style="display:inline">régulier : ${I.past}</span>${I.known?"":`<p class="warn small" style="margin-top:6px">Ce verbe n'est pas dans la liste : les formes régulières sont calculées automatiquement. Vérifie l'orthographe dans le dictionnaire.</p>`}`;
+  return `<p style="margin:6px 0 12px">${head}</p>${C.map(c=>`<div class="conj"><div class="ch"><b>${c.t}</b><span class="tag" style="display:inline">${c.e}</span>${spk(c.l.join(". ")+".")}</div><p class="mute small">${c.w}</p><ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${c.n?`<p class="small"><b style="color:var(--ko)">−</b> ${esc(c.n)}</p>`:""}${c.q?`<p class="small"><b style="color:var(--sky)">?</b> ${esc(c.q)}</p>`:""}</div>`).join("")}`;
+}
+function conjHtml(){
+  const all=[...new Set([...VERBS2.map(v=>v[0]),...VREG.map(v=>v[0])])].sort();
+  return `<label class="small mute" for="cq">Tape un verbe anglais (sans « to ») :</label>
+  <input id="cq" class="f" type="search" list="cql" value="${esc(VCONJ)}" placeholder="work, go, study…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <datalist id="cql">${all.map(v=>`<option value="${v}">`).join("")}</datalist>
+  <div class="chips" style="margin:10px 0">${["be","have","do","go","get","make","work","study","stop","travel"].map(v=>`<button class="chip ${v===VCONJ?"on":""}" data-conj="${v}">${v}</button>`).join("")}</div>
+  <div id="conjres">${conjBody(VCONJ)}</div>`;
+}
+
+/* ---------- Verbes éclair (60 s) ---------- */
+function vgOptions(v){
+  const ps=v[1].split("/"),pps=v[2].split("/"),good=ps[0]+", "+pps[0],b=v[0],r=vRegPast(b);
+  const ok=new Set();ps.forEach(a=>pps.forEach(c=>ok.add(a+", "+c)));
+  const c=[r+", "+r,ps[0]+", "+b,b+", "+pps[0],ps[0]+", "+ps[0],pps[0]+", "+ps[0],b+", "+b+"en",ps[0]+", "+ps[0]+"en",r+", "+pps[0]];
+  const bad=shuffle([...new Set(c)].filter(x=>!ok.has(x)&&x!==good)).slice(0,3);
+  return shuffle([good,...bad]);
+}
+function vgNext(){const v=VG.pool[Math.floor(Math.random()*VG.pool.length)];VG.cur={v,o:vgOptions(v)};VG.fb=null;}
+function vgStart(){
+  const pool=VERBS2.filter(v=>VG&&VG.lvl===3?true:v[4]<=(VG?VG.lvl:1));
+  VG={lvl:VG?VG.lvl:1,pool,score:0,n:0,miss:[],end:0,t0:Date.now(),running:true};vgNext();
+  vgTimer();
+  draw();
+}
+function vgTimer(){
+  clearInterval(VGT);VGT=setInterval(()=>{const el=$("#vgtime");if(!el||!VG||!VG.running){clearInterval(VGT);return;}
+    const left=Math.max(0,60-(Date.now()-VG.t0)/1000);el.textContent=Math.ceil(left)+" s";const bar=$("#vgbar");if(bar)bar.style.width=(100*left/60)+"%";
+    if(left<=0){VG.running=false;clearInterval(VGT);vgFinish();}},200);
+}
+function vgFinish(){
+  S.games=S.games||{};S.games.vbest=S.games.vbest||{};const k="p"+VG.lvl,old=S.games.vbest[k]||0;
+  VG.record=VG.score>old;if(VG.record)S.games.vbest[k]=VG.score;markDay();save();draw();
+}
+function vgAnswer(a){
+  if(!VG||!VG.running||VG.fb)return;const v=VG.cur.v,ok=v[1].split("/").some(p=>v[2].split("/").some(q=>a===p+", "+q));
+  VG.n++;if(ok)VG.score++;else VG.miss.push(v);VG.fb={a,ok};
+  const box=$("#vgopts");if(box)box.querySelectorAll("button").forEach(b=>{const x=b.dataset.vga;const good=v[1].split("/").some(p=>v[2].split("/").some(q=>x===p+", "+q));if(good)b.classList.add("good");else if(x===a)b.classList.add("bad");b.disabled=true;});
+  setTimeout(()=>{if(VG&&VG.running){vgNext();draw();}},ok?350:1100);
+}
+function flashHtml(){
+  const best=(S.games&&S.games.vbest)||{};
+  if(!VG||(!VG.running&&!VG.score&&!VG.n)){
+    const lvl=VG?VG.lvl:1;
+    return `<div class="note tip"><b>⚡ 60 secondes</b>Pour chaque verbe, touche le bon couple prétérit + participe passé. Le plus de bonnes réponses possible !</div>
+    <p class="small mute">Choisis ta liste :</p><div class="chips" style="margin:6px 0 14px">${VPOOLS.map(([k,n])=>`<button class="chip ${k===lvl?"on":""}" data-vgp="${k}">${n}${best["p"+k]?` · record ${best["p"+k]}`:""}</button>`).join("")}</div>
+    <div class="acts"><button class="btn acc" data-vgo="1">C'est parti !</button></div>`;
+  }
+  if(VG.running){
+    const v=VG.cur.v;
+    return `<div class="vgtop"><span>✅ ${VG.score}</span><span id="vgtime">${Math.ceil(Math.max(0,60-(Date.now()-VG.t0)/1000))} s</span></div><div class="qbar"><i id="vgbar" style="width:${100*Math.max(0,60-(Date.now()-VG.t0)/1000)/60}%"></i></div>
+    <div class="vgq"><b>${v[0]}</b><span>${esc(v[3])}</span></div>
+    <div class="opts one" id="vgopts">${VG.cur.o.map(o=>`<button class="opt" data-vga="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  }
+  const k="p"+VG.lvl;
+  return `<div style="text-align:center"><div style="font-size:52px">${VG.record?"🏆":"⚡"}</div><div class="score">${VG.score}</div><p><b>${VG.record?"Nouveau record !":`Record : ${best[k]||VG.score}`}</b> · ${VG.n} verbes vus en 60 secondes</p></div>
+  ${VG.miss.length?`<h3 style="margin:16px 0 6px">À revoir</h3>${[...new Map(VG.miss.map(v=>[v[0],v])).values()].map(v=>`<div class="vrow"><button class="vb" data-conj="${v[0]}"><b>${v[0]}</b><small>${esc(v[3])}</small></button><span>${alt(v[1])}</span><span>${alt(v[2])}</span>${spk(v[0]+", "+v[1].replace(/\//g," or ")+", "+v[2].replace(/\//g," or "))}</div>`).join("")}`:""}
+  <div class="acts" style="margin-top:16px"><button class="btn acc" data-vgo="1">Rejouer</button><button class="btn ghost" data-vgreset="1">Changer de liste</button></div>`;
+}
+
+/* ---------- Jeux ---------- */
+let GSUB="order",GLV=null,G=null,PG=null,PTH="";
+const FRW=/\b(le|la|les|des|du|une|est|et|il|elle|je|tu|nous|vous|pas|que|qui|avec|pour|dans|sur|mais|où)\b/i;
+let LOWSEEN=null;
+function sentPool(lv,min,max,one){
+  const out=[],seen=new Set();
+  const add=(en,fr,id)=>{en=String(en||"").trim();if(!en||seen.has(en))return;if(!/^[A-Za-z][A-Za-z0-9 ,.'’?!-]*$/.test(en))return;if(FRW.test(en))return;
+    if(one&&/[.!?:;] +\S/.test(en))return;const n=en.split(/\s+/).length;if(n<min||n>max)return;seen.add(en);out.push({en,fr:fr||"",id});};
+  BYLV[lv].forEach(id=>{const it=ITEMS[id];if(it.t==="verb"||it.t==="card")return;if(it.t==="mc"&&!it.f)return;add(shown(it),frOf(it)!==it.q||it.t==="tr"?frOf(it):"",id);});
+  LESSONS.filter(l=>l.lv===lv&&isRead(l)).forEach(l=>l.x.forEach(x=>{const o=splitLine(l,x);add(o.en,o.fr,l.id);}));
+  return out;
+}
+function lowSeen(){if(LOWSEEN)return LOWSEEN;LOWSEEN=new Set();ORDER.forEach(id=>{const it=ITEMS[id];if(it.t==="verb")return;String(shown(it)).split(/\s+/).slice(1).forEach(w=>{if(/^[a-z]/.test(w))LOWSEEN.add(w.replace(/[,.!?]/g,""));});});return LOWSEEN;}
+function tokens(en){
+  const m=en.match(/^(.*?)([.!?]*)$/);const body=m[1].trim(),end=m[2];
+  const t=body.split(/\s+/);const w0=t[0].replace(/[,]/g,"");
+  if(!/^I($|')/.test(t[0])&&lowSeen().has(w0.toLowerCase()))t[0]=t[0].charAt(0).toLowerCase()+t[0].slice(1);
+  return {t,end};
+}
+function gNew(kind){
+  const lv=GLV||curLv();
+  const big=["B2","C1","C2"].includes(lv);
+  if(kind==="order"){const pool=shuffle(sentPool(lv,4,big?14:11,true)).slice(0,8);G={kind,lv,list:pool.map(p=>({...p,...tokens(p.en)})),i:0,score:0};gLoad();}
+  if(kind==="dict"){const pool=shuffle(sentPool(lv,3,big?14:10)).slice(0,8);G={kind,lv,list:pool,i:0,score:0,checked:false};}
+}
+function gLoad(){const s=G.list[G.i];if(!s)return;G.built=[];G.pool=shuffle(s.t.map((w,i)=>({w,i})));if(G.pool.length>2&&G.pool.every((p,k)=>p.i===k))G.pool.reverse();G.checked=false;}
+function gameBest(kind,lv){return ((S.games||{})[kind]||{})[lv]||0;}
+function gameSave(kind,lv,score){S.games=S.games||{};S.games[kind]=S.games[kind]||{};const rec=score>(S.games[kind][lv]||0);if(rec)S.games[kind][lv]=score;markDay();save();return rec;}
+function vGames(m){
+  const seg=`<div class="tseg tsub" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["order","🧩","Phrase en désordre"],["dict","🎧","Dictée"],["pairs","🃏","Paires"]].map(([k,e,n])=>`<button class="${k===GSUB?"on":""}" data-gsub="${k}" aria-pressed="${k===GSUB}"><span>${e}</span>${n}</button>`).join("")}</div>`;
+  const lv=GLV||curLv();
+  let body="";
+  if(GSUB==="pairs")body=pairsHtml();
+  else{
+    if(!G||G.kind!==GSUB||G.lv!==lv)gNew(GSUB);
+    body=lvGrid(lv,"data-glv",false)+(GSUB==="order"?orderHtml():dictHtml());
+  }
+  m.innerHTML=`<section class="sec">${toolChips()}<h2>🎮 Jeux</h2><p class="mute">Des exercices rapides avec les phrases des leçons et des textes. Choisis ton niveau, 8 phrases par partie.</p>${seg}${body}</section>`;
+  const gd=$("#gd");if(gd){gd.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();dictCheck();}};}
+}
+function endHtml(kind){
+  const tot=G.list.length,rec=G.rec;
+  return `<div style="text-align:center;margin-top:12px"><div style="font-size:52px">${G.score===tot?"🏆":G.score>=tot*.7?"🎉":"💪"}</div><div class="score">${G.score}/${tot}</div><p><b>${rec?"Nouveau record pour ce niveau !":`Record ${G.lv} : ${gameBest(kind,G.lv)}/${tot}`}</b></p></div><div class="acts" style="justify-content:center"><button class="btn acc" data-gact="restart">Nouvelle partie</button></div>`;
+}
+function orderHtml(){
+  if(!G.list.length)return `<p class="mute">Pas assez de phrases à ce niveau.</p>`;
+  if(G.i>=G.list.length)return endHtml("order");
+  const s=G.list[G.i];
+  const built=G.built.map((p,k)=>`<button class="tok" data-tokb="${k}" ${G.checked?"disabled":""}>${esc(p.w)}</button>`).join("");
+  const pool=G.pool.map((p,k)=>`<button class="tok" data-tok="${k}" ${G.checked?"disabled":""}>${esc(p.w)}</button>`).join("");
+  const ok=G.checked&&G.lastOk;
+  return `<div class="qhead" style="margin-top:12px"><span>Phrase ${G.i+1} / ${G.list.length}</span><span>✅ ${G.score}</span></div><div class="qbar"><i style="width:${100*G.i/G.list.length}%"></i></div>
+  <p class="prompt" style="font-size:19px">${s.fr?`🇫🇷 ${esc(s.fr)}`:"Remets les mots dans le bon ordre."}</p>
+  <div class="tokz built ${G.checked?(ok?"ok":"ko"):""}">${built||`<span class="mute small">Touche les mots dans l'ordre…</span>`}${G.built.length?`<span class="tokend">${esc(s.end)}</span>`:""}</div>
+  <div class="tokz">${pool}</div>
+  ${G.checked?`<div class="fb ${ok?"ok":"ko"}"><h3>${ok?"Bravo 🙌":"Pas tout à fait"}</h3><div class="ex"><div class="t"><div class="en">${esc(s.en)}</div></div>${spk(s.en)}</div><div class="acts"><button class="btn" data-gact="next">Suivant</button></div></div>`
+  :`<div class="acts"><button class="btn ghost" data-gact="clear" ${G.built.length?"":"disabled"}>↺ Effacer</button><button class="btn acc" data-gact="ocheck" ${G.pool.length?"disabled":""}>Vérifier</button></div>`}`;
+}
+function dictHtml(){
+  if(!hasTTS)return `<p class="warn">La dictée a besoin d'une voix anglaise : elle n'est pas disponible dans ce navigateur.</p>`;
+  if(!G.list.length)return `<p class="mute">Pas assez de phrases à ce niveau.</p>`;
+  if(G.i>=G.list.length)return endHtml("dict");
+  const s=G.list[G.i];
+  return `<div class="qhead" style="margin-top:12px"><span>Phrase ${G.i+1} / ${G.list.length}</span><span>✅ ${G.score}</span></div><div class="qbar"><i style="width:${100*G.i/G.list.length}%"></i></div>
+  <p class="mute small">Écoute, puis écris exactement ce que tu entends. La ponctuation et les majuscules ne comptent pas.</p>
+  <div class="acts"><button class="btn" data-gact="play">🔊 Écouter</button><button class="btn ghost" data-gact="slow">🐢 Lentement</button></div>
+  ${G.checked?`<div class="fb ${G.lastOk?(G.typo?"ty":"ok"):"ko"}"><h3>${G.lastOk?(G.typo?"Presque parfait ✍️":"Bravo 🙌"):"La bonne phrase"}</h3>${G.typo?`<p class="small">Attention : <b>${esc(G.typo.you)}</b> → <b>${esc(G.typo.good)}</b></p>`:""}${!G.lastOk&&G.ans?`<p class="small mute">Toi : ${esc(G.ans)}</p>`:""}<div class="ex"><div class="t"><div class="en">${esc(s.en)}</div>${s.fr?`<div class="fr">🇫🇷 ${esc(s.fr)}</div>`:""}</div>${spk(s.en)}</div><div class="acts"><button class="btn" data-gact="next">Suivant</button></div></div>`
+  :`<textarea id="gd" class="f" rows="2" placeholder="Écris la phrase ici…" autocapitalize="sentences" spellcheck="false"></textarea><div class="acts"><button class="btn ghost" data-gact="dgive">Je ne sais pas</button><button class="btn acc" data-gact="dcheck">Vérifier</button></div>`}`;
+}
+function dictCheck(give){
+  if(!G||G.kind!=="dict"||G.checked)return;const s=G.list[G.i],ans=give?"":(($("#gd")||{}).value||"").trim();
+  if(!give&&!ans){toast("Écris d'abord ce que tu entends.");return;}
+  const it={t:"dict",a:[s.en],q:""};let ok=!!ans&&isRight(it,ans),ty=null;
+  if(!ok&&ans){ty=typoOf(it,ans);if(ty)ok=true;}
+  G.checked=true;G.lastOk=ok;G.typo=ty;G.ans=ans;if(ok)G.score++;draw();
+}
+/* paires */
+function pairThemes(){return GROUPS.filter(g=>PH.filter(p=>p.w&&p.g===g[0]).length>=6);}
+function pairsNew(){
+  let words=PH.filter(p=>p.w&&p.en.length<=24&&p.fr.length<=26&&(!PTH||p.g===PTH));
+  const pick=[],seenE=new Set(),seenF=new Set();
+  for(const p of shuffle(words)){const e=p.en.toLowerCase(),f=p.fr.toLowerCase();if(seenE.has(e)||seenF.has(f))continue;seenE.add(e);seenF.add(f);pick.push(p);if(pick.length===6)break;}
+  PG={cards:pick,left:shuffle(pick.map(p=>p.id)),right:shuffle(pick.map(p=>p.id)),sel:null,done:new Set(),err:0,t0:Date.now()};
+}
+function pairsHtml(){
+  if(!PG)pairsNew();
+  const th=pairThemes(),byId=Object.fromEntries(PG.cards.map(p=>[p.id,p])),fin=PG.done.size===PG.cards.length;
+  const btn=(side,id)=>{const p=byId[id],d=PG.done.has(id),s=PG.sel&&PG.sel.side===side&&PG.sel.id===id;return `<button class="pbtn ${d?"done":""} ${s?"sel":""}" data-p${side}="${id}" ${d?"disabled":""}>${esc(side==="l"?p.en:p.fr)}</button>`;};
+  return `<div class="chips" style="margin:4px 0 12px"><button class="chip ${!PTH?"on":""}" data-pth="">🎲 Au hasard</button>${th.map(g=>`<button class="chip ${PTH===g[0]?"on":""}" data-pth="${g[0]}">${g[1]} ${esc(g[2])}</button>`).join("")}</div>
+  <p class="mute small">Touche un mot anglais, puis sa traduction. ${PG.err?`Erreurs : ${PG.err}`:""}</p>
+  <div class="pairs"><div>${PG.left.map(id=>btn("l",id)).join("")}</div><div>${PG.right.map(id=>btn("r",id)).join("")}</div></div>
+  ${fin?`<div class="fb ok"><h3>${PG.err===0?"Parfait, sans erreur 🏆":`Bravo ! ${PG.err} erreur${PG.err>1?"s":""}`}</h3><p class="small">Terminé en ${Math.round((Date.now()-PG.t0)/1000)} secondes.</p><div class="acts"><button class="btn" data-pnew="1">Nouvelle grille</button></div></div>`:`<div class="acts"><button class="btn ghost" data-pnew="1">Nouvelle grille</button></div>`}`;
+}
+function pairTap(side,id){
+  if(!PG||PG.done.has(id))return;
+  const p=PG.cards.find(c=>c.id===id);if(side==="l")say(p.en);
+  if(!PG.sel||PG.sel.side===side){PG.sel={side,id};draw();return;}
+  if(PG.sel.id===id){PG.done.add(id);PG.sel=null;if(PG.done.size===PG.cards.length)markDay(),save();draw();return;}
+  PG.err++;const a=PG.sel;PG.sel=null;draw();
+  [[a.side,a.id],[side,id]].forEach(([s,i])=>{const b=document.querySelector(`[data-p${s}="${i}"]`);if(b){b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),500);}});
+}
+
+/* ---------- examen blanc ---------- */
+const EXAMN=30;
+function examBox(){
+  const ex=(S.exams||[]).slice().reverse();const best={};(S.exams||[]).forEach(e=>{const p=Math.round(100*e.n/e.tot);if(!(best[e.lv]>=p))best[e.lv]=p;});
+  return `<section class="sec"><div style="font-size:40px">📝</div><h2>Examen blanc</h2><p>${EXAMN} questions mélangées sur tout un niveau, comme un vrai examen. À partir de 80 % de bonnes réponses, le niveau est validé. À la fin, l'appli te dit quelles leçons revoir.</p>
+  <div class="lvgrid">${LV.map(k=>`<button class="chip lv" style="${lvs(k)}" data-exam="${k}">${k}<small>${best[k]!==undefined?best[k]+" %":"—"}</small></button>`).join("")}</div>
+  ${ex.length?`<details style="margin-top:12px"><summary>Mes examens (${ex.length})</summary><div class="list">${ex.slice(0,10).map(e=>{const p=Math.round(100*e.n/e.tot);return `<div class="row"><span class="num ${p>=80?"done":""}">${e.lv}</span><span class="grow"><b>${p} % ${p>=80?"✅":""}</b><span class="tag">${fmtDate(e.date)} · ${e.n}/${e.tot}</span></span></div>`;}).join("")}</div></details>`:""}</section>`;
+}
+function startExam(lv){startQuiz(shuffle(BYLV[lv]).slice(0,EXAMN),"Examen blanc "+lv,"exam");if(cur.view==="quiz"&&cur.arg)cur.arg.exam=lv;}
+function examVerdict(Q,n,tot,wrong){
+  const p=Math.round(100*n/tot),lv=Q.exam;
+  if(!Q.saved){S.exams=S.exams||[];S.exams.push({lv,date:Date.now(),n,tot});S.exams=S.exams.slice(-40);save();Q.saved=1;}
+  const cnt={};wrong.forEach(r=>{const L=ITEMS[r.id].L;cnt[L]=(cnt[L]||0)+1;});
+  const ls=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id])=>LESSON(id)).filter(Boolean);
+  return `<div class="note ${p>=80?"tip":""}"><b>${p>=80?`✅ Niveau ${lv} validé (${p} %)`:p>=60?`🟠 Presque : ${p} %`:`🔴 À retravailler : ${p} %`}</b>${p>=80?(LV[LV.indexOf(lv)+1]?`Tu peux passer au niveau ${LV[LV.indexOf(lv)+1]}.`:"Bravo, c'est le niveau le plus haut !"):`Il faut 80 % pour valider. Revois en priorité les leçons ci-dessous, puis retente l'examen.`}</div>
+  ${ls.length?`<h3 style="margin:14px 0 6px">Leçons à revoir</h3><div class="list">${ls.map(lessonRow).join("")}</div>`:""}
+  ${p>=80&&LV[LV.indexOf(lv)+1]?`<div class="acts"><button class="btn" data-setlv="${LV[LV.indexOf(lv)+1]}" data-start="1">Passer au niveau ${LV[LV.indexOf(lv)+1]}</button></div>`:""}`;
+}
+
+/* ---------- événements ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.vsub){VSUB=d.vsub;if(VSUB!=="flash"&&VG&&VG.running){VG.running=false;clearInterval(VGT);VG=null;}draw();return;}
+  if(d.vf){VF=+d.vf;VQ="";draw();return;}
+  if(d.conj){VCONJ=d.conj;VSUB="conj";TOOL="verbs";if(cur.view!=="cards")cur={view:"cards"};draw();window.scrollTo(0,0);return;}
+  if(d.vgp){VG={lvl:+d.vgp,score:0,n:0,running:false,miss:[]};draw();return;}
+  if(d.vgo){vgStart();return;}
+  if(d.vgreset){VG={lvl:VG?VG.lvl:1,score:0,n:0,running:false,miss:[]};draw();return;}
+  if(d.vga!==undefined){vgAnswer(d.vga);return;}
+  if(d.gsub){GSUB=d.gsub;draw();return;}
+  if(d.glv){GLV=d.glv;G=null;draw();return;}
+  if(d.tok!==undefined&&G&&!G.checked){const p=G.pool.splice(+d.tok,1)[0];G.built.push(p);draw();return;}
+  if(d.tokb!==undefined&&G&&!G.checked){const p=G.built.splice(+d.tokb,1)[0];G.pool.push(p);draw();return;}
+  if(d.gact){const a=d.gact;
+    if(a==="clear"){G.pool.push(...G.built);G.built=[];}
+    else if(a==="ocheck"){const s=G.list[G.i];G.lastOk=G.built.map(p=>p.w).join(" ")===s.t.join(" ");if(G.lastOk)G.score++;G.checked=true;say(s.en);}
+    else if(a==="next"){G.i++;if(G.kind==="order")gLoad();else G.checked=false;if(G.i>=G.list.length)G.rec=gameSave(G.kind,G.lv,G.score);else if(G.kind==="dict")setTimeout(()=>say(G.list[G.i].en),250);}
+    else if(a==="restart"){gNew(G.kind);if(G.kind==="dict"&&G.list[0])setTimeout(()=>say(G.list[0].en),250);}
+    else if(a==="play"){say(G.list[G.i].en);return;}
+    else if(a==="slow"){say(G.list[G.i].en,0.7);return;}
+    else if(a==="dcheck"){dictCheck(false);return;}
+    else if(a==="dgive"){dictCheck(true);return;}
+    draw();return;}
+  if(d.pl!==undefined){pairTap("l",d.pl);return;}
+  if(d.pr!==undefined){pairTap("r",d.pr);return;}
+  if(d.pth!==undefined){PTH=d.pth;pairsNew();draw();return;}
+  if(d.pnew){pairsNew();draw();return;}
+  if(d.exam){startExam(d.exam);return;}
+});
+/* accès pour les tests automatiques */
+if(window.__EF)Object.assign(window.__EF,{VERBS2,vS3,vIng,vInfo,vgOptions,sentPool,tokens,pairThemes,conjCards,LV});
 
 }
 </script>

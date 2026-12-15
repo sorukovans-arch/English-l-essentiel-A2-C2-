@@ -1,7 +1,7 @@
 {
  "name": "English Flight",
  "short_name": "English Flight",
- "description": "Apprendre l'anglais de A2 à C2, hors ligne, avec test de niveau.",
+ "description": "Apprendre l'anglais de A1 à C2 à partir du français, hors ligne : leçons, exercices, textes à écouter, verbes et jeux.",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",

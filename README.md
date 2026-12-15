@@ -13,8 +13,18 @@ Le nom vient de l'idée de départ : **profiter des temps de transport**, en tra
 - Installer une voix anglaise sur le téléphone, sinon l'audio ne marche pas hors ligne.
 - Télécharger ses podcasts en Wi-Fi : les ressources externes demandent du réseau.
 
-Application web pour apprendre l'anglais de A1 à C2, utilisable hors ligne après installation :
-leçons expliquées en français, 688 exercices corrigés (76 leçons), 24 textes et dialogues à écouter avec questions de compréhension en mode choix ou écrit, avec traduction et règle à chaque correction, test de niveau adaptatif, 351 phrases et 219 mots clés, en anglais standard ou décontracté, sujets d'écriture guidés, convertisseur de nombres et d'heures. Apparence bleue, blanche ou sombre. Dictionnaire français ↔ anglais hors ligne, carnet de mots, ressources par niveau, plan du jour, rappel quotidien et sauvegarde de la progression dans un fichier.
+### Contenu
+- **76 leçons** de A1 à C2, expliquées en français, avec mémo « à retenir » et schémas simples.
+- **688 exercices corrigés**, en mode choix ou écrit : traduction, explication et règle à chaque correction, fautes de frappe reconnues.
+- **48 textes et dialogues** « Lire & écouter », lus à voix haute, avec traduction et questions de compréhension.
+- **Test de niveau** adaptatif et **examen blanc** de 30 questions par niveau, qui indique les leçons à revoir.
+- **Verbes** : 156 verbes irréguliers, un conjugueur (tous les temps, verbes réguliers compris) et le jeu chronométré « Verbes éclair ».
+- **Jeux** : phrase en désordre, dictée et paires de mots.
+- **423 phrases et 404 mots clés** par situation (voyage, travail, logement, cuisine, émotions, numérique, sport…), en anglais standard ou décontracté.
+- Dictionnaire français ↔ anglais hors ligne, carnet de mots, convertisseur de nombres et d'heures, sujets d'écriture guidés, plan du jour, rappel quotidien, sauvegarde de la progression dans un fichier. Apparence bleue, blanche ou sombre.
+
+### Code source
+Tout le code est dans le dossier [`source/`](source/), avec un guide pour modifier et republier l'appli : [source/README.md](source/README.md).
 
 Ouvrir la version en ligne (GitHub Pages), puis :
 - **iPhone** : Safari → Partager → « Sur l'écran d'accueil »

@@ -18,7 +18,8 @@ source/
 ├── icons.py          génère les icônes
 ├── src/
 │   ├── shell.html    squelette HTML + tout le CSS (/*DATA*/ et /*APP*/ sont remplacés au build)
-│   ├── app.js        toute la logique (écrans, exercices, correction, progression, outils, jeux)
+│   ├── app.js        logique principale (écrans, exercices, correction, progression, outils)
+│   ├── tools.js      verbes (conjugueur, Verbes éclair), jeux, examen blanc
 │   ├── data_*.js     le contenu (voir plus bas)
 ├── tests/test_app.py tests automatiques
 └── video/            générateur de la vidéo de présentation
@@ -47,9 +48,9 @@ L'ordre de chargement est défini dans `build.py` (liste `data`).
 | `data_a1.js` | niveau A1, mémos de toutes les leçons, schémas, ajouts divers |
 | `data_test.js` | banque du test de niveau (`TESTBANK`) et niveaux (`LEVELS`) |
 | `data_trans.js` | traductions françaises affichées après chaque réponse (`TRANS`) |
-| `data_read.js` | textes et dialogues « Lire & écouter » (`READS`) |
-| `data_verbs.js` | verbes irréguliers et règles du conjugueur |
-| `data_vocab.js`, `data_casual.js` | phrases et mots par situation (registre standard / décontracté) |
+| `data_read.js`, `data_read2.js` | textes et dialogues « Lire & écouter » (`READS`, `READS2`) |
+| `data_verbs.js` | 156 verbes irréguliers (`VERBS2`), verbes réguliers courants, règles de doublement |
+| `data_vocab.js`, `data_vocab2.js`, `data_casual.js` | phrases et mots par situation (registre standard / décontracté) ; les thèmes sont déclarés dans `GROUPS` (app.js) |
 | `data_res.js` | ressources externes par niveau |
 
 ### Format d'une leçon
