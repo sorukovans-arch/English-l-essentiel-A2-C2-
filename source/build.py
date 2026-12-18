@@ -6,8 +6,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 src=HERE/'src'; dist=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else HERE.parent
 dist.mkdir(parents=True,exist_ok=True)
-data='\n'.join((src/f).read_text(encoding='utf-8') for f in ['data_a2b1.js','data_b2.js','data_c.js','data_test.js','data_more.js','data_vocab.js','data_casual.js','data_res.js','data_a1.js','data_trans.js','data_extra.js','data_read.js','data_read2.js','data_verbs.js','data_vocab2.js','data_plus.js','data_plus2.js','data_plus3.js','data_plus4.js','data_dictee.js','data_dictee2.js'])
-app=(src/'app.js').read_text(encoding='utf-8')+'\n'+(src/'tools.js').read_text(encoding='utf-8')+'\n'+(src/'dictee.js').read_text(encoding='utf-8')
+data='\n'.join((src/f).read_text(encoding='utf-8') for f in ['data_a2b1.js','data_b2.js','data_c.js','data_test.js','data_more.js','data_vocab.js','data_casual.js','data_res.js','data_a1.js','data_trans.js','data_extra.js','data_read.js','data_read2.js','data_verbs.js','data_vocab2.js','data_plus.js','data_plus2.js','data_plus3.js','data_plus4.js','data_dictee.js','data_dictee2.js','data_readen.js'])
+app=(src/'app.js').read_text(encoding='utf-8')+'\n'+(src/'tools.js').read_text(encoding='utf-8')+'\n'+(src/'dictee.js').read_text(encoding='utf-8')+'\n'+(src/'conj.js').read_text(encoding='utf-8')
 html=(src/'shell.html').read_text(encoding='utf-8').replace('/*DATA*/',data).replace('/*APP*/',app)
 (dist/'index.html').write_text(html,encoding='utf-8')
 ver=time.strftime('%Y%m%d%H%M')

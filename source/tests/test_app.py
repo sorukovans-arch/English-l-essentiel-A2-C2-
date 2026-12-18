@@ -108,6 +108,27 @@ async def main():
         check("diplômes : rubrique affichée", await pg.query_selector('[data-dipl=A1]') is not None)
         await pg.click('[data-dipl=A1]')
         check("diplômes : étapes affichées", await pg.query_selector('.dipl-steps') is not None)
+        # v10 : questions des textes en anglais, lecteur audio, conjugaison
+        r = await pg.evaluate('''()=>{const E=window.__EF,bad=[];
+          E.LESSONS.filter(l=>l.kind==="read").forEach(l=>l.items.forEach(id=>{const it=E.ITEMS[id];if(it.t!=="mc")return;
+            if(/[àâçéèêëîïôûù]|\\b(le|la|les|une|est|qui|que|pour)\\b/i.test((it.q+" "+it.a[0]).replace(/«[^»]*»/g,"").replace(/café/g,"")))bad.push(id+" pas en anglais : "+it.q);
+            if(it.o.filter(o=>E.isRight(it,o)).length!==1)bad.push(id+" options");}));return bad;}''')
+        check("textes : questions en anglais, une seule bonne option", not r, "; ".join(r[:5]))
+        await pg.click('nav >> text=Cours')
+        await pg.evaluate('''()=>{const b=document.createElement("button");b.dataset.rel="A1-L4";b.hidden=true;document.body.appendChild(b);b.click();b.remove();}''')
+        check("textes : lecteur audio pendant les questions", await pg.query_selector('.rplayer .rpbar') is not None)
+        check("textes : traduction disponible", await pg.query_selector('.qfr [data-act=qfr]') is not None)
+        r = await pg.evaluate('''()=>{const E=window.__EF,bad=[];
+          for(const lv of E.LV)for(let k=0;k<15;k++){const ts=E.CT.filter(c=>E.LV.indexOf(c[3])<=E.LV.indexOf(lv)).map(c=>c[0]);
+            E.cjMake(lv,ts,["+","-","?"],12).forEach(q=>{const s=E.cjShow(q);if(!E.cjRight(q,s)||E.cjRight(q,"xx "+s))bad.push(s);});}
+          return bad;}''')
+        check("conjugaison : réponses générées acceptées", not r, "; ".join(r[:5]))
+        await pg.evaluate('''()=>{const b=document.createElement("button");b.dataset.cjopen="A2";b.hidden=true;document.body.appendChild(b);b.click();b.remove();}''')
+        await pg.click('[data-cjgo]')
+        check("conjugaison : exercice affiché", await pg.query_selector('#cji') is not None)
+        await pg.fill('#cji', 'zzz'); await pg.press('#cji', 'Enter')
+        check("conjugaison : correction affichée", await pg.query_selector('#cjfb .fb.ko') is not None)
+        check("mention en bas de page", await pg.query_selector('footer.credit') is not None)
 
         check("aucune erreur JavaScript", not errs, errs[:5])
         await b.close()

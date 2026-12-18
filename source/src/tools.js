@@ -59,12 +59,14 @@ function conjCards(b){
 let VSUB="list",VF=1,VQ="",VCONJ="go",VG=null,VGT=null;
 const VPOOLS=[[1,"Essentiels"],[2,"+ courants"],[3,"Tous"]];
 function vVerbs(m){
-  const seg=`<div class="tseg tsub" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["list","📋","Liste"],["conj","🔄","Conjugueur"],["flash","⚡","Verbes éclair"]].map(([k,e,n])=>`<button class="${k===VSUB?"on":""}" data-vsub="${k}" aria-pressed="${k===VSUB}"><span>${e}</span>${n}</button>`).join("")}</div>`;
+  const seg=`<div class="tseg tsub" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[["list","📋","Liste"],["conj","🔄","Conjugueur"],["drill","✍️","Exercices"],["flash","⚡","Verbes éclair"]].map(([k,e,n])=>`<button class="${k===VSUB?"on":""}" data-vsub="${k}" aria-pressed="${k===VSUB}"><span>${e}</span>${n}</button>`).join("")}</div>`;
   let body="";
   if(VSUB==="list")body=verbList();
   else if(VSUB==="conj")body=`<div id="conjbox">${conjHtml()}</div>`;
+  else if(VSUB==="drill")body=cjHtml();
   else body=flashHtml();
-  m.innerHTML=`<section class="sec">${toolChips()}<h2>🔁 Verbes</h2><p class="mute">${VERBS2.length} verbes irréguliers, un conjugueur pour tous les temps et un jeu chronométré. Tout fonctionne hors ligne.</p>${seg}${body}</section>`;
+  m.innerHTML=`<section class="sec">${toolChips()}<h2>🔁 Verbes</h2><p class="mute">${VERBS2.length} verbes irréguliers, un conjugueur pour tous les temps, des exercices de conjugaison de A1 à C2 et un jeu chronométré. Tout fonctionne hors ligne.</p>${seg}${body}</section>`;
+  if(VSUB==="drill")cjBind();
   if(VSUB==="list"){const q=$("#vq");if(q){q.oninput=e=>{VQ=e.target.value;$("#vlist").innerHTML=verbRows();};}}
   if(VSUB==="flash"&&VG&&VG.running){if(Date.now()-VG.t0>=60000){VG.running=false;vgFinish();return;}vgTimer();}
   if(VSUB==="conj"){const q=$("#cq");if(q){q.oninput=e=>{const v=e.target.value.trim().toLowerCase().replace(/^to\s+/,"");if(/^[a-z]+$/.test(v)){VCONJ=v;$("#conjres").innerHTML=conjBody(v);}};}}

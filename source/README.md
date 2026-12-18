@@ -21,6 +21,7 @@ source/
 │   ├── app.js        logique principale (écrans, exercices, correction, progression, outils)
 │   ├── tools.js      verbes (conjugueur, Verbes éclair), jeux, examen blanc
 │   ├── dictee.js     dictées (correction mot à mot, statistiques) et diplômes de niveau
+│   ├── conj.js       exercices de conjugaison (A1 → C2, répétition des erreurs)
 │   ├── data_*.js     le contenu (voir plus bas)
 ├── tests/test_app.py tests automatiques
 └── video/            générateur de la vidéo de présentation
@@ -55,6 +56,7 @@ L'ordre de chargement est défini dans `build.py` (liste `data`).
 | `data_res.js` | ressources externes par niveau |
 | `data_plus.js`, `data_plus2.js` | v8 : exercices ajoutés à la fin des leçons (`addQ`), 4 leçons de vocabulaire (A1-15, A1-16, A2-14, B1-13), mémos traduits (`MEMOX`), explications détaillées (`XPLUS`) |
 | `data_plus3.js`, `data_plus4.js` | v9 : 18 leçons complètes ajoutées en fin de niveau (`addLessons`), de A1 à C2 |
+| `data_readen.js` | v10 : questions des textes en anglais (`RQEN`) ; la version française reste affichable |
 | `data_dictee2.js` | v9 : 2 dictées de plus par niveau (`DICTEES.push`) |
 | `data_dictee.js` | v8 : dictées par niveau (`DICTEES`) ; ne pas changer les `id` (les records y sont liés) |
 
