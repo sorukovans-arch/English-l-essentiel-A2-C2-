@@ -54,6 +54,8 @@ L'ordre de chargement est défini dans `build.py` (liste `data`).
 | `data_vocab.js`, `data_vocab2.js`, `data_casual.js` | phrases et mots par situation (registre standard / décontracté) ; les thèmes sont déclarés dans `GROUPS` (app.js) |
 | `data_res.js` | ressources externes par niveau |
 | `data_plus.js`, `data_plus2.js` | v8 : exercices ajoutés à la fin des leçons (`addQ`), 4 leçons de vocabulaire (A1-15, A1-16, A2-14, B1-13), mémos traduits (`MEMOX`), explications détaillées (`XPLUS`) |
+| `data_plus3.js`, `data_plus4.js` | v9 : 18 leçons complètes ajoutées en fin de niveau (`addLessons`), de A1 à C2 |
+| `data_dictee2.js` | v9 : 2 dictées de plus par niveau (`DICTEES.push`) |
 | `data_dictee.js` | v8 : dictées par niveau (`DICTEES`) ; ne pas changer les `id` (les records y sont liés) |
 
 ### Format d'une leçon
