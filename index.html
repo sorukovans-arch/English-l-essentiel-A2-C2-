@@ -385,6 +385,14 @@ ol.rules li.hi{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent)}
 .kpis div{border:1px solid rgba(255,255,255,.14);transition:transform .15s}
 .kpis div:hover{transform:translateY(-2px)}
 [data-look=flat] .kpis div{border-color:var(--line)}
+.kpis div{position:relative;padding:12px 12px 10px 56px;min-height:60px;background:linear-gradient(135deg,color-mix(in srgb,var(--kc,#fff) 22%,transparent),var(--hsoft))}
+.kpis .ki{position:absolute;left:10px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--kc,#fff) 85%,#fff);box-shadow:0 3px 8px rgba(0,0,0,.18)}
+[data-look=flat] .kpis div{background:var(--card)}
+.route .st{animation:tw 3s ease-in-out infinite alternate}.route .st.s1{animation-delay:1s}.route .st.s2{animation-delay:2s}
+@keyframes tw{from{opacity:.25}to{opacity:.85}}
+.route .here{filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.route.r2{max-height:190px}
+@media (prefers-reduced-motion:reduce){.route .st{animation:none}}
 .chips.wrapc{flex-wrap:wrap;overflow:visible}
 .credit{text-align:center;color:var(--mute);font-size:12.5px;padding:18px 16px 8px;line-height:1.5}
 .credit a{color:inherit}
@@ -4793,25 +4801,32 @@ function back(){cur=hist.pop()||{view:"home"};if(cur.view==="quiz")cur={view:"co
 
 /* ================= HOME ================= */
 function routeSvg(pos,lbl,li){
-  const W=320,H=112,Y0=84,AMP=52,pt=t=>({x:20+t*(W-40),y:Y0-Math.sin(t*Math.PI)*AMP});
+  const W=340,H=150,Y0=100,AMP=58,pt=t=>({x:22+t*(W-44),y:Y0-Math.sin(t*Math.PI)*AMP});
   if(li===undefined)li=Math.min(LV.length-1,Math.floor(pos*(LV.length-1)));
   const stops=LV.map((k,i)=>Object.assign({k,i},pt(i/(LV.length-1))));
-  let d="",dd="";for(let i=0;i<=80;i++){const t=i/80,p=pt(t);d+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);if(t<=pos)dd+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);}
-  const pp=pt(Math.max(.01,Math.min(.99,pos))),pn=pt(Math.min(1,pos+.01)),pb=pt(Math.max(0,pos-.01)),ang=Math.atan2(pn.y-pb.y,pn.x-pb.x)*180/Math.PI;
-  const cloud=(x,y,s,c)=>`<g class="cl ${c}" transform="translate(${x} ${y}) scale(${s})" opacity=".16"><ellipse cx="0" cy="0" rx="16" ry="7" fill="#fff"/><circle cx="-6" cy="-5" r="7" fill="#fff"/><circle cx="5" cy="-7" r="9" fill="#fff"/></g>`;
-  const cur=LVCOL[LV[li]];
+  let d="",dd="";for(let i=0;i<=90;i++){const t=i/90,p=pt(t);d+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);if(t<=pos)dd+=(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1);}
+  const pp=pt(Math.max(.012,Math.min(.988,pos))),pn=pt(Math.min(1,pos+.01)),pb=pt(Math.max(0,pos-.01)),ang=Math.atan2(pn.y-pb.y,pn.x-pb.x)*180/Math.PI;
+  const cloud=(x,y,s,c,o)=>`<g class="cl ${c}" transform="translate(${x} ${y}) scale(${s})" opacity="${o||.18}"><ellipse cx="0" cy="0" rx="17" ry="7" fill="#fff"/><circle cx="-7" cy="-5" r="7.5" fill="#fff"/><circle cx="5" cy="-8" r="9.5" fill="#fff"/><circle cx="13" cy="-3" r="5.5" fill="#fff"/></g>`;
+  const stars=[[34,14],[96,8],[150,22],[214,6],[248,30],[300,12],[120,40],[322,44]].map(([x,y],i)=>`<circle class="st s${i%3}" cx="${x}" cy="${y}" r="${i%2?1:1.4}" fill="#fff"/>`).join("");
+  const cur=LVCOL[LV[li]],cs=stops[li],nm=(LVINFO(LV[li])||{}).name||"";
+  const bx=Math.max(4,Math.min(W-96,cs.x-(li===0?14:li===LV.length-1?78:22)));
   return `<svg class="route r2" viewBox="0 0 ${W} ${H}" aria-label="${esc(lbl)}">
   <defs><linearGradient id="rtg" x1="0" x2="1"><stop offset="0" stop-color="${LVCOL.A1}"/><stop offset="1" stop-color="${cur}"/></linearGradient>
-  <radialGradient id="rsun"><stop offset="0" stop-color="#ffd166" stop-opacity=".55"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="${W-30}" cy="18" r="30" fill="url(#rsun)"/><circle cx="${W-30}" cy="18" r="8" fill="#ffd166" opacity=".9"/>
-  ${cloud(60,26,1,"c1")}${cloud(190,16,.8,"c2")}${cloud(262,60,1.1,"c3")}
-  <path d="${d}" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="2.5" stroke-dasharray="4 7" stroke-linecap="round"/>
-  ${dd?`<path d="${dd}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="url(#rtg)" stroke-width="4" stroke-linecap="round"/>`:""}
+  <radialGradient id="rsun"><stop offset="0" stop-color="#ffd166" stop-opacity=".6"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient><linearGradient id="hfd"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="hmk"><rect width="${W}" height="${H}" fill="url(#hfd)"/></mask></defs>
+  ${stars}
+  <circle cx="${W-34}" cy="24" r="30" fill="url(#rsun)"/><circle cx="${W-34}" cy="24" r="9" fill="#ffd166"/>
+  <g mask="url(#hmk)"><path d="M0 ${H} L0 128 Q40 112 85 124 T170 120 T255 118 T${W} 116 L${W} ${H} Z" fill="url(#hill)"/>
+  <path d="M0 ${H} L0 138 Q60 126 120 136 T240 132 T${W} 134 L${W} ${H} Z" fill="#fff" fill-opacity=".07"/></g>
+  ${cloud(58,40,1,"c1")}${cloud(196,30,.8,"c2",.14)}${cloud(278,74,1.15,"c3")}${cloud(124,92,.7,"c2",.1)}
+  <path d="${d}" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+  ${dd?`<path d="${dd}" fill="none" stroke="${cur}" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="7" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="url(#rtg)" stroke-width="4" stroke-linecap="round"/>`:""}
   ${stops.map(s=>{const c=LVCOL[s.k];
-    if(s.i<li)return `<circle cx="${s.x}" cy="${s.y}" r="9.5" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${s.x}" y="${s.y+3.6}" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">✓</text><text x="${s.x}" y="${s.y+24}" fill="currentColor" font-size="11" font-weight="800" text-anchor="middle">${s.k}</text>`;
-    if(s.i===li)return `<circle class="pulse" cx="${s.x}" cy="${s.y}" r="15" fill="${c}" opacity=".35"/><circle cx="${s.x}" cy="${s.y}" r="11.5" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${s.x}" y="${s.y+3.8}" fill="#fff" font-size="9.5" font-weight="900" text-anchor="middle">${s.k}</text>`;
-    return `<circle cx="${s.x}" cy="${s.y}" r="7.5" fill="var(--hbg)" stroke="currentColor" stroke-opacity=".7" stroke-width="2.2"/><text x="${s.x}" y="${s.y+23}" fill="currentColor" fill-opacity=".8" font-size="11" font-weight="700" text-anchor="middle">${s.k}</text>`;}).join("")}
-  <g class="plane" transform="translate(${pp.x.toFixed(1)} ${(pp.y-17).toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M15 0 L5 -2.4 L-2 -11 L-5.5 -11 L-1.5 -2.4 L-8.5 -1.8 L-11.5 -6 L-14 -6 L-12 0 L-14 6 L-11.5 6 L-8.5 1.8 L-1.5 2.4 L-5.5 11 L-2 11 L5 2.4 Z" fill="#fff" stroke="${cur}" stroke-width="1.2" stroke-linejoin="round"/></g></svg>`;
+    if(s.i<li)return `<circle cx="${s.x}" cy="${s.y}" r="10" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="${s.x}" y="${s.y+3.8}" fill="#fff" font-size="10.5" font-weight="900" text-anchor="middle">✓</text><text x="${s.x}" y="${s.y+25}" fill="currentColor" font-size="11.5" font-weight="800" text-anchor="middle">${s.k}</text>`;
+    if(s.i===li)return `<circle class="pulse" cx="${s.x}" cy="${s.y}" r="16" fill="${c}" opacity=".4"/><circle cx="${s.x}" cy="${s.y}" r="13" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${s.x}" y="${s.y+4}" fill="#fff" font-size="10.5" font-weight="900" text-anchor="middle">${s.k}</text>`;
+    return `<circle cx="${s.x}" cy="${s.y}" r="8" fill="var(--hbg)" stroke="currentColor" stroke-opacity=".75" stroke-width="2.2"/><text x="${s.x}" y="${s.y+24}" fill="currentColor" fill-opacity=".85" font-size="11.5" font-weight="700" text-anchor="middle">${s.k}</text>`;}).join("")}
+  <g class="here" transform="translate(${bx} ${cs.y+20})"><rect width="92" height="22" rx="11" fill="#fff"/><path d="M${cs.x-bx-5} 0 L${cs.x-bx} -6 L${cs.x-bx+5} 0 Z" fill="#fff"/><text x="46" y="15" fill="${cur}" font-size="10.5" font-weight="800" text-anchor="middle">📍 ${esc(nm)}</text></g>
+  <g class="plane" transform="translate(${pp.x.toFixed(1)} ${(pp.y-22).toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1.35)"><path d="M-36 0 L-18 0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M15 0 L5 -2.4 L-2 -11 L-5.5 -11 L-1.5 -2.4 L-8.5 -1.8 L-11.5 -6 L-14 -6 L-12 0 L-14 6 L-11.5 6 L-8.5 1.8 L-1.5 2.4 L-5.5 11 L-2 11 L5 2.4 Z" fill="#fff" stroke="${cur}" stroke-width="1.1" stroke-linejoin="round"/><circle cx="7" cy="0" r="1.3" fill="${cur}"/></g></svg>`;
 }
 function vHome(m){
   const lv=curLv(),li=LV.indexOf(lv),lvIds=BYLV[lv],frac=lvIds.length?okCount(lvIds)/lvIds.length:0;
@@ -4825,10 +4840,10 @@ function vHome(m){
   <div class="lvprog" style="--lv:${LVCOL[lv]}"><span class="lvb">${lv}</span><span class="lvbar"><i style="width:${Math.round(frac*100)}%"></i></span><b>${Math.round(frac*100)} %</b>${next?`<span class="lvb nx">${next}</span>`:""}</div>
   <p>${!lt&&!S.level?"Commence par le test de niveau (10 à 15 minutes) : l'appli saura où te faire démarrer.":due?`${due} question${due>1?"s":""} à revoir aujourd'hui, au bon moment pour les retenir.`:`${Math.round(frac*100)} % du niveau ${lv} réussi.`}</p>
   <div class="kpis">
-    <div><b>${lt?lt.level:"—"}</b><small>🎯 niveau estimé</small></div>
-    <div><b>${ms}</b><small>✅ réussie${ms>1?"s":""}</small></div>
-    <div><b>${streak()}</b><small>🔥 jour${streak()>1?"s":""} de suite</small></div>
-    <div><b>${acc===null?"—":acc+" %"}</b><small>📈 réussite</small></div>
+    <div style="--kc:#ff7657"><span class="ki">🎯</span><b>${lt?lt.level:"—"}</b><small>niveau estimé</small></div>
+    <div style="--kc:#3ccf8e"><span class="ki">✅</span><b>${ms}</b><small>réussie${ms>1?"s":""}</small></div>
+    <div style="--kc:#ffb020"><span class="ki">🔥</span><b>${streak()}</b><small>jour${streak()>1?"s":""} de suite</small></div>
+    <div style="--kc:#8f7bff"><span class="ki">📈</span><b>${acc===null?"—":acc+" %"}</b><small>réussite</small></div>
   </div>
   <div class="cta">${!lt&&!S.level?`<button class="btn acc" data-tab="test">Passer le test</button><button class="btn ghost" data-act="daily">Commencer en A1</button>`:`<button class="btn acc" data-act="daily">Session du jour${due?` (${Math.min(due,10)} à revoir)`:""}</button><button class="btn ghost" data-act="wrong">Mes erreurs</button>`}</div>
   </div>`;
@@ -5513,7 +5528,12 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 const hosted=(location.protocol==="https:"||location.hostname==="localhost")&&!framed;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(cur.view==="home"||cur.view==="settings")draw();});
 window.addEventListener("appinstalled",()=>{deferred=null;toast("English Flight est installée.");});
-if("serviceWorker" in navigator&&hosted){try{navigator.serviceWorker.register("sw.js").catch(()=>{});}catch(e){}}
+if("serviceWorker" in navigator&&hosted){try{
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});
+  /* Une nouvelle version vient de s'installer : on recharge une fois pour l'afficher. */
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;location.reload();}});
+}catch(e){}}
 function installHelp(){
   if(standalone())return `<p>L'appli est installée et fonctionne hors ligne.</p>`;
   if(deferred)return `<p>Installe English Flight sur ton écran d'accueil : elle s'ouvrira comme une appli et fonctionnera sans connexion.</p><div class="acts"><button class="btn acc sm" data-act="install">Installer l'appli</button></div>`;
