@@ -129,6 +129,25 @@ async def main():
         await pg.fill('#cji', 'zzz'); await pg.press('#cji', 'Enter')
         check("conjugaison : correction affichée", await pg.query_selector('#cjfb .fb.ko') is not None)
         check("mention en bas de page", await pg.query_selector('footer.credit') is not None)
+        # v11 : cours de conjugaison dans la page Cours, exigés pour le diplôme
+        r = await pg.evaluate('''()=>{const E=window.__EF;return E.LV.filter(lv=>!E.CT.some(c=>c[3]===lv));}''')
+        check("conjugaison : au moins un cours par niveau", not r, r)
+        r = await pg.evaluate('''()=>window.__EF.diplStatus("A1").steps.some(s=>/conjugaison/.test(s.t))''')
+        check("diplômes : étape conjugaison", r)
+        await pg.click('nav >> text=Cours'); await pg.click('[data-course=A1]')
+        check("cours : conjugaison dans la page Cours", await pg.query_selector('[data-cjc=ps]') is not None)
+        await pg.click('[data-cjc=ps]')
+        check("cours de conjugaison : règle et tableau", await pg.query_selector('.cjtab') is not None)
+        await pg.click('[data-cjcgo=ps]')
+        for _ in range(12):
+            s_ = await pg.evaluate('''()=>{const E=window.__EF;const t=document.querySelector(".cjcard .cjv").textContent,w=document.querySelector(".cjp b").textContent,f=document.querySelector(".cjf").className;
+              const fm=/fp/.test(f)?"+":/fm/.test(f)?"-":"?";return E.cjShow({t:"ps",f:fm,b:t,su:w});}''')
+            await pg.fill('#cji', s_); await pg.press('#cji', 'Enter'); await pg.click('[data-cjnext]')
+        r = await pg.evaluate('''()=>window.__EF.cjCourseDone("ps")''')
+        check("cours de conjugaison : série réussie = cours terminé", r)
+        await pg.click('nav >> text=Outils')
+        await pg.evaluate('''()=>{const b=document.createElement("button");b.dataset.cjopen="A1";b.hidden=true;document.body.appendChild(b);b.click();b.remove();}''')
+        check("outils : exercices de conjugaison toujours là", await pg.query_selector('[data-cjgo]') is not None)
 
         check("aucune erreur JavaScript", not errs, errs[:5])
         await b.close()

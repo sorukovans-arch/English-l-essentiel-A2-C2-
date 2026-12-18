@@ -148,16 +148,16 @@ let cur={view:"home"};const hist=[];
 function go(view,arg){hist.push(cur);cur={view,arg};draw();}
 function draw(){
   const v=cur.view;
-  const tabOf={home:"home",course:"course",lesson:"course",reads:"course",quiz:cur.arg&&cur.arg.from||"course",method:"home",intro:"home",about:"home",test:"test",diploma:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
+  const tabOf={home:"home",course:"course",lesson:"course",reads:"course",quiz:cur.arg&&cur.arg.from||"course",conjc:"course",method:"home",intro:"home",about:"home",test:"test",diploma:"test",cards:"cards",speak:"speak",settings:"home"}[v]||"home";
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tabOf));
-  $("#back").hidden=!["lesson","quiz","settings","method","about","reads","diploma"].includes(v);
+  $("#back").hidden=!["lesson","quiz","settings","method","about","reads","diploma","conjc"].includes(v);
   const w=$("#who");w.hidden=P.list.length<2;w.textContent=(P.list.find(p=>p.id===P.cur)||{}).name||"";
   const keep=PLAY&&v==="quiz"&&cur.arg&&cur.arg.ids&&ITEMS[cur.arg.ids[cur.arg.i]]&&ITEMS[cur.arg.ids[cur.arg.i]].L===PLAY.lid;
   if(!keep){if(PLAY)RPOS[PLAY.lid]=PLAY.i;if(hasTTS)try{speechSynthesis.cancel();}catch(e){}PLAY=null;}
   stopTimer();
   const h=document.querySelector(".hero");if(h)h.remove();
   const m=$("#main");
-  ({home:vHome,course:vCourse,lesson:vLesson,reads:vReads,quiz:vQuiz,test:vTest,cards:vTools,speak:vSpeak,settings:vSettings,method:vMethod,intro:vIntro,about:vAbout,diploma:vDiploma}[v]||vHome)(m,cur.arg);
+  ({home:vHome,course:vCourse,lesson:vLesson,reads:vReads,quiz:vQuiz,test:vTest,cards:vTools,speak:vSpeak,settings:vSettings,method:vMethod,intro:vIntro,about:vAbout,diploma:vDiploma,conjc:vConjCourse}[v]||vHome)(m,cur.arg);
   window.scrollTo(0,0);
 }
 function back(){cur=hist.pop()||{view:"home"};if(cur.view==="quiz")cur={view:"course"};draw();}
@@ -295,8 +295,8 @@ function vCourse(m,arg){
   <h2 style="font-size:26px;color:${LVCOL[lv]};margin-top:14px">${lv} · ${LVINFO(lv).name}</h2><p class="mute">${LVINFO(lv).can}</p>
   <p class="tag">${dn}/${ls.length} leçons terminées</p>
   <div class="list">${ls.map(lessonRow).join("")}</div>
-  <button class="row resume" data-cjopen="${lv}" style="${lvs(lv)};margin-top:14px"><span class="num ico">✍️</span><span class="grow"><b>Conjugaison ${lv}</b><span class="tag">Exercices écrits sur les temps du niveau, avec répétition des erreurs</span></span><span class="chev">›</span></button>
-  ${(()=>{const ds=diplStatus(lv);return `<button class="row resume" data-dipl="${lv}" style="${lvs(lv)};margin-top:14px"><span class="num ico ${ds.ok?"done":""}">🎓</span><span class="grow"><b>Diplôme ${lv}</b><span class="tag">${ds.ok?"✅ Obtenu : voir et imprimer":`${ds.n}/3 étapes : leçons, examen blanc, dictées`}</span></span><span class="chev">›</span></button>`;})()}
+  ${cjCourseRows(lv)}
+  ${(()=>{const ds=diplStatus(lv);return `<button class="row resume" data-dipl="${lv}" style="${lvs(lv)};margin-top:14px"><span class="num ico ${ds.ok?"done":""}">🎓</span><span class="grow"><b>Diplôme ${lv}</b><span class="tag">${ds.ok?"✅ Obtenu : voir et imprimer":`${ds.n}/${ds.steps.length} étapes : leçons, conjugaison, examen blanc, dictées`}</span></span><span class="chev">›</span></button>`;})()}
   <div class="acts"><button class="btn acc" data-practice="${lv}">Entraînement ${lv} (15 questions)</button>${lv!==curLv()?`<button class="btn ghost" data-setlv="${lv}">Travailler ce niveau</button>`:""}</div>
   ${rs.length?`<h3 style="font-size:20px;margin:26px 0 4px">📚 Lire & écouter (${lv})</h3><p class="mute small" style="margin:0 0 6px">Textes et dialogues lus à voix haute, avec questions de compréhension. Fonctionne hors ligne.</p><div class="list">${rs.map(lessonRow).join("")}</div>`:""}
   <h3 style="font-size:18px;margin:24px 0 4px">Pour aller plus loin (${lv}) <span class="tag" style="display:inline">· 🌐 connexion nécessaire</span></h3>${linkRows(RES[lv]||[])}

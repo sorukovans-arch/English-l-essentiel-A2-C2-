@@ -21,7 +21,7 @@ source/
 │   ├── app.js        logique principale (écrans, exercices, correction, progression, outils)
 │   ├── tools.js      verbes (conjugueur, Verbes éclair), jeux, examen blanc
 │   ├── dictee.js     dictées (correction mot à mot, statistiques) et diplômes de niveau
-│   ├── conj.js       exercices de conjugaison (A1 → C2, répétition des erreurs)
+│   ├── conj.js       conjugaison : exercices (Outils) et cours par temps (page Cours, exigés pour le diplôme)
 │   ├── data_*.js     le contenu (voir plus bas)
 ├── tests/test_app.py tests automatiques
 └── video/            générateur de la vidéo de présentation

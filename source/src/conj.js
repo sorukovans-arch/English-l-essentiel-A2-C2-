@@ -126,6 +126,7 @@ function cjRuleCard(c,open){
   return `<div class="cjrule" style="--lv:${LVCOL[c[3]]}"><div class="ch"><b>${c[1]}</b><span class="tag" style="display:inline">${c[2]} · ${c[3]}</span>${spk(c[6])}</div><p>${c[5]}</p><p class="cjex">${esc(c[6])}</p><small class="mute">🕒 Mot repère : <i>${esc(c[4])}</i></small></div>`;
 }
 function cjHtml(){
+  if(CJ&&CJ.course)CJ=null;
   const lv=CJLV||curLv();CJLV=lv;
   const avail=cjTensesFor(lv);
   if(!CJSEL||!CJSEL.every(t=>avail.includes(t))||!CJSEL.length)CJSEL=avail.filter(t=>CTM[t][3]===lv).concat(avail.filter(t=>CTM[t][3]!==lv)).slice(0,Math.max(2,avail.filter(t=>CTM[t][3]===lv).length));
@@ -193,27 +194,67 @@ function cjEndHtml(){
   return `<div class="sec" style="text-align:center"><div style="font-size:52px;line-height:1.1">${p===100?"🏆":p>=70?"🎉":"💪"}</div><div class="score">${CJ.ok}/${CJ.n}</div><p>${p===100?"Sans faute du premier coup !":p>=70?"Bonne série. Les erreurs ont été répétées jusqu'à être justes.":"Continue : refais une série avec les mêmes temps, la répétition va payer."}${rec?" Nouveau record pour le niveau "+CJLV+".":""}</p></div>
   <div class="cjstats">${Object.entries(byT).map(([t,v])=>{const q=Math.round(100*v[0]/v[1]);return `<div class="cjs"><span>${CTM[t][1]}</span><span class="bar"><i style="width:${q}%;background:${q>=80?"var(--ok)":q>=50?"#f0a500":"var(--ko)"}"></i></span><b>${v[0]}/${v[1]}</b></div>`;}).join("")}</div>
   ${CJ.wrong.length?`<h3 style="font-size:18px;margin:16px 0 6px">À retenir</h3>${CJ.wrong.map(q=>`<div class="ex"><div class="t"><div class="fr">${CTM[q.t][1]} · ${esc(q.n||q.su)} + ${esc(q.b)}</div><div class="en">✓ ${esc(cjShow(q))}</div></div>${spk(cjShow(q))}</div>`).join("")}`:""}
-  <div class="acts" style="margin-top:18px">${CJ.wrong.length?`<button class="btn acc" data-cjredo="1">Refaire mes ${CJ.wrong.length} erreur${CJ.wrong.length>1?"s":""}</button>`:""}<button class="btn" data-cjgo="1">Nouvelle série</button><button class="btn ghost" data-cjquit="1">Changer les temps</button></div>`;
+  ${CJ.course&&CJ.full?(p>=CJ_PASS?`<div class="note tip"><b>✅ Cours terminé</b>Tu as réussi ${p} % du premier coup : ce cours compte pour ton diplôme ${CTM[CJ.course][3]}.</div>`:`<div class="note"><b>Encore un effort</b>Il faut ${CJ_PASS} % du premier coup pour terminer ce cours. Refais une série : les verbes changent à chaque fois.</div>`):""}
+  <div class="acts" style="margin-top:18px">${CJ.wrong.length?`<button class="btn acc" data-cjredo="1">Refaire mes ${CJ.wrong.length} erreur${CJ.wrong.length>1?"s":""}</button>`:""}${CJ.course?`<button class="btn" data-cjcgo="${CJ.course}">Nouvelle série</button><button class="btn ghost" data-cjquit="1">Revoir la leçon</button><button class="btn ghost" data-course="${CTM[CJ.course][3]}">Cours ${CTM[CJ.course][3]}</button>`:`<button class="btn" data-cjgo="1">Nouvelle série</button><button class="btn ghost" data-cjquit="1">Changer les temps</button>`}</div>`;
 }
-function cjStart(list){
-  CJ={list,i:0,ok:0,n:list.length,wrong:[],done:false,end:false};
+function cjStart(list,course,full){
+  CJ={list,i:0,ok:0,n:list.length,wrong:[],done:false,end:false,course:course||null,full:!!full};
   draw();
 }
 function cjBind(){
   const f=$("#cjform");if(f){f.onsubmit=e=>{e.preventDefault();cjCheck($("#cji").value);};const i=$("#cji");setTimeout(()=>{try{i.focus({preventScroll:true});}catch(e){}},60);}
 }
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-cjlv],[data-cjt],[data-cjf],[data-cjall],[data-cjgo],[data-cjnext],[data-cjquit],[data-cjredo],[data-cjhelp],[data-cjopen]");if(!t)return;
+  const t=e.target.closest("[data-cjlv],[data-cjt],[data-cjf],[data-cjall],[data-cjgo],[data-cjnext],[data-cjquit],[data-cjredo],[data-cjhelp],[data-cjopen],[data-cjc],[data-cjcgo]");if(!t)return;
   e.stopPropagation();const d=t.dataset;
   if(d.cjopen){TOOL="verbs";VSUB="drill";CJLV=d.cjopen;CJSEL=null;CJ=null;hist.push(cur);cur={view:"cards"};draw();return;}
   if(d.cjlv){CJLV=d.cjlv;CJSEL=null;draw();return;}
   if(d.cjt){const k=d.cjt;CJSEL=CJSEL.includes(k)?CJSEL.filter(x=>x!==k):CJSEL.concat(k);if(!CJSEL.length){CJSEL=[k];toast("Garde au moins un temps.");}draw();return;}
   if(d.cjf){const k=d.cjf;CJF=CJF.includes(k)?CJF.filter(x=>x!==k):CJF.concat(k);if(!CJF.length){CJF=[k];toast("Garde au moins une forme.");}draw();return;}
   if(d.cjall){const av=cjTensesFor(CJLV);CJSEL=d.cjall==="lv"?av.filter(x=>CTM[x][3]===CJLV):av;draw();return;}
+  if(d.cjc){CJ=null;go("conjc",d.cjc);return;}
+  if(d.cjcgo){const c=CTM[d.cjcgo];CJLV=c[3];cjStart(cjMake(c[3],[c[0]],["+","-","?"],12),c[0],true);return;}
   if(d.cjgo){cjStart(cjMake(CJLV,CJSEL,CJF,12));return;}
-  if(d.cjredo){const w=CJ.wrong.map(q=>Object.assign({},q,{rep:false}));cjStart(shuffle(w.concat(w.map(q=>Object.assign({},q)))).slice(0,12));return;}
+  if(d.cjredo){const w=CJ.wrong.map(q=>Object.assign({},q,{rep:false}));cjStart(shuffle(w.concat(w.map(q=>Object.assign({},q)))).slice(0,12),CJ.course,false);return;}
   if(d.cjquit){CJ=null;draw();return;}
   if(d.cjhelp){const h=$("#cjhelp");if(h)h.hidden=!h.hidden;return;}
-  if(d.cjnext){CJ.i++;CJ.done=false;if(CJ.i>=CJ.list.length){CJ.end=true;const st=cjState();st.n++;const p=Math.round(100*CJ.ok/CJ.n);if(p>(st.best[CJLV]||0))st.best[CJLV]=p;save();}draw();return;}
+  if(d.cjnext){CJ.i++;CJ.done=false;if(CJ.i>=CJ.list.length){CJ.end=true;const st=cjState();st.n++;const p=Math.round(100*CJ.ok/CJ.n);if(p>(st.best[CJLV]||0))st.best[CJLV]=p;
+    if(CJ.course&&CJ.full){st.c=st.c||{};if(p>(st.c[CJ.course]||0))st.c[CJ.course]=p;}save();}draw();return;}
 },true);
-if(window.__EF)Object.assign(window.__EF,{cjAnswers,cjRight,cjMake,cjShow,CT});
+/* ---------- cours de conjugaison (page Cours) ----------
+   Un cours par temps, rangé au niveau du temps. Il est terminé quand une série complète
+   de 12 verbes est réussie à CJ_PASS % du premier coup (S.cj.c[temps] = meilleur score).
+   Les cours d'un niveau comptent pour le diplôme (voir diplStatus). */
+const CJ_PASS=80;
+function cjCourses(lv){return CT.filter(c=>c[3]===lv);}
+function cjCourseDone(t){return (cjState().c||{})[t]>=CJ_PASS;}
+function cjCourseRows(lv){
+  const cs=cjCourses(lv),dn=cs.filter(c=>cjCourseDone(c[0])).length;
+  return `<h3 style="font-size:20px;margin:26px 0 4px">✍️ Conjugaison (${lv})</h3><p class="mute small" style="margin:0 0 6px">${dn}/${cs.length} cours terminés. Un cours est terminé quand tu réussis une série de 12 verbes à ${CJ_PASS} % du premier coup. Ils comptent pour le diplôme ${lv}.</p>
+  <div class="list">${cs.map(c=>{const b=(cjState().c||{})[c[0]],ok=b>=CJ_PASS;return `<button class="row" data-cjc="${c[0]}" style="${lvs(lv)}"><span class="num ico ${ok?"done":""}">${ok?"✓":"✍️"}</span><span class="grow"><b>${c[1]}</b><span class="tag">${c[2]}${b!==undefined?` · meilleur score : ${b} %`:""}${ok?" · ✓ terminé":""}</span></span><span class="chev">›</span></button>`;}).join("")}</div>
+  <p class="small" style="margin:8px 0 0"><button class="btn ghost sm" data-cjopen="${lv}">Exercices libres (plusieurs temps) dans Outils</button></p>`;
+}
+function cjTable(c){
+  const t=c[0],sh=(q)=>cjShow(q);
+  if(CJ_PASSIVE.includes(t)){
+    const rows=[["the report","the letters","write"],["the bridge","the houses","build"]].flatMap(([a,b,v])=>[[a,true,v],[b,false,v]]);
+    return `<table class="cjtab"><thead><tr><th>➕</th><th>➖</th><th>❓</th></tr></thead><tbody>${rows.map(([n,sg,b])=>`<tr>${["+","-","?"].map(f=>`<td>${esc(sh({t,f,b,n,sg}))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  const subs=[["I","I"],["you","you"],["he","he / she / it"],["we","we"],["they","they"]],fms=CJ_AFF_ONLY.includes(t)?["+"]:["+","-","?"];
+  const tab=b=>`<p class="small" style="margin:10px 0 4px"><b>${b}</b> <small class="mute">(${esc(vInfo(b).fr||"")})</small></p><table class="cjtab"><thead><tr><th></th>${fms.map(f=>`<th>${f==="+"?"➕":f==="-"?"➖":"❓"}</th>`).join("")}</tr></thead><tbody>${subs.map(([su,l])=>`<tr><th>${l}</th>${fms.map(f=>`<td>${esc(sh({t,f,b,su}))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return tab("work")+tab("go");   // un verbe régulier, un irrégulier
+}
+function vConjCourse(m,t){
+  const c=CTM[t];if(!c){go("course");return;}
+  if(CJ&&CJ.course!==t)CJ=null;
+  if(CJ&&!CJ.end){m.innerHTML=`<section class="sec" style="${lvs(c[3])}">${cjQHtml()}</section>`;cjBind();return;}
+  if(CJ&&CJ.end){m.innerHTML=`<section class="sec" style="${lvs(c[3])}">${cjEndHtml()}</section>`;return;}
+  const b=(cjState().c||{})[t],ok=b>=CJ_PASS,i=cjCourses(c[3]).indexOf(c),nx=cjCourses(c[3])[i+1];
+  m.innerHTML=`<section class="sec" style="${lvs(c[3])}"><span class="kind">✍️ Conjugaison · ${c[3]}</span><h2>${c[1]} <small class="mute" style="font-size:16px">${c[2]}</small></h2>
+  ${ok?`<div class="note tip"><b>✅ Cours terminé</b>Meilleur score : ${b} %. Tu peux refaire des séries pour t'entraîner.</div>`:""}
+  <h3 style="font-size:18px;margin:14px 0 6px">1. La règle</h3>${cjRuleCard(c)}
+  <h3 style="font-size:18px;margin:16px 0 6px">2. Le tableau</h3><p class="mute small" style="margin:0">Lis chaque ligne à voix haute. Les formes courtes (don't, she's, I'll) s'utilisent à l'oral.</p>${cjTable(c)}
+  <h3 style="font-size:18px;margin:16px 0 6px">3. À toi</h3><p>Écris <b>12 verbes</b> à ce temps (affirmatif, négatif, question). Une erreur revient 3 questions plus tard. Pour terminer le cours : <b>${CJ_PASS} % du premier coup</b>${b!==undefined?` (ton meilleur score : ${b} %)`:""}.</p>
+  <div class="acts"><button class="btn acc" data-cjcgo="${t}">✍️ Commencer (12 verbes)</button>${nx?`<button class="btn ghost" data-cjc="${nx[0]}">Cours suivant : ${nx[1]}</button>`:""}<button class="btn ghost" data-course="${c[3]}">Cours ${c[3]}</button></div></section>`;
+}
+if(window.__EF)Object.assign(window.__EF,{cjAnswers,cjRight,cjMake,cjShow,CT,cjCourseDone,CJ_PASS});

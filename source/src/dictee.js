@@ -107,22 +107,23 @@ function diplStatus(lv){
   const st=dState(),dl=DICLV(lv),dOk=dl.filter(d=>(st.best[d.id]||0)>=70).length,need=Math.min(2,dl.length);
   const steps=[
     {ok:dn===ls.length,t:`Terminer les ${ls.length} leçons du niveau`,v:`${dn}/${ls.length}`,btn:`<button class="btn ghost sm" data-course="${lv}">Cours ${lv}</button>`},
+    (()=>{const cs=cjCourses(lv),cd=cs.filter(c=>cjCourseDone(c[0])).length;return {ok:cd===cs.length,t:`Terminer les ${cs.length} cours de conjugaison du niveau`,v:`${cd}/${cs.length}`,btn:`<button class="btn ghost sm" data-course="${lv}">Cours ${lv}</button>`};})(),
     {ok:best!==null&&best>=80,t:`Réussir l'examen blanc ${lv} (${EXAMN} questions) avec 80 % ou plus`,v:best===null?"pas encore passé":`meilleur score : ${best} %`,btn:`<button class="btn ghost sm" data-exam="${lv}">Passer l'examen</button>`},
     {ok:dOk>=need,t:`Réussir ${need} dictées ${lv} avec 70 % ou plus`,v:`${dOk}/${need}`,btn:`<button class="btn ghost sm" data-tab="cards" data-tool="dictee" data-dclv2="${lv}">Dictées ${lv}</button>`}];
-  const ok=steps.every(s=>s.ok);
+  const ok=steps.every(s=>s.ok)||!!(S.dipl&&S.dipl[lv]);   // un diplôme déjà obtenu reste acquis
   if(ok){S.dipl=S.dipl||{};if(!S.dipl[lv]){S.dipl[lv]={date:Date.now(),score:best};save();}}
   return {steps,ok,best,n:steps.filter(s=>s.ok).length};
 }
 function diplBox(){
-  return `<section class="sec"><div style="font-size:40px">🎓</div><h2>Mes diplômes</h2><p>Un diplôme English Flight par niveau. Pour l'obtenir : <b>toutes les leçons</b> du niveau, <b>l'examen blanc à 80 %</b> et <b>2 dictées réussies</b>. Il se télécharge en PDF ou s'imprime.</p>
-  <div class="list">${LV.map(lv=>{const s=diplStatus(lv);return `<button class="row" data-dipl="${lv}" style="${lvs(lv)}"><span class="num ico ${s.ok?"done":""}">${s.ok?"🎓":lv}</span><span class="grow"><b>Diplôme ${lv} · ${esc(LVINFO(lv).name)}</b><span class="tag">${s.ok?`✅ Obtenu le ${fmtDate(S.dipl[lv].date)}`:`${s.n}/3 étapes validées`}</span><span class="bar"><i style="width:${100*s.n/3}%"></i></span></span><span class="chev">›</span></button>`;}).join("")}</div></section>`;
+  return `<section class="sec"><div style="font-size:40px">🎓</div><h2>Mes diplômes</h2><p>Un diplôme English Flight par niveau. Pour l'obtenir : <b>toutes les leçons</b> du niveau, <b>tous les cours de conjugaison</b> du niveau, <b>l'examen blanc à 80 %</b> et <b>2 dictées réussies</b>. Il se télécharge en PDF ou s'imprime.</p>
+  <div class="list">${LV.map(lv=>{const s=diplStatus(lv);return `<button class="row" data-dipl="${lv}" style="${lvs(lv)}"><span class="num ico ${s.ok?"done":""}">${s.ok?"🎓":lv}</span><span class="grow"><b>Diplôme ${lv} · ${esc(LVINFO(lv).name)}</b><span class="tag">${s.ok?`✅ Obtenu le ${fmtDate(S.dipl[lv].date)}`:`${s.n}/${s.steps.length} étapes validées`}</span><span class="bar"><i style="width:${100*s.n/s.steps.length}%"></i></span></span><span class="chev">›</span></button>`;}).join("")}</div></section>`;
 }
 function vDiploma(m,lv){
   lv=lv||curLv();const s=diplStatus(lv),L=LVINFO(lv);
   const name=(P.list.find(p=>p.id===P.cur)||{}).name||"";
   if(!s.ok){
     m.innerHTML=`<section class="sec" style="${lvs(lv)}"><span class="kind">🎓 Diplôme ${lv}</span><h2>${esc(L.name)}</h2><p class="mute">${esc(L.can)}</p>
-    <p>Encore ${3-s.n} étape${3-s.n>1?"s":""} pour obtenir ton diplôme :</p>
+    <p>Encore ${s.steps.length-s.n} étape${s.steps.length-s.n>1?"s":""} pour obtenir ton diplôme :</p>
     <ul class="dipl-steps">${s.steps.map(x=>`<li class="${x.ok?"on":""}"><span class="ck">${x.ok?"✓":""}</span><span class="grow"><b>${x.t}</b><span class="tag">${x.v}</span></span>${x.ok?"":x.btn}</li>`).join("")}</ul>
     <p class="mute small">Ces exigences rendent le diplôme crédible : il prouve que tu as travaillé tout le programme du niveau et que tu l'as réussi en conditions d'examen.</p></section>`;
     return;
@@ -133,7 +134,7 @@ function vDiploma(m,lv){
   <h1>Diplôme de réussite</h1><p>décerné à</p><div class="nm">${esc(name)}</div>
   <p>pour avoir validé le niveau</p><div class="lvb">${lv}</div><p style="font-size:18px;font-weight:800;color:#13203a">${esc(L.name)}</p>
   <p>${esc(L.can)}</p>
-  <p class="sm">${nl} leçons terminées · examen blanc : ${s.best} % · ${nd} dictées réussies</p>
+  <p class="sm">${nl} leçons terminées · ${cjCourses(lv).length} cours de conjugaison · examen blanc : ${s.best} % · ${nd} dictées réussies</p>
   <div class="sig"><span>Obtenu le ${fmtDate(d.date)}</span><span>English Flight</span></div>
   <p class="sm" style="margin-top:14px">Attestation de progression délivrée par l'appli English Flight. Elle ne remplace pas une certification officielle (Cambridge, IELTS, TOEIC…).</p></div>
   <div class="noprint"><label class="f" for="dname">Nom sur le diplôme</label><input class="f" id="dname" value="${esc(name)}" maxlength="40">
