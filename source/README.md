@@ -20,6 +20,7 @@ source/
 │   ├── shell.html    squelette HTML + tout le CSS (/*DATA*/ et /*APP*/ sont remplacés au build)
 │   ├── app.js        logique principale (écrans, exercices, correction, progression, outils)
 │   ├── tools.js      verbes (conjugueur, Verbes éclair), jeux, examen blanc
+│   ├── dictee.js     dictées (correction mot à mot, statistiques) et diplômes de niveau
 │   ├── data_*.js     le contenu (voir plus bas)
 ├── tests/test_app.py tests automatiques
 └── video/            générateur de la vidéo de présentation
@@ -52,6 +53,8 @@ L'ordre de chargement est défini dans `build.py` (liste `data`).
 | `data_verbs.js` | 156 verbes irréguliers (`VERBS2`), verbes réguliers courants, règles de doublement |
 | `data_vocab.js`, `data_vocab2.js`, `data_casual.js` | phrases et mots par situation (registre standard / décontracté) ; les thèmes sont déclarés dans `GROUPS` (app.js) |
 | `data_res.js` | ressources externes par niveau |
+| `data_plus.js`, `data_plus2.js` | v8 : exercices ajoutés à la fin des leçons (`addQ`), 4 leçons de vocabulaire (A1-15, A1-16, A2-14, B1-13), mémos traduits (`MEMOX`), explications détaillées (`XPLUS`) |
+| `data_dictee.js` | v8 : dictées par niveau (`DICTEES`) ; ne pas changer les `id` (les records y sont liés) |
 
 ### Format d'une leçon
 

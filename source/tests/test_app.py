@@ -84,6 +84,31 @@ async def main():
             await pg.click('.opt.idk')
         check("test de niveau jusqu'au résultat", await pg.query_selector('.score') is not None)
 
+        # v8 : dictées (chaque phrase recopiée = 100 %), mode Écrire sur une question à choix, diplômes
+        r2 = await pg.evaluate(r'''()=>{const E=window.__EF;const bad=[];
+          for(const d of E.DICTEES)for(const s of d.s){const a=E.dAlign(s[0],s[0]);if(a.good!==a.tot||a.extra)bad.push(d.id+": "+s[0]);
+            const b=E.dAlign(s[0],s[0].toLowerCase().replace(/[.,!?;:]/g,""));if(b.good!==b.tot)bad.push(d.id+" (sans ponctuation): "+s[0]);}
+          const ids=new Set();E.DICTEES.forEach(d=>{if(ids.has(d.id))bad.push("id en double "+d.id);ids.add(d.id);});
+          const per={};E.DICTEES.forEach(d=>per[d.lv]=(per[d.lv]||0)+1);
+          return {bad,per}}''')
+        check("dictées : texte recopié = 100 %", not r2['bad'], r2['bad'][:5])
+        check("au moins 2 dictées par niveau", all(r2['per'].get(k, 0) >= 2 for k in ["A1","A2","B1","B2","C1","C2"]), r2['per'])
+        await pg.click('nav >> text=Cours'); await pg.click('[data-course=A1]'); await pg.click('[data-lesson="A1-6"]'); await pg.click('[data-rel="A1-6"]')
+        await pg.click('[data-mode=hard]')
+        check("mode Écrire : champ de saisie pour un QCM en anglais", await pg.query_selector('#ai') is not None and not await pg.query_selector('.opt'))
+        await pg.fill('#ai', 'has'); await pg.press('#ai', 'Enter')
+        check("mode Écrire : réponse tapée acceptée", await pg.query_selector('.fb.ok') is not None)
+        await pg.click('[data-mode=easy]')
+        await pg.click('nav >> text=Outils'); await pg.click('.tseg [data-tool=dictee]')
+        check("dictées : liste affichée", await pg.query_selector('[data-dic="D-A1-1"]') is not None)
+        await pg.click('[data-dic="D-A1-1"]'); await pg.fill('#dta', 'Hello, my name is Emma.'); await pg.click('[data-dact=check]')
+        check("dictées : phrase juste = parfait", await pg.query_selector('.fb.ok') is not None)
+        await pg.click('[data-dact=quit]')
+        await pg.click('nav >> text=Test')
+        check("diplômes : rubrique affichée", await pg.query_selector('[data-dipl=A1]') is not None)
+        await pg.click('[data-dipl=A1]')
+        check("diplômes : étapes affichées", await pg.query_selector('.dipl-steps') is not None)
+
         check("aucune erreur JavaScript", not errs, errs[:5])
         await b.close()
     print("\n" + ("TOUT EST OK" if not FAIL else f"{len(FAIL)} ÉCHEC(S) : {FAIL}"))

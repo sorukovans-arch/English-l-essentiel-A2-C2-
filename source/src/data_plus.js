@@ -1,0 +1,201 @@
+/* v8 : contenu supplémentaire (audit utilisateur v1).
+   Les exercices sont AJOUTÉS à la fin des leçons existantes (jamais réordonner : la progression en dépend).
+   « §texte » en fin d'exercice = traduction française. */
+function addQ(id,qs){
+  const l=LESSONS.find(x=>x.id===id);if(!l||!Array.isArray(l.q))return;
+  qs.forEach(s=>{const k=s.indexOf("§"),n=l.q.length+1;if(k>=0){TRANS[id+"-"+n]=s.slice(k+1);s=s.slice(0,k);}l.q.push(s);});
+}
+const QPLUS={
+/* ---------- A1 ---------- */
+"A1-1":[
+"mc|«Au revoir» =|Goodbye|Goodbye (ou Bye) = au revoir. Hello = bonjour.|Hello;Goodbye;Good morning|Goodbye!§Au revoir !",
+"mc|What's your ___? — Tom.|name|What's your name? = comment tu t'appelles ? Mot à mot : « quel est ton nom ? ».|name;age;from|What's your name? — Tom.§Comment tu t'appelles ? — Tom.",
+"mc|Where are you ___? — I'm from Italy.|from|Where are you from? = d'où viens-tu ? En anglais, from reste à la fin de la question.|of;from;at|Where are you from? — I'm from Italy.§D'où viens-tu ? — Je viens d'Italie.",
+"fill|Good ___! (bonsoir, en arrivant)|evening|Good evening = bonsoir quand on arrive. Good night = seulement quand on part dormir.|Good evening!§Bonsoir !",
+"fix|I am call Marie.|My name is Marie.;I'm Marie.;I'm called Marie.|« Je m'appelle » ne se traduit pas mot à mot : on dit My name is… ou simplement I'm….§Je m'appelle Marie.",
+"tr|Enchanté, je m'appelle Paul.|Nice to meet you, I'm Paul.;Nice to meet you, my name is Paul.|Nice to meet you = enchanté(e). Puis My name is… ou I'm…."],
+"A1-2":[
+"mc|You ___ my friend.|are|Avec you, be devient toujours are, même pour une seule personne.|is;are;am|You are my friend.§Tu es mon ami.",
+"mc|It ___ a big house.|is|It (une chose) → is. It's = it is.|is;are;am|It is a big house.§C'est une grande maison.",
+"mc|I ___ not tired.|am|Négation de be : on ajoute not après le verbe. I am not = I'm not.|am;do;is|I am not tired.§Je ne suis pas fatigué.",
+"fill|___ she your sister? (est-ce que)|Is|Pour poser une question avec be, on inverse : She is… → Is she… ?|Is she your sister?§Est-ce que c'est ta sœur ?",
+"fix|She is have 30 years.|She's 30.;She's 30 years old.|L'âge se dit avec be seulement : She's 30. Pas de have, et years old est facultatif.§Elle a 30 ans.",
+"tr|Nous sommes en retard.|We're late.|We → are. Être en retard = be late.",
+"tr|J'ai froid.|I'm cold.|Avoir froid = be cold : I'm cold. Jamais I have cold !"],
+"A1-3":[
+"mc|50 =|fifty|5 = five, mais 50 = fifty : le début change (fif-).|fifty;fiveteen;fivety",
+"mc|19 =|nineteen|De 13 à 19, on ajoute -teen : nine + teen = nineteen.|ninety;nineteen;nineten",
+"mc|«two hundred» =|200|Hundred = cent. Pas de s : two hundred.|20;200;2000",
+"fill|I have ___ (3) children.|three|3 = three. Le th se prononce langue entre les dents.|I have three children.§J'ai trois enfants.",
+"fill|The ticket costs ___ (30) pounds.|thirty|30 = thirty : on appuie sur le début (THIR-ty), alors que 13 = thir-TEEN.|The ticket costs thirty pounds.§Le billet coûte trente livres.",
+"fix|I have twenty one years.|I'm twenty-one.;I'm twenty-one years old.|Deux pièges : l'âge se dit avec be (I'm), et 21 s'écrit avec un trait d'union : twenty-one.§J'ai vingt et un ans."],
+"A1-4":[
+"mc|Dimanche =|Sunday|Sunday = dimanche ; Saturday = samedi. Les jours prennent une majuscule.|Saturday;Sunday;Monday",
+"mc|Août =|August|August = août. En anglais, les mois prennent une majuscule.|April;August;October",
+"mc|I go to the gym ___ the morning.|in|In the morning / in the afternoon / in the evening = le matin, l'après-midi, le soir. Mais : at night.|in;on;at|I go to the gym in the morning.§Je vais à la salle de sport le matin.",
+"fill|My birthday is ___ the 5th of May.|on|Une date précise → on : on the 5th of May, on Monday.|My birthday is on the 5th of May.§Mon anniversaire est le 5 mai.",
+"fill|What ___ is it? — It's six o'clock.|time|What time is it? = quelle heure est-il ?|What time is it? — It's six o'clock.§Quelle heure est-il ? — Il est six heures.",
+"tr|À lundi !|See you on Monday!;See you Monday!|See you… = à… (on se revoit). Monday prend une majuscule."],
+"A1-5":[
+"mc|She is ___ engineer.|an|Engineer commence par un son de voyelle (« en- ») → an. En anglais, on met a / an devant un métier.|a;an;the|She is an engineer.§Elle est ingénieure.",
+"mc|one baby → two ___|babies|Consonne + y → ies : baby → babies, city → cities.|babys;babies;babyes|one baby → two babies§un bébé → deux bébés",
+"mc|one woman → two ___|women|Pluriel irrégulier : woman → women (on prononce « wi-min »).|womans;women;womens|one woman → two women§une femme → deux femmes",
+"fix|The life is beautiful.|Life is beautiful.|Pour parler en général, pas de the : life, love, music, nature… (la vie = life).§La vie est belle.",
+"fill|It's ___ (une) university in London.|a|University se prononce « you- » : c'est un son de consonne → a.|It's a university in London.§C'est une université à Londres.",
+"fill|I'll be there in ___ (une) hour.|an|Dans hour, le h ne se prononce pas : le mot commence par un son de voyelle → an.|I'll be there in an hour.§Je serai là dans une heure.",
+"tr|J'ai deux enfants.|I have two children.;I've got two children.|Child → children : pluriel irrégulier, sans s."],
+"A1-6":[
+"mc|They ___ a big house.|have|They → have. Seuls he / she / it prennent has.|has;have;are|They have a big house.§Ils ont une grande maison.",
+"mc|Le frère de mon père est mon…|uncle|Uncle = oncle ; aunt = tante ; nephew = neveu.|uncle;nephew;cousin",
+"mc|La fille de mes parents (pas moi) est ma…|sister|Sister = sœur. Daughter = fille, mais au sens « l'enfant de quelqu'un ».|sister;daughter;wife",
+"mc|___ she got a car?|Has|Avec have got, la question se fait en inversant : She has got → Has she got… ?|Does;Has;Is|Has she got a car?§Est-ce qu'elle a une voiture ?",
+"fill|He ___ (ne pas avoir) any children.|doesn't have;hasn't got|He → doesn't have. Après doesn't, le verbe reste à la base : jamais doesn't has.|He doesn't have any children.§Il n'a pas d'enfants.",
+"fill|This is my ___ (mari).|husband|Husband = mari ; wife = femme (épouse).|This is my husband.§Voici mon mari.",
+"tr|C'est la voiture de mon frère.|It's my brother's car.;This is my brother's car.;That's my brother's car.|Le 's : le propriétaire d'abord → my brother's car (la voiture de mon frère)."],
+"A1-7":[
+"mc|My sister ___ TV every evening.|watches|He / she → + s. Après ch, sh, s, x, on ajoute -es : watch → watches.|watch;watchs;watches|My sister watches TV every evening.§Ma sœur regarde la télé tous les soirs.",
+"mc|We ___ work on Sundays.|don't|We → don't + verbe. Doesn't seulement avec he / she / it.|doesn't;don't;aren't|We don't work on Sundays.§Nous ne travaillons pas le dimanche.",
+"mc|___ he play football?|Does|Question avec he / she / it → Does + verbe sans s.|Do;Does;Is|Does he play football?§Est-ce qu'il joue au foot ?",
+"fill|She ___ (go) to school by bus.|goes|Go → goes : après o, on ajoute -es avec he / she / it (do → does, go → goes).|She goes to school by bus.§Elle va à l'école en bus.",
+"fill|He ___ (have) breakfast at 7.|has|Have devient has avec he / she / it.|He has breakfast at 7.§Il prend son petit-déjeuner à 7 heures.",
+"fix|She don't like coffee.|She doesn't like coffee.|Avec she → doesn't (does not). Don't seulement avec I, you, we, they.§Elle n'aime pas le café.",
+"tr|Il habite à Londres.|He lives in London.|He → verbe + s : lives. « À » + ville = in."],
+"A1-8":[
+"mc|___ is the toilet, please?|Where|Where = où (un lieu).|What;Where;Who|Where is the toilet, please?§Où sont les toilettes, s'il vous plaît ?",
+"mc|___ are you sad? — Because I'm tired.|Why|Why = pourquoi. On répond avec Because… (parce que).|Why;How;What|Why are you sad? — Because I'm tired.§Pourquoi es-tu triste ? — Parce que je suis fatigué.",
+"mc|___ is your favourite colour? — Blue.|What|What = quel, quoi. What's your favourite… ? = quel est ton… préféré ?|What;Who;Where|What is your favourite colour? — Blue.§Quelle est ta couleur préférée ? — Le bleu.",
+"fill|___ much is the coffee? (combien)|How|How much = combien, pour un prix ou une quantité qu'on ne compte pas.|How much is the coffee?§Combien coûte le café ?",
+"fill|Where ___ you live? (question au présent)|do|Mot-question + do + sujet + verbe : Where do you live?|Where do you live?§Où habites-tu ?",
+"tr|Comment ça va ?|How are you?|How are you? = comment vas-tu ? Réponse : I'm fine, thanks.",
+"tr|Qui est-ce ?|Who is it?;Who is that?|Who = qui."],
+"A1-9":[
+"mc|délicieux =|delicious|-eux → -ous : délicieux → delicious.|delicieus;delicious;delicioux",
+"mc|exactement =|exactly|-ment (adverbe) → -ly : exactement → exactly.|exactment;exactly;exactely",
+"mc|touriste =|tourist|-iste → -ist : touriste → tourist, artiste → artist.|touriste;tourist;tourism",
+"mc|«sensible», en anglais, veut dire…|raisonnable|Faux ami ! Sensible = raisonnable. Pour dire « sensible » : sensitive.|sensible;raisonnable;sensuel",
+"fill|The castle is very ___ (historique).|historic;historical|-ique → -ic : historique → historic (on dit aussi historical).|The castle is very historic.§Le château est très historique.",
+"fill|He's a famous ___ (acteur).|actor|-eur → -or : acteur → actor, docteur → doctor.|He's a famous actor.§C'est un acteur célèbre.",
+"tr|C'est une situation dangereuse.|It's a dangerous situation.;This is a dangerous situation.;That's a dangerous situation.|Dangereux → dangerous. L'adjectif se place avant le nom."],
+"A1-10":[
+"mc|I like ___ shoes. (ces chaussures-ci)|these|Shoes est au pluriel et elles sont près de moi → these.|this;these;those|I like these shoes.§J'aime ces chaussures.",
+"mc|Look at ___ car over there!|that|Une seule voiture, là-bas → that.|this;that;these|Look at that car over there!§Regarde cette voiture là-bas !",
+"mc|She has ___.|blue eyes|L'adjectif se place avant le nom et ne prend jamais de s : blue eyes.|eyes blue;blue eyes;blues eyes|She has blue eyes.§Elle a les yeux bleus.",
+"fill|What ___ is your jacket? — It's black.|colour;color|What colour… ? = de quelle couleur… ? (colour en britannique, color en américain).|What colour is your jacket? — It's black.§De quelle couleur est ta veste ? — Elle est noire.",
+"fix|I want the shirt red.|I want the red shirt.|L'adjectif se place avant le nom : the red shirt.§Je veux la chemise rouge.",
+"tr|J'aime ces chaussures noires.|I like these black shoes.;I love these black shoes.|These (plusieurs, ici) + adjectif avant le nom : these black shoes."],
+"A1-11":[
+"mc|There ___ a supermarket near my house.|is|Un seul supermarché → there is.|is;are;have|There is a supermarket near my house.§Il y a un supermarché près de chez moi.",
+"mc|There ___ three bedrooms in the flat.|are|Plusieurs chambres → there are.|is;are;has|There are three bedrooms in the flat.§Il y a trois chambres dans l'appartement.",
+"mc|___ there a bank near here?|Is|Question : on inverse → Is there… ? (un seul) / Are there… ? (plusieurs).|Is;Are;Has|Is there a bank near here?§Y a-t-il une banque près d'ici ?",
+"fill|There ___ (ne pas y avoir) any shops in my village.|aren't|Négation au pluriel : there aren't any… = il n'y a pas de….|There aren't any shops in my village.§Il n'y a pas de magasins dans mon village.",
+"fix|It has a park in my town.|There is a park in my town.;There's a park in my town.|« Il y a » = there is, jamais it has.§Il y a un parc dans ma ville.",
+"tr|Il y a une chambre et une cuisine.|There is a bedroom and a kitchen.;There's a bedroom and a kitchen.;There is one bedroom and a kitchen.|Il y a = there is. Chambre = bedroom ; cuisine = kitchen."],
+"A1-12":[
+"mc|She ___ speak three languages.|can|Can ne prend jamais de s : she can.|can;cans;can to|She can speak three languages.§Elle sait parler trois langues.",
+"mc|I can't ___.|swim|Après can / can't : le verbe de base, sans to.|swim;to swim;swimming|I can't swim.§Je ne sais pas nager.",
+"mc|___ you help me, please?|Can|Pour demander de l'aide : Can you… ? (ou Could you… ?, plus poli).|Do;Can;Are|Can you help me, please?§Peux-tu m'aider, s'il te plaît ?",
+"fill|___ I open the window? (puis-je)|Can;Could;May|Can I… ? = puis-je… ? Could I… ? et May I… ? sont encore plus polis.|Can I open the window?§Puis-je ouvrir la fenêtre ?",
+"fix|He can to drive.|He can drive.|Jamais de to après can.§Il sait conduire.",
+"tr|Je ne peux pas venir ce soir.|I can't come tonight.;I can't come this evening.|Négation : can't (cannot) + verbe de base."],
+"A1-13":[
+"mc|I love ___. (elle)|her|Après le verbe : her (la, elle).|she;her;hers|I love her.§Je l'aime.",
+"mc|Can you help ___? (nous)|us|Après le verbe : us (nous).|we;us;our|Can you help us?§Peux-tu nous aider ?",
+"mc|Paul and ___ wife live in Rome.|his|La femme de Paul → his wife : on regarde le propriétaire (Paul, un homme), pas l'objet.|his;her;its|Paul and his wife live in Rome.§Paul et sa femme habitent à Rome.",
+"mc|Anna loves ___ dog.|her|Le chien d'Anna → her dog : la propriétaire est une femme.|his;her;its|Anna loves her dog.§Anna adore son chien.",
+"fill|This is ___ (leur) house.|their|Their = leur, leurs.|This is their house.§C'est leur maison.",
+"fix|Me and him are friends.|He and I are friends.|En sujet : he and I (pas me, pas him). Par politesse, on met l'autre personne d'abord.§Lui et moi sommes amis.",
+"tr|Je les connais.|I know them.|Après le verbe : them (les, eux, elles)."],
+"A1-14":[
+"mc|I'd ___ a cup of tea, please.|like|I'd like = je voudrais : plus poli que I want.|like;want;liking|I'd like a cup of tea, please.§Je voudrais une tasse de thé, s'il vous plaît.",
+"mc|How much ___ these apples?|are|Plusieurs pommes → How much are… ?|is;are;do|How much are these apples?§Combien coûtent ces pommes ?",
+"mc|We don't have ___ bread.|any|Phrase négative → any.|some;any;a|We don't have any bread.§Nous n'avons pas de pain.",
+"fill|Can I have the ___, please? (l'addition)|bill;check|The bill = l'addition au Royaume-Uni. Aux États-Unis : the check.|Can I have the bill, please?§L'addition, s'il vous plaît.",
+"fill|I'd like ___ (de l') water, please.|some|Du, de la, des → some dans une phrase affirmative.|I'd like some water, please.§Je voudrais de l'eau, s'il vous plaît.",
+"tr|Je voudrais un café, s'il vous plaît.|I'd like a coffee, please.;Can I have a coffee, please?;Could I have a coffee, please?|I'd like… = je voudrais. Please à la fin."],
+/* ---------- A2 ---------- */
+"A2-1":[
+"mc|Listen! The baby ___.|is crying|Listen! montre que ça se passe maintenant → be + -ing.|cries;is crying;cry|Listen! The baby is crying.§Écoute ! Le bébé pleure.",
+"mc|I usually ___ to work by train.|go|Usually = une habitude → présent simple.|go;am going;goes|I usually go to work by train.§D'habitude, je vais au travail en train.",
+"mc|What ___ you doing now?|are|En ce moment → be + -ing : What are you doing?|do;are;does|What are you doing now?§Qu'est-ce que tu fais maintenant ?",
+"fill|She ___ (work) from home today.|is working|Aujourd'hui, en ce moment : be + -ing → she is working (she's working).|She is working from home today.§Elle travaille de chez elle aujourd'hui.",
+"fix|I am knowing the answer.|I know the answer.|Know est un verbe d'état (comme like, want, understand) : jamais à la forme -ing.§Je connais la réponse.",
+"tr|Il pleut en ce moment.|It's raining at the moment.;It's raining now.;It's raining right now.|En ce moment → be + -ing : it's raining."],
+"A2-2":[
+"mc|Choisis la phrase correcte :|I like this hotel very much.|L'ordre anglais : sujet + verbe + complément, puis very much / a lot à la fin.|I like very much this hotel.;I like this hotel very much.;I very much this hotel like.",
+"mc|The company changed ___ logo.|its|Une chose (l'entreprise) → its, sans apostrophe. It's = it is.|it's;its;his|The company changed its logo.§L'entreprise a changé son logo.",
+"mc|They are ___ people.|nice|L'adjectif ne prend jamais de s : nice people.|nices;nice;nicely|They are nice people.§Ce sont des gens sympathiques.",
+"fill|___ raining again! (il est / c'est)|It's|It's = it is. Its (sans apostrophe) = son, sa pour une chose.|It's raining again!§Il pleut encore !",
+"fix|She speaks very well English.|She speaks English very well.|On ne sépare pas le verbe de son complément : speaks English, puis very well à la fin.§Elle parle très bien anglais.",
+"tr|J'aime beaucoup ce film.|I like this film a lot.;I like this film very much.;I really like this film.;I like this movie a lot.;I like this movie very much.;I really like this movie.;I love this film.;I love this movie.|Very much / a lot se placent à la fin de la phrase."],
+"A2-3":[
+"mc|We ___ to Spain last summer.|went|Go → went (irrégulier). Last summer = passé terminé → past simple.|go;went;gone|We went to Spain last summer.§Nous sommes allés en Espagne l'été dernier.",
+"mc|___ you see the film yesterday?|Did|Question au passé : Did + sujet + verbe de base.|Do;Did;Were|Did you see the film yesterday?§As-tu vu le film hier ?",
+"mc|She ___ at home last night.|was|Be au passé : was avec I / he / she / it ; were avec you / we / they.|was;were;is|She was at home last night.§Elle était à la maison hier soir.",
+"fill|I ___ (buy) a new phone last week.|bought|Buy → bought (irrégulier).|I bought a new phone last week.§J'ai acheté un nouveau téléphone la semaine dernière.",
+"fill|They ___ (study) all weekend.|studied|Consonne + y → ied : study → studied.|They studied all weekend.§Ils ont étudié tout le week-end.",
+"fix|I didn't went to work.|I didn't go to work.|Après didn't, le verbe reste à la base : didn't go (le passé est déjà dans did).§Je ne suis pas allé au travail."],
+"A2-4":[
+"mc|How ___ money do you have?|much|Money ne se compte pas → how much.|much;many;lot|How much money do you have?§Combien d'argent as-tu ?",
+"mc|I have ___ friends in London.|a few|Friends se compte → a few (quelques). A little = un peu (ce qu'on ne compte pas).|a little;a few;much|I have a few friends in London.§J'ai quelques amis à Londres.",
+"mc|This bag is ___ than that one.|heavier|Mot court : + er ; le y devient ier : heavy → heavier.|heavyer;heavier;more heavy|This bag is heavier than that one.§Ce sac est plus lourd que celui-là.",
+"fill|Can you give me some ___ (conseils)?|advice|Advice ne prend jamais de s : some advice, a piece of advice.|Can you give me some advice?§Peux-tu me donner des conseils ?",
+"fix|London is more big than Paris.|London is bigger than Paris.|Mot court → + er : bigger (on double le g). More seulement pour les mots longs.§Londres est plus grand que Paris.",
+"tr|J'ai beaucoup de bagages.|I have a lot of luggage.;I've got a lot of luggage.;I have lots of luggage.|Luggage ne prend jamais de s. A lot of = beaucoup de."],
+"A2-5":[
+"mc|The meeting is ___ 3 pm.|at|Une heure précise → at.|in;on;at|The meeting is at 3 pm.§La réunion est à 15 heures.",
+"mc|We go skiing ___ winter.|in|Une saison → in : in winter, in summer.|in;on;at|We go skiing in winter.§Nous allons skier en hiver.",
+"mc|The keys are ___ the table.|on|Sur une surface → on.|in;on;at|The keys are on the table.§Les clés sont sur la table.",
+"fill|What time ___ the train leave?|does|Mot-question + does (le train = it) + verbe de base.|What time does the train leave?§À quelle heure part le train ?",
+"fix|Where you live?|Where do you live?|Il faut do entre le mot-question et le sujet : Where do you live?§Où habites-tu ?",
+"tr|Je suis né en 1990.|I was born in 1990.|Une année → in. Être né = be born (au passé : was born)."],
+"A2-6":[
+"mc|___ I have a window seat, please?|Could|Could I have… ? = pourrais-je avoir… ? C'est la demande polie la plus courante.|Could;Would;Should|Could I have a window seat, please?§Pourrais-je avoir une place côté fenêtre ?",
+"mc|Sorry, I didn't ___ that. Can you repeat?|catch|I didn't catch that = je n'ai pas saisi, je n'ai pas compris.|take;catch;listen|Sorry, I didn't catch that. Can you repeat?§Pardon, je n'ai pas compris. Pouvez-vous répéter ?",
+"mc|«un aller simple» =|a single ticket|Single (UK) ou one-way (US) = aller simple ; return = aller-retour.|a single ticket;a simple ticket;a return ticket",
+"fill|Excuse me, how do I ___ to the airport?|get|How do I get to… ? = comment aller à… ?|Excuse me, how do I get to the airport?§Excusez-moi, comment je vais à l'aéroport ?",
+"fill|Would it be ___ to change my room?|possible|Would it be possible to… ? = serait-il possible de… ?|Would it be possible to change my room?§Serait-il possible de changer de chambre ?",
+"tr|Où est l'arrêt de bus ?|Where is the bus stop?|Bus stop = arrêt de bus : le nom principal (stop) est à la fin."],
+"A2-8":[
+"mc|10:15 =|quarter past ten|Quarter past = et quart (past = après l'heure).|quarter to ten;quarter past ten;ten and quarter",
+"mc|7:40 (façon britannique) =|twenty to eight|Après la demie, on dit ce qui manque jusqu'à l'heure suivante : twenty to eight (huit heures moins vingt).|twenty to seven;twenty to eight;forty past seven",
+"mc|1985 se dit…|nineteen eighty-five|Les années se lisent par paires : 19 / 85 → nineteen eighty-five.|one thousand nine eighty-five;nineteen eighty-five;nineteen eight five",
+"fill|The concert is ___ the 12th of June.|on|Une date → on.|The concert is on the 12th of June.§Le concert a lieu le 12 juin.",
+"fill|My exam is ___ March.|in|Un mois → in.|My exam is in March.§Mon examen est en mars.",
+"tr|Il est huit heures et demie.|It's half past eight.;It's eight thirty.|Half past = et demie. Ou plus simple : eight thirty."],
+"A2-9":[
+"mc|Is there ___ coffee left?|any|Question → any.|some;any;no|Is there any coffee left?§Il reste du café ?",
+"mc|I didn't see ___.|anybody|Phrase négative (didn't) → anybody. Nobody s'emploie sans not.|nobody;anybody;nothing|I didn't see anybody.§Je n'ai vu personne.",
+"mc|There's ___ in the fridge. It's empty.|nothing|Nothing = rien, sans not.|anything;nothing;something|There's nothing in the fridge. It's empty.§Il n'y a rien dans le frigo. Il est vide.",
+"fill|Would you like ___ tea? (offre polie)|some|Pour une offre polie, on garde some même dans une question.|Would you like some tea?§Voulez-vous du thé ?",
+"fix|I don't know nobody here.|I don't know anybody here.;I don't know anyone here.;I know nobody here.;I know no one here.|Une seule négation en anglais : don't + anybody, ou nobody sans don't.§Je ne connais personne ici.",
+"tr|J'ai perdu quelque chose.|I lost something.;I've lost something.|Quelque chose = something."],
+"A2-10":[
+"mc|She ___ late.|is never|Avec be, l'adverbe se place après : she is never late.|never is;is never;never|She is never late.§Elle n'est jamais en retard.",
+"mc|I ___ go to the cinema. (rarement)|rarely|Rarely = rarement. Il se place avant le verbe principal.|rarely;often;always|I rarely go to the cinema.§Je vais rarement au cinéma.",
+"mc|We play tennis ___ a week. (deux fois)|twice|Once = une fois ; twice = deux fois ; three times = trois fois.|twice;double;second|We play tennis twice a week.§Nous jouons au tennis deux fois par semaine.",
+"fill|How ___ do you go swimming? — Once a week.|often|How often… ? = tous les combien… ?|How often do you go swimming? — Once a week.§Tu vas nager tous les combien ? — Une fois par semaine.",
+"fix|I go always to work by bike.|I always go to work by bike.|Always se place avant le verbe principal : I always go.§Je vais toujours au travail à vélo.",
+"tr|Je bois souvent du thé.|I often drink tea.|Often se place avant le verbe. Du thé (en général) = tea, sans article."],
+"A2-11":[
+"mc|___ worry! Everything is fine.|Don't|Impératif négatif : Don't + verbe.|Not;Don't;No|Don't worry! Everything is fine.§Ne t'inquiète pas ! Tout va bien.",
+"mc|___ go to the beach! (allons)|Let's|Let's + verbe = allons… (une proposition).|Let's;Lets;We|Let's go to the beach!§Allons à la plage !",
+"mc|Go straight ___, then turn right.|on|Go straight on = continuez tout droit.|on;in;to|Go straight on, then turn right.§Continuez tout droit, puis tournez à droite.",
+"fill|___ left at the traffic lights. (tourne)|Turn|Turn left = tourne à gauche. L'impératif = le verbe de base, sans sujet.|Turn left at the traffic lights.§Tourne à gauche aux feux.",
+"fix|Don't to touch that!|Don't touch that!|Don't + verbe de base, sans to.§Ne touche pas à ça !",
+"tr|Fermez la porte, s'il vous plaît.|Close the door, please.;Please close the door.;Shut the door, please.;Please shut the door.|Impératif = verbe de base. Please au début ou à la fin."],
+"A2-12":[
+"mc|It's the ___ day of my life!|best|Good → better → the best.|goodest;best;better|It's the best day of my life!§C'est le plus beau jour de ma vie !",
+"mc|This is the ___ hotel in town.|most expensive|Mot long → the most + mot.|expensivest;most expensive;more expensive|This is the most expensive hotel in town.§C'est l'hôtel le plus cher de la ville.",
+"mc|My car is as fast ___ yours.|as|Égalité : as … as (aussi … que).|than;as;like|My car is as fast as yours.§Ma voiture est aussi rapide que la tienne.",
+"fill|It's the ___ (cold) month of the year.|coldest|Mot court : the + -est.|It's the coldest month of the year.§C'est le mois le plus froid de l'année.",
+"fix|He is the more intelligent student.|He is the most intelligent student.|Superlatif d'un mot long : the most (pas the more).§C'est l'étudiant le plus intelligent.",
+"tr|C'est le pire film de l'année.|It's the worst film of the year.;It's the worst movie of the year.;This is the worst film of the year.;This is the worst movie of the year.|Bad → worse → the worst."],
+"A2-13":[
+"mc|This book isn't mine. It's ___. (à elle)|hers|Sans nom après : hers (à elle), sans apostrophe.|her;hers;her's|This book isn't mine. It's hers.§Ce livre n'est pas à moi. Il est à elle.",
+"mc|Is this ___ car? (de Tom)|Tom's|La voiture de Tom = Tom's car : le propriétaire d'abord.|Tom's;of Tom;the Tom|Is this Tom's car?§C'est la voiture de Tom ?",
+"mc|She made the cake ___.|herself|Herself = elle-même.|himself;herself;itself|She made the cake herself.§Elle a fait le gâteau elle-même.",
+"fill|Is this pen yours or ___? (à moi)|mine|Mine = le mien, à moi.|Is this pen yours or mine?§Ce stylo est à toi ou à moi ?",
+"fix|This is the car of my father.|This is my father's car.|On met le propriétaire d'abord avec 's : my father's car.§C'est la voiture de mon père.",
+"tr|Ces clés sont à nous.|These keys are ours.;Those keys are ours.|Sans nom après : ours (à nous)."]
+};
+Object.entries(QPLUS).forEach(([id,qs])=>addQ(id,qs));

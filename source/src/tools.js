@@ -264,6 +264,7 @@ function examVerdict(Q,n,tot,wrong){
   const cnt={};wrong.forEach(r=>{const L=ITEMS[r.id].L;cnt[L]=(cnt[L]||0)+1;});
   const ls=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id])=>LESSON(id)).filter(Boolean);
   return `<div class="note ${p>=80?"tip":""}"><b>${p>=80?`✅ Niveau ${lv} validé (${p} %)`:p>=60?`🟠 Presque : ${p} %`:`🔴 À retravailler : ${p} %`}</b>${p>=80?(LV[LV.indexOf(lv)+1]?`Tu peux passer au niveau ${LV[LV.indexOf(lv)+1]}.`:"Bravo, c'est le niveau le plus haut !"):`Il faut 80 % pour valider. Revois en priorité les leçons ci-dessous, puis retente l'examen.`}</div>
+  ${(()=>{const ds=diplStatus(lv);return ds.ok?`<div class="note tip"><b>🎓 Diplôme ${lv} obtenu !</b>Toutes les étapes du niveau sont validées.<div class="acts"><button class="btn acc sm" data-dipl="${lv}">Voir mon diplôme</button></div></div>`:p>=80?`<div class="note"><b>🎓 Diplôme ${lv} : ${ds.n}/3 étapes</b>L'examen est validé. Il reste : ${ds.steps.filter(s=>!s.ok).map(s=>s.t.toLowerCase()).join(" ; ")}.<div class="acts"><button class="btn ghost sm" data-dipl="${lv}">Voir les étapes</button></div></div>`:"";})()}
   ${ls.length?`<h3 style="margin:14px 0 6px">Leçons à revoir</h3><div class="list">${ls.map(lessonRow).join("")}</div>`:""}
   ${p>=80&&LV[LV.indexOf(lv)+1]?`<div class="acts"><button class="btn" data-setlv="${LV[LV.indexOf(lv)+1]}" data-start="1">Passer au niveau ${LV[LV.indexOf(lv)+1]}</button></div>`:""}`;
 }
